@@ -1,0 +1,1153 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=24mm,bottom=25mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,xcolor,microtype,booktabs}
+\definecolor{ink}{HTML}{182D47}
+\definecolor{accent}{HTML}{006862}
+\usepackage[colorlinks=true,urlcolor=accent,linkcolor=ink,citecolor=accent,
+pdftitle={A bound of 157 over 187 for property (7,2)},pdfauthor={Fernando Moreno Ruiz}]{hyperref}
+\renewcommand{\qedsymbol}{\rule{5pt}{5pt}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\step}[1]{\par\smallskip\noindent\textcolor{accent}{\bfseries #1}\enspace}
+\newcommand{\AI}{\par\medskip\noindent\phantomsection\label{credit}\textcolor{accent}{\textbf{Contributions.}}
+Fernando Moreno Ruiz directed the project and suggested looking for patterns in nature.
+OpenAI Codex and AI subagents developed the arguments, wrote the text and
+code and carried out adversarial checks. No independent human review or
+formal verification is claimed.}
+\setlength{\parskip}{2.4pt plus 1.4pt}
+\setlength{\parindent}{1.1em}
+\setlength{\emergencystretch}{1.85em}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
+\clubpenalty=10000 \widowpenalty=10000
+\pagestyle{myheadings}
+\markright{\small\textcolor{ink}{Erd\H{o}s 644 \quad / \quad Seven edges, refined bound}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\small\bfseries\color{accent} ERD\H OS PROBLEM 644 \quad / \quad TRANSVERSALS}\\[11pt]
+{\LARGE\bfseries\color{ink} A bound of 157/187 for property (7,2)}\\[9pt]
+{\large Fernando Moreno Ruiz}\\[3pt]
+{\small 21 December 2026 \quad $\cdot$ \quad
+\hyperref[credit]{Contributions and AI use}}
+\end{center}
+
+\newcommand{\XX}{\mathcal X}
+\newcommand{\YY}{\mathcal Y}
+\newcommand{\ZZ}{\mathcal Z}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\UU}{\mathcal U}
+\newcommand{\VV}{\mathcal V}
+\noindent
+Let $\tau(\HH)$ be the minimum number of points meeting every edge
+of a hypergraph $\HH$. Write $P_r$ for the condition that each
+subfamily of at most $r$ edges can be met by at most two points.
+For families of $k$-element sets with $P_r$ let $f(k,r)$ be the
+maximum of $\tau$.
+
+\begin{theorem}\label{main}
+For every positive integer $k$,
+\[
+ f(k,7)\ \le\ \ceil{\frac{157}{187}k}+1 .
+\]
+Under the convention of testing only seven distinct edges, take the
+maximum of the right side and six.
+\end{theorem}
+
+
+In particular $\limsup_{k\to\infty} f(k,7)/k\le157/187$.
+This improves the coefficient $21/25$ in our earlier note~\cite{M}
+by $2/4675$. Compared with Crick's upper bound
+$\ceil{37k/44}$ for $k\ge2$~\cite{C}, the coefficient decreases
+by $1/748$. The integer bound here is smaller for every $k\ge1496$
+since $k/748\ge2$ in that range. Crick's bound can be stronger
+for small $k$. The conjectured asymptotic coefficient $3/4$ and the
+general limit question in Erd\H{o}s problem 644~\cite{B} remain open.
+
+\step{Method and sources.}
+We give a self-contained proof. It uses local obstructions as in
+Fon-Der-Flaass, Kostochka and Woodall~\cite{F}, point assignments
+as in Xiang~\cite{X}, the minimization approach of
+skyvegetable666~\cite{S}, and especially Crick's adaptive tests~\cite{C}.
+We adapt several assignments, including the two orientations, successive
+replies, charge and pivot from Section 4 of~\cite{C} and its Lean source.
+We reproduce the relevant arguments of~\cite{M} with the new constants.
+
+Here we minimize the middle intersection first after controlling the
+largest one. The minimum gives a gap in \emph{all} pair intersections.
+Three covers for a second reply let us prove a size bound before
+testing the two orientations. We then retain two witnesses
+from the tests. Comparing their union sizes by averaging makes one
+of them small enough. Finally we adapt a threshold to this witness
+and use the gap, a three-colour matching argument and parity to finish.
+No computation is required.
+
+\section{How to rule out a configuration}\label{caps}
+
+It suffices to treat a finite family. If no $m$ points suffice, a
+finite subfamily witnesses this. For $m=0$ take one edge. Otherwise
+take an edge $A$ and, for each $v\in A$, a finite witness that
+$m-1$ points do not suffice for the edges avoiding $v$. Their union
+with $A$ works. Testing exactly seven edges implies $P_7$ if the
+family has at least seven members. For a smaller family, take one
+point per member.
+
+Assume a finite counterexample. All decimals below are exact.
+Write $N=k/187$ and use $|S|=\#S/N$ for sizes. Set
+\[
+\begin{array}{lll}
+t=157,& f=187-t=30,& H_0=374-t=217,\\
+Q=2t-187=127,& P=3t-374=97,& L=P-f=67.
+\end{array}
+\]
+Every edge has size 187. Since $\tau>\ceil{tN}+1$, any set of
+\emph{strictly fewer than} $tN+2$ points admits an edge disjoint
+from it. We call such a set a query and the edge a reply. To avoid a
+specified amount $b$ of a region, take $\ceil{bN}$ points unless
+indicated otherwise. At most two amounts are rounded up in a query.
+If we need a further point we account for it separately.
+
+Fix $s$ edges, called anchors, with empty common intersection.
+Suppose we have $7-s$ blocks of fewer than $tN+2$ points each such
+that every two-point transversal of the anchors lies wholly in some
+block. Query one edge per block. The resulting at most seven edges
+have no two-point transversal, a contradiction. Repeated edges do
+no harm. We may use fewer blocks than the allowance.
+
+\step{Splitting regions.}
+We will thus rule out assignments covering all such pairs with each
+block of fractional size at most $t$. A string $13$ means that the
+points concerned are in blocks 1 and 3. A slash separates options
+among which points may be split. For every endpoint pair to be
+covered, each option on one side must meet every option on the other.
+
+We split regions into at most three parts. Round point counts to
+integers with their sum unchanged by rounding up the largest
+fractional parts first. Each part changes by less than one point,
+as does any subset sum of the parts by taking the complement.
+In a binary split the error is at most half a point.
+Except where specified, at most two regions are split. When three
+are split, at least two splits are binary and the error in any
+block is again strictly less than two points (at most $3/2$ if all
+are binary). Free material with identical options can always be
+pooled. This proves the claimed rounding margin.
+
+We use a simple capacity rule for three blocks. Two additional amounts
+may each be split over a specified pair of blocks, and some material
+may be placed freely. It suffices that each initial load fits, each
+pair has room for all additional material restricted to it, and
+total capacity suffices. For two different pairs use the two
+unshared blocks first and put what remains in the shared one.
+
+\step{Three anchors.}
+Call $A,B,C$ good if $ABC=\varnothing$, writing juxtaposition
+for intersection. The three pairwise intersections are the
+\emph{doubles}, with sizes $p_i$ and sum $\sigma$. Each double
+has an opposite private region, the part of the third edge in
+neither of the other two. A transversal pair joins two distinct
+doubles or a double to its opposite private region.
+
+
+\begin{lemma}\label{star}
+For every good triple,
+\[
+ \sigma<561-2t=247.
+\]
+If all $p_i\le Q$, then
+\begin{equation}\label{starineq}
+ \sigma-t<\sum_i(2p_i-Q)_+,\qquad b_+=\max(0,b).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Use the three complementary pairs of masks $12/34$, $13/24$,
+$14/23$ on the three doubles. Assign each private region the
+mask pair of the next double after its opposite in cyclic order.
+Pool the two regions with a common mask pair and divide in half.
+Every required pair is covered and each load is $(561-\sigma)/2$.
+
+For the other assertion use a central block and three arms.
+Put double $i$ and its opposite private region in arm $i$.
+Also put an amount $z_i$ of double $i$ in both other arms,
+and the rest of that double in the centre. All pairs are covered.
+If \eqref{starineq} fails, take $(2p_i-Q)_+\le z_i\le p_i$
+with sum $\sigma-t$. The centre has load $t$ and arm $i$ has
+load $187+2p_i-t-z_i\le t$.
+\end{proof}
+
+For triples with $p_i\le Q$, call sizes above $Q/2=63.5$ large. With three large sizes,
+\eqref{starineq} gives $\sigma>3Q-t=224$. With two, say
+$a,b$, the remaining size is less than $a+b-P$. With just one,
+say $a$, the other two sum to less than $a+f$.
+\subsection*{Four anchors}
+Use the following local notation for a good triple. Let $Y_1=AC$,
+$X_1=AB$, $Z_1=BC$ have sizes $p,q,r$ in that order. Write
+$A_0,B_0,C_0$ for the private parts \emph{opposite} $Y_1,X_1,Z_1$,
+respectively. In particular $A_0$ is private to $B$ and has size
+$187-q-r$. A fourth edge $D_1$ avoiding $X_1,Z_1$ has traces
+$H,A',B',C'$ in $Y_1,A_0,B_0,C_0$ with sizes $h,a,b,d$.
+Set $c_0=|A_0\setminus A'|$. In this notation $B_0$ is
+private to $C$ and $C_0$ to $A$. The four anchors require exactly
+the following products of pairs
+\begin{equation}\label{products}
+ H\times B,\quad (Y_1\setminus H)\times A',\quad
+ X_1\times B',\quad Z_1\times C'.
+\end{equation}
+Indeed, require a transversal of the first three to meet $D_1$
+as well. The triples with doubles $(q,a,h+d)$ and $(r,a,h+b)$
+are good. Here are three assignments covering \eqref{products}.
+\begin{center}
+\begin{tabular}{@{}c c c c c c c c c@{}}
+\toprule
+ & $H$ & $X_1$ & $Z_1$ & $A'$ & $A_0\setminus A'$ & $B'$ & $C'$ & $Y_1\setminus H$\\
+\midrule
+I &123&1&2&3&1/2/3&1&2&3\\
+II &12&13&1&2&1/2&1/3&1&2\\
+III &12&13/23&1&2&1/2&3&1&2\\
+\bottomrule
+\end{tabular}
+\end{center}
+In every row the two endpoints of each product share a block.
+The load tests below will also specify our use of the table.
+\begin{itemize}
+\item I has initial loads $q+h+b,r+h+d,p+a$ and $c_0$ free.
+Its total is $187+p+2h+b+d$.
+\item II starts with $q+r+h+d,p+a,q$. The amounts $c_0,b$
+go to pairs $12,13$ respectively. Besides the individual loads, test
+\[
+ 187+p+h+d\le2t,\quad 2q+r+h+d+b\le2t,\quad
+ 187+q+p+h+d+b\le3t.
+\]
+\item III has loads $r+h+d,p+a,q+b$ before $q+c_0$ is split
+between the first two blocks. Their final sum is $187+p+h+d$.
+\end{itemize}
+
+If $H$ is empty there are three disjoint products. If one product
+has side sizes $p,a$ with $p+a>t$ and $p<t$, write $U,V$ for
+the sums of the side sizes of the other products. It suffices that
+\begin{equation}\label{separate}
+ p+a+\max(U,V)\le2t,\qquad 2(p+a)+U+V+p\le4t .
+\end{equation}
+Take all of $p$ and $t-p$ of the other side in the first block.
+In each remaining block put one other product and the leftover
+$a+p-t$. Split a further copy of the $p$ side between these two
+blocks. The two conditions say exactly that this fits.
+
+\section{Finding a triple with two large doubles}\label{initial}
+
+\begin{lemma}\label{middle}
+Every good triple has second largest double greater than $63.5$
+or largest double greater than $254/3$.
+\end{lemma}
+\begin{proof}
+Suppose its doubles have sizes $p\ge q\ge r$ with $p\le254/3$
+and $q\le63.5$. Use the notation of \eqref{products}.
+By \eqref{starineq},
+$\sigma=p+q+r\le\max(t,2p+f)$.
+If $p\le f$, query all the doubles. The other sides of the three
+products have sum at most 187, and any two loads sum to at most
+$2p+187<2t$. If any one load exceeds $t$, its second test
+in \eqref{separate} is at most $3p+374<4t$ since the opposite
+private region has size $187-\sigma$ plus the size of its double.
+
+Suppose $p>f$. Query $X_1,Z_1$, then as much as possible of $Y_1$,
+then of $B_0$, to reach $\ceil{tN}$ points.
+This is possible since $q+r<t$ and
+$\sigma+|B_0|=187+q$. We have
+\[
+ h\le(\sigma-t)_+,\qquad h+q+b\le t,\qquad h+r+d\le t.
+\]
+Indeed, if $\sigma\ge t$, the latter loads are at most $f+2q$
+and $f+2r$. Otherwise $h=0$, $b\le f+q$ and
+$r+d\le187-p$.
+
+If $p+a\le t$, three separate products suffice for $h=0$.
+For $h>0$ use I, since its total is at most
+$561-\sigma+2h\le561+\sigma-2t<3t$, since in this case
+$t<\sigma\le 2p+f\le598/3$.
+Suppose then that $\ell=p+a-t>0$. We have
+\begin{align*}
+ \sigma+h+b+d+2\ell&\le3p+2f\le 2t,\\
+ 187+2p+h+b+d+\ell&\le3p+H_0\le 3t
+\end{align*}
+by $h+b+d\le187-a$ and $a\le187-q-r$.
+
+Start three blocks with $(H,X_1,B')$, $(H,Z_1,C')$, $(Y_1)$,
+where parentheses mean union. Put $\ell$ of $A'$ in both 1 and 2
+and the rest in 3. If both first loads still fit, divide
+$Y_1\setminus H$ between 1 and 2 and distribute
+$A_0\setminus A'$ freely. The preceding inequalities are exactly
+the two capacity tests. This uses two binary splits and one free
+split and covers \eqref{products}.
+
+If a first load fails, relabel the two sides if necessary, so
+$h+q+b+\ell>t$ (the ordering $q\ge r$ is no longer needed).
+Then $d<p+q-Q$. Start instead with
+$(H,X_1,B')$, $(Y_1,Z_1,C')$, $(Y_1)$.
+Split $A'$ between 2 and 3 and the remainder of $A_0$ freely.
+The second initial load satisfies
+\[
+ p+r+d<p+\sigma-Q\le\max(p+f,3p+f-Q)\le t.
+\]
+Also $2p+r+d+a\le187+2p-q+d<3p+2f\le2t$.
+The total is $187+2p+h+b+d<3t$ by the second capacity
+estimate above. This again covers \eqref{products}.
+\end{proof}
+\subsection*{Minimizing the middle entry}
+There is a good triple. Query $\ceil{tN}$ points of an edge,
+then its intersection with the reply, of size at most $f$.
+The \emph{profile} of a good triple consists of its double sizes
+in decreasing order, with equality allowed.
+
+\begin{lemma}\label{min}
+There is a good triple with profile $(x,y,z)$ and $x\le254/3$.
+Among such triples choose one minimizing $(y,x,z)$ lexicographically.
+Then
+\[
+ 2x+y\le217,\qquad 63.5<y\le x<76.75,\qquad z<x+y-97.
+\]
+No two edges have an intersection of size in $(60,y)$.
+\end{lemma}
+\begin{proof}
+\step{Existence.}
+Temporarily let $(x,y,z)$ be the lexicographically smallest
+profile with no restriction on $x$. Suppose $2x+y>H_0$.
+In the pair meeting in size $y$ select $k-xN+1$ points of each
+edge including their intersection. This is possible since
+$x+y\le187$. The union has $(374-2x-y)N+2<tN+2$ points.
+Both new intersections are strictly smaller than $x$, improving
+the profile even if $y=x$. Consequently $2x+y\le H_0$.
+The same reasoning gives
+\begin{equation}\label{smallpair}
+ s<x\ \Longrightarrow\ 2x+s\le H_0
+ \quad\text{for every pair intersection of size }s
+\end{equation}
+for this profile. If the intersection does not fit the
+specified selection, simply query it, since $s<x\le H_0/2<t$.
+
+Suppose $x>254/3$. Then $y<143/3$ and
+$x-y\ge3x-217>37>f$. Use \eqref{products} with
+$(p,q,r)=(x,y,z)$.
+
+If $x\ge P+y$, write $M=H_0-2x\le23$.
+Then $y,z\le\min(M,x-P)$ and $x+y+z<t$ since
+$x\le H_0/2$. Query all doubles and complete to $\ceil{tN}$
+points in $A_0$. This gives $a\le x+f$, while
+$b,d\le187-x<x$ are pair intersections and hence at most
+$M$ by \eqref{smallpair}. The two products with sides $y,z$
+fit separately. If $x+a>t$, in \eqref{separate} the first
+expression is at most $2x+f+2M<2t$ and the second at most
+\[
+ 5x+2f+2M+2\min(M,x-P)\le614<4t.
+\]
+The piecewise linear expression is maximized at
+$x=(H_0+P)/3=314/3$. Thus all three products can be covered.
+
+
+Otherwise query $X_1,Z_1,C_0$, complete to $\ceil{tN}$
+points in $A_0$, and add one point of $Y_1$.
+This is feasible because
+the first three have total size $187-x+z<t$ and with $A_0$
+their size is $374-x-y\ge t$. Now $d=0$, $h<x$ and
+$x\le a\le H_0-x-y$, by minimality on the good triple
+$(y,a,h)$ and the cut in $A_0$. Start with
+$(H,X_1,B')$, $(Y_1)$, $(Y_1)$. Split $A'$ between 2 and 3
+and the union of $Z_1$ and $A_0\setminus A'$ freely.
+This covers \eqref{products} as $C'$ is empty. The tests hold since
+\[
+ h+y+b\le187-x+y<t,\qquad 2x+a\le H_0+x-y<2t .
+\]
+For the total we need $2x+h+b\le3t-187$. If $x<P$ use
+$h+b\le187-x$, and otherwise $h+b\le187-x<x$ is a pair
+intersection so \eqref{smallpair} applies. This contradiction
+excludes $x>254/3$, proving existence.
+
+\step{The chosen triple.}
+From now on choose the profile as stated in the lemma. By
+Lemma~\ref{middle}, $y>63.5$. For any pair meeting in size
+$60<s\le y$, query the intersection and
+$\ceil{(t-s)N/2}$ points of each of the two exclusive parts.
+These cuts fit since $2\cdot187-s>t$. The new triple is good
+and its two other double sizes are at most
+$(H_0-s)/2<78.5<254/3$. Their sum is at most $H_0-s$.
+If both exceeded $s$, both would be large by Lemma~\ref{middle}.
+All three cannot be large since their sum is at most $217<224$.
+But then the two largest would sum to more than
+$P+s>H_0-s$ by Lemma~\ref{star}. Thus the new middle entry is
+at most $s$. Minimality of $y$ forces $s=y$.
+
+In the cut with $s=y$, if $2x+y>H_0$ both new intersections
+would be strictly smaller than $x$. For $y<x$ this improves the
+maximum at the same middle entry. For $y=x$ it improves the middle
+entry itself. Both are impossible. Hence $2x+y\le H_0$,
+giving $x<76.75$. Since $x+y+z\le217$,
+Lemma~\ref{star} gives $z<x+y-P$.
+\end{proof}
+\section{Replies in opposite orientations}\label{orientation}
+
+Fix the triple chosen in Lemma~\ref{min}. Relabel its edges $B,C,E$,
+and use the regions
+\[
+ \XX=BE,\qquad \YY=BC,\qquad \ZZ=CE,\qquad
+ \DD,\UU,\VV\ \text{private to }B,C,E ,
+\]
+with respective sizes $x,y,z,d_0,u,v_0$. We have
+$x+y\le2H_0/3=434/3$ and $x<76.75$.
+Put $g=f+z-x$ and $g'=f+z-y$.
+
+\step{First reply.}
+Query $\YY,\DD$, all of $\ZZ$ except for a prescribed set
+of $\floor{g_+N}$ points, and one point of $\XX$. When $g<0$
+also query $-g$ in $\UU$ (it fits since $x+y\le H_0$).
+Indeed $y+d_0+z=t+g$. Hence the query costs less than $tN+2$
+including the extra point. For its reply $G$ put
+\[
+ h=|BG|=|\XX G|,\qquad c=|CG|,\qquad a=|\VV G|.
+\]
+We have
+\begin{equation}\label{reply}
+ h<x,\quad x\le c\le H_0-x-y,\quad h<y+c-P\le 4f-x .
+\end{equation}
+The cut gives the upper bounds on $h$ relative to $x$ and on $c$.
+In particular $y+h+c\le H_0$. If $c<x$, the good triple $B,C,G$
+improves $(y,x,z)$. Indeed $h,c<x$ and at least one of $h,c$ is
+at most $63.5$ by Lemma~\ref{star} since $217<224$. The middle
+entry therefore cannot increase. If $y=x$ it decreases, and
+otherwise the largest entry decreases. Now Lemma~\ref{star}
+gives the last assertion of \eqref{reply}.
+
+\begin{lemma}\label{gpos}
+We have $g>0$. Consequently
+\[
+ L<y\le x<75,\qquad x-f<z<x+y-P,\qquad
+ 0<g\le g'<8 .
+\]
+\end{lemma}
+\begin{proof}
+If $g\le0$, then $G$ misses $\ZZ$. For the four anchors $B,C,E,G$
+use \eqref{products} with $(p,q,r)=(x,y,z)$.
+The trace sizes in that notation are $(h,c,a,0)$, so
+$h+a\le187-c\le187-x$. If $y+z+h\le t$, row II works. Indeed $x+c\le H_0-y<t$,
+$187+x+h\le187+4f<2t$, and
+\[
+ 2y+z+h+a\le2y+z+187-x\le187+y+z<2t,\qquad
+ 187+x+y+h+a\le374+y<3t.
+\]
+Here $y+z< H_0-P=120$ since $x+2y\le H_0$.
+Otherwise $z>t-4f+x-y=37+x-y$, so
+$y+a\le y+187-x-z<150$. Row III works since
+$z+h\le x+h\le4f$ and $x+c,187+x+h$ still fit.
+This proves $g>0$. The stated ranges follow from
+$z<x+y-P$ and $2x+y\le H_0$.
+\end{proof}
+
+Make the reverse first query interchanging $C,E$ and $x,y$,
+using a prescribed set of $\floor{g'N}$ points of $\ZZ$
+with no nesting requirement. Denote the reply by $I$
+and the parameters by $h',c',a'$. In particular $h'=|BI|<y$
+and $c'=|EI|$. The inequalities \eqref{reply} hold with $x,y$
+interchanged. Indeed if $c'<y$, the two new sizes are below
+$y$ with the common size $x$ fixed, so the profile improves
+in the order of Lemma~\ref{min}.
+
+\step{Coordinates.}
+For clarity, ordinary capitals $X,Y$ from now on are offsets,
+whereas $\XX,\YY$ denote sets. Put
+\[
+ X=x-L,\qquad Y=y-L,\qquad w=x+y-z-P,\qquad J=16-2X-Y,\qquad J'=16-X-2Y .
+\]
+Thus
+\begin{gather}
+ 0<w<Y\le X,\quad 2X+Y\le16,\quad X<8,\quad Y\le16/3,
+ \label{coord}\\
+ z=37+X+Y-w,\quad g=Y-w,\quad g'=X-w,\quad v_0=L+J+w .
+ \notag
+\end{gather}
+Define $C_*,D,R$ by
+\[
+ c=x+C_*,\qquad h=53-X-D,\qquad a=L+D-R.
+\]
+Use primes for the opposite orientation, interchanging $X,Y$,
+and put $S=R'$. We have
+\begin{equation}\label{coordsG}
+ \begin{split}
+ &0\le C_*\le J,\qquad D\ge0,\qquad D+C_*\ge J,\\
+ &R\ge C_*,\qquad D\le J+w+R .
+ \end{split}
+\end{equation}
+Indeed, use \eqref{reply}, $187-h-c-a=R-C_*\ge0$
+and $a\le v_0$. The same inequalities hold with primes.
+In particular $R-C_*$ and $S-C_*'$ are the sizes of the parts
+of $G,I$ outside $B\cup C\cup E$.
+\section{Three covers and an orientation inequality}\label{cross}
+
+\step{Second reply in one orientation.}
+Set $\ell=(Y-D)_+=(h-d_0)_+$. Query $\YY$ and
+$\max(d_0N+1,hN)$ points of $\XX$ including $\XX G$.
+Also query $z-g-\ell$ in $\ZZ$ including $\ZZ G$.
+The selection fits since $d_0<x$, $h<x$, $|\ZZ G|\le g$,
+$2g+\ell\le3Y<z$. The cost is less than $tN+2$, since
+$y+\max(d_0,h)+z-g-\ell=t$. For the reply $F$ set
+\[
+ p=|CF|,\quad q=|BF|,\quad i=|\XX F|,\quad
+ j=|\ZZ F|,\quad o=|\VV F|.
+\]
+Then $q<x$ by the extra point beyond $d_0N$, and
+$j\le g+\ell$. Hence $p\le u+j\le H_0-x-y+\ell$
+and $y+p+q\le H_0+\ell<224$. Just as in \eqref{reply},
+minimality on $B,C,F$ gives $p\ge x$.
+Lemma~\ref{star} gives $q<y+p-P$. Thus, writing $\eta=p-x$,
+\begin{equation}\label{coordF}
+ \begin{gathered}
+ 0\le\eta\le J+\ell,\qquad q<53-X+\ell,\qquad
+ o\le83-2X-Y+w,\\
+ q+o\le 187-x-\eta,\qquad 0\le i\le q,\quad 0\le j\le g+\ell .
+ \end{gathered}
+\end{equation}
+
+\begin{lemma}\label{strongF}
+We have
+\begin{align}
+ q+\min(a,o)&\ge P-2Y+2w-\ell+i,\label{r1}\\
+ i+o&\ge90-2Y+w-\ell .\label{r2}
+\end{align}
+Also at least one of the following holds.
+\begin{equation}\label{disjunction}
+ \mathrm{A}:\quad x+q+j>127\qquad\text{or}\qquad
+ \mathrm{B}:\quad i+2j+o>97 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+For $B,C,E,G,F$ start two blocks with
+\[
+ \XX\cup\UU\cup\ZZ G\cup\ZZ F,\qquad
+ \YY\cup\VV GF\cup\ZZ G .
+\]
+Split $\DD F$ freely. To see coverage, start with the pairs
+for $B,C,E$. Both further edges miss $\YY$, $G$ misses $\DD$,
+and their traces on each of $\XX,\ZZ$ are disjoint.
+The remaining products are contained in
+$\XX\times(\UU\cup\ZZ G\cup\ZZ F)$,
+$\YY\times\VV GF$ and $\ZZ G\times\DD F$.
+Both initial loads fit since
+\[
+ x+u+g+j=H_0-y+j\le H_0-L+Y<t,\qquad
+ y+v_0+g=H_0+y-2x<t .
+\]
+Consequently $2t<x+y+u+2g+j+q-i+\min(a,o)$,
+which implies \eqref{r1}.
+
+For $B,C,E,F$ alone take the three blocks
+\[
+ \YY\cup\XX F\cup\ZZ F\cup\VV F,\qquad
+ \ZZ\cup\XX F\cup\DD,\qquad \XX\cup\UU\cup\ZZ F .
+\]
+These cover $\XX F\times C$, $\ZZ F\times B$,
+$\XX\times\UU F$, $\ZZ\times\DD F$ and
+$\YY\times\VV F$. The last two blocks fit since
+$z+d_0+i\le 3f+q<t$ and $x+u+j<t$.
+Thus $y+i+j+o>t$, giving \eqref{r2}.
+
+For a third cover, again use $B,C,E,F$. Start with
+\[
+ \YY\cup\VV F\cup\ZZ F,\qquad
+ \ZZ\cup\DD F\cup\XX F,\qquad \XX\cup\UU\cup\ZZ F .
+\]
+Split a copy of $\YY$ between the last two blocks and
+distribute $\DD\setminus F$ freely. The last two together
+contain $C$ and both include $\XX F$. Every block contains
+$\ZZ F$ and every point of $B$ is in some block. Each of the
+other three products is covered directly.
+
+The initial loads fit since
+\[
+ y+o+j\le150-2X+Y+\ell,\quad z+q<90+Y+\ell-w,\quad
+ x+u+j\le150-Y+\ell.
+\]
+After splitting the copy of $\YY$ but before placing the free
+material, the last two blocks together require $187+x+q+j$.
+The final total is $374+i+2j+o$, using
+$|\DD\setminus F|=d_0-q+i$. If these sums were at most
+$2t,3t$ respectively, both splits would be possible.
+This proves \eqref{disjunction}.
+\end{proof}
+
+\begin{corollary}\label{offset}
+We have $o\ge51$ and $X<7$.
+\end{corollary}
+\begin{proof}
+Adding \eqref{r1} and \eqref{r2} gives
+\begin{equation}\label{r12}
+ q+\min(a,o)+o\ge187-4Y+3w-2\ell .
+\end{equation}
+Since $q\le53-X+\ell$ and $\ell\le Y\le X$,
+we obtain $o\ge67-3Y\ge51$.
+In case B, combine \eqref{r1} with $i+2j+o>97$ and
+use $j\le Y-w+\ell$, $o\le83-2X-Y+w$ to obtain
+\begin{equation}\label{three}
+ \begin{split}
+ q+\min(a,o)+o&>194-4Y+4w-3\ell,\\
+ q+\min(a,o)&>111+2X-3Y+3w-3\ell.
+ \end{split}
+\end{equation}
+The three cases below will also be used later.
+\begin{equation}\label{threecases}
+\begin{array}{ll}
+ \mathrm{A} & 3Y>7+w,\\
+ \mathrm{B},\ \ell>0 & 7Y>X+7+4w,\\
+ \mathrm{B},\ \ell=0 & 3X<9+3Y-3w .
+\end{array}
+\end{equation}
+In A, substitute the bounds on $q,j$. In B use
+$q+o\le120-X$ in the first line of \eqref{three}.
+If $\ell>0$, then $a=67+Y-\ell-R$, giving
+$X+7+4w+R<5Y+2\ell\le7Y$.
+Otherwise use $o\le83-2X-Y+w$.
+Combining the three respective inequalities with $2X+Y\le16$
+gives $X<41/6$, $15X<105$ or $X<19/3$.
+\end{proof}
+
+\begin{lemma}\label{orient}
+The two first replies satisfy
+\[
+ y+z+h>150,\qquad x+z+h'>150 .
+\]
+\end{lemma}
+\begin{proof}
+Write $l=|BC|$, $i=|BE|$ in either orientation, and use the
+unprimed names for the corresponding first reply. Thus
+$L<l,i<74$, $i-f<z<i+l-P$, $i\le c\le H_0-l-i$,
+$BG\subseteq BE$ and $|BG|=h$.
+
+Suppose $l+z+h\le150$. Query $BC,CE,BG$ and complete to
+$\ceil{tN}$ points in $B\setminus C$. This fits because
+$187+z\ge t$. The reply $A$ has
+\[
+ a_1=|CA|\le187-l-z,\qquad b_1=|BA|\le f+z.
+\]
+Both are below $254/3$, using $z>37$ and
+$z<x+y-P\le143/3$. Also $l+a_1+b_1\le H_0$.
+In the good triple $B,C,A$, exactly one of $a_1,b_1$ must
+be large by Lemmas~\ref{middle} and~\ref{star}.
+
+\step{If $a_1$ is large,}
+then $b_1<l+a_1-P\le 3f-z$. Use $B,C,E,A$ with
+$(p,q,r)=(i,l,z)$ in \eqref{products}. The trace in $BE$
+is part of $BA$, the trace opposite $BE$ has size $a_1$, and
+the trace opposite $BC$ has size at most $187-i-z$.
+Row III works since
+\[
+ z+b_1\le3f,\quad i+a_1\le187+f-l,\quad
+ l+187-i-z<157,\quad 187+i+b_1\le187+4f.
+\]
+
+\step{If $b_1$ is large,}
+then $a_1<l+b_1-P\le l+z-L$. Use $B,C,G,A$ with
+$(p,q,r)=(c,l,h)$. Here $A$ avoids $BC,BG$, the contact
+on $C$ is $a_1$ and the private trace on $B$ has size $b_1$.
+Row II works since
+\begin{align*}
+ l+h+a_1&\le l+150-L<157,&
+ c+b_1&\le H_0-l-i+f+z<150,\\
+ c+a_1&\le H_0-i+z-L<127,&
+ 2l+h+187-b_1&< l+150-z+187-63.5<2t,\\
+ 374+l+c-b_1&\le374+H_0-i-b_1<3t.
+\end{align*}
+In the last two tests we used that the contact on $C$ plus the
+private trace on $G$ is at most $187-b_1$.
+\end{proof}
+Consequently
+\begin{equation}\label{dor}
+ D<7+2Y-w,\qquad D'<7+2X-w.
+\end{equation}
+\section{Cross tests}\label{crossings}
+\subsection*{Two assignments for comparing orientations}
+
+The following arguments are used in both orders of $C,E$. In the
+reverse order use primed reply parameters and interchange $x,y$ and
+$\XX,\YY$ and $\UU,\VV$. No comparison $x\ge y$ is needed for either assignment.
+
+\step{Charge.}
+Suppose an edge $W$ misses $\XX,\UU,\ZZ G$ and satisfies
+\begin{equation}\label{chargecond}
+ |\YY W|+|\ZZ W|+h+g\le t .
+\end{equation}
+For $B,C,E,G,W$ take two blocks
+\[
+ \YY\cup\VV G\cup\ZZ G,\qquad
+ \YY W\cup\XX G\cup\ZZ W\cup\ZZ G .
+\]
+Split $\DD W$ freely. The possible pairs lie in
+$\YY W\times\VV G$, $\YY\times\VV GW$,
+$\ZZ G\times\DD W$, $\XX G\times\YY W$,
+$\ZZ G\times\YY W$ or $\XX G\times\ZZ W$.
+The first load fits since $y+v_0+g=217+y-2x$ equals
+$150+Y-2X$ in the original order and $150+X-2Y<157$
+in reverse by Corollary~\ref{offset}. The second fits by
+\eqref{chargecond}. Thus
+\[
+ 2t<y+a+2g+h+|BW|+|\ZZ W|.
+\]
+Now $B,E,W$ is good. Its sum of double sizes is
+$x+|BW|+|\ZZ W|+|\VV W|$, less than 247 by Lemma~\ref{star}.
+We obtain the useful bound
+\begin{equation}\label{charge}
+ |\VV W|< b_G:=y+a+2g+h-x-67
+ =53+3Y-2X-2w-R .
+\end{equation}
+In reverse write $b_I=53+3X-2Y-2w-S$.
+
+\step{Pivot.}
+For anchors $B,E,A,W$ with $A,W$ disjoint from $\XX$ put
+\[
+ M=BA,\qquad N_1=EA,\qquad B_1=B\setminus(E\cup A),\qquad
+ O=A\setminus(B\cup E),
+\]
+\[
+ m=|M|,\qquad n=|N_1|,\qquad
+ \delta=|OW|,\qquad \nu=|N_1W|.
+\]
+The following four inequalities cannot all hold.
+\begin{equation}\label{pivot}
+ \begin{aligned}
+ n+187-x-m&\le t,& m+\delta+\nu&\le t,\\
+ 187+n+\delta+\nu&\le2t,&187+2m+2\delta&\le2t .
+ \end{aligned}
+\end{equation}
+Indeed, start with
+\[
+ N_1\cup B_1,\qquad M\cup OW\cup N_1W,\qquad M\cup OW .
+\]
+Split $\XX$ between masks $2$ and $13$. Then split
+$E\setminus(\XX\cup N_1W)$ between blocks 2 and 3. This covers
+$N_1W\times B$, $N_1\times B_1W$, $M\times EW$, $MW\times E$
+and $\XX\times OW$, which exhaust the required products.
+The first two inequalities allow the initial loads, and the third
+allows the split of $\XX$ in blocks 1 and 2. Send as much as possible
+to 2. If any goes to $13$, block 2 is now full. In that case
+there is room in 3 by the last inequality, which bounds the final
+sum in 2 and 3. The same sum permits the last split in either case.
+
+\subsection*{The three tests}
+Use the ordered pairs $(G,I),(I,G),(I,F)$. The first member
+determines the orientation and the other plays the role of $A$ in
+the pivot. In local notation with $G$ first, $A$ avoids $\XX$ and
+we put $e=|\UU A|$. Use $\rho\ge|\ZZ A|$ as in the table.
+Each row gives local values, displayed in the original coordinates.
+\[
+\begin{array}{c|c|ccc|c}
+\text{test}&\rho&m&n&e&\text{bound from charge}\\ \hline
+(G,I)&g'&h'&c'&a'&b_G\\
+(I,G)&g&h&c&a&b_I\\
+(I,F)&j&q&p&o&b_I
+\end{array}
+\]
+
+Fix $G,I,F$ throughout. Each row makes its own query and may
+receive a different $W$. Within any one row the charge and pivot
+use the same $W$. Each of their two anchor lists is tested separately.
+
+Set $K_0=(X-2Y)_+$. The amounts used in each query are given below.
+\[
+\begin{array}{c|cc}
+ &\text{exterior allowance}&\text{cut in }\ZZ\\ \hline
+ (G,I)&\lambda=7-Y+w-K_0& \alpha=3Y-2w+K_0\\
+ (I,G),(I,F)&\lambda'=7-X+w& \alpha'=3X-2w .
+\end{array}
+\]
+Both exterior allowances are positive by $Y\le X<7$.
+In local variables write $\lambda_{\rm loc},\alpha_{\rm loc}$
+for the entries of the row. We have
+\[
+ 0<\lambda_{\rm loc}\le7-g,\qquad
+ g+\rho\le \alpha_{\rm loc}=t-x-u-\lambda_{\rm loc}< z .
+\]
+Indeed $\alpha\ge g+g'$, $\alpha'\ge g'+g$ and
+$\alpha'\ge g'+j$ since $j\le2Y-w$. The upper bound follows
+from $t-x-u=z-30+y-x<z$.
+
+Query $\XX,\UU$, an amount $\alpha_{\rm loc}$ in $\ZZ$
+containing $\ZZ G\cup\ZZ A$, and up to $\lambda_{\rm loc}$
+in $A\setminus(B\cup C\cup E)$ (all of it if smaller).
+The last row only needs to include the actual trace $\ZZ F$ of
+size $j$ along with $\ZZ I$ in the original coordinates.
+Only the last two amounts require rounding up.
+For the reply $W$ we have, in local notation,
+\begin{equation}\label{delta}
+ \begin{split}
+ |\YY W|+|\ZZ W|&\le30+x+\lambda_{\rm loc},\\
+ \delta&\le(187-m-n-e-\lambda_{\rm loc})_+,\\
+ \nu&\le|\VV W|\le\min(v_0,b_G).
+ \end{split}
+\end{equation}
+Indeed, use the size of the cut in $\ZZ$ for the first bound.
+It implies \eqref{chargecond} by $h\le120-x$ and
+$\lambda_{\rm loc}\le7-g$. As $W$ avoids $\UU$, points of
+$OW$ can only come from the exterior. As $W$ avoids $\ZZ A$,
+points of $N_1W$ can only come from $\VV$.
+
+In all three rows $m\le53$, $v_0\le83$. By \eqref{pivot}
+and \eqref{delta} at least one of the following holds, still
+written in local notation.
+\begin{equation}\label{four}
+\begin{array}{ll}
+ n-m\ge x-30,& n+b_G\ge127,\\
+ m+e\le60+b_G-\lambda_{\rm loc},&
+ n+e\le123.5-\lambda_{\rm loc}.
+\end{array}
+\end{equation}
+If the upper bound on $\delta$ is zero, the second and fourth
+tests of \eqref{pivot} fit, and failure of the third would give
+$n+b_G>127$. Otherwise substitute
+$187-m-n-e-\lambda_{\rm loc}$ for $\delta$. Failure of the second
+test gives $n+e<30+v_0-\lambda_{\rm loc}$, covered by the last
+alternative. Failure of the third gives the third alternative,
+and failure of the fourth gives the last one.
+\section{Ruling out the fourth alternatives}\label{reduce}
+Return to the original coordinates and put
+\[
+ T=7-4X+2Y+2w,\qquad T'=7-4Y+2X+2w.
+\]
+We give the reduction in detail. It is the only case analysis
+needed to combine the three tests. We name each row of
+\eqref{four} by its \emph{second} member $G,I$ or $F$.
+
+For $G,F$, on substituting $b_I,\lambda'$ into \eqref{four},
+the alternatives read
+\begin{equation}\label{test}
+\begin{array}{ll}
+ (1)\quad n-m\ge37+Y,&(2)\quad n-x\ge S+T,\\
+ (3)\quad m+e\le106+4X-2Y-3w-S,&(4)\quad n+e\le116.5+X-w .
+\end{array}
+\end{equation}
+For $I$ interchange $X,Y$, $x,y$, $R,S$ and $T,T'$ and add
+$K_0$ to the right sides of (3) and (4).
+
+\step{The first replies.}
+Alternative G1 would give $h\le c-y+30$, hence
+$y+z+h\le z+c+30\le 247+z-x-y<150$,
+contrary to Lemma~\ref{orient}. The same excludes I1.
+The remaining alternatives imply the following bounds.
+\begin{equation}\label{branches}
+\begin{array}{ll}
+ \text{G2}\quad R\ge C_*\ge S+T,
+ &\text{I2}\quad S\ge C_*'\ge R+T',\\
+ \text{G3}\quad R\ge S+T+\lambda',
+ &\text{I3}\quad S\ge R+T'+\lambda,\\
+ \text{G4}\quad R\ge 17.5+D+C_*+w,
+ &\text{I4}\quad S\ge 17.5+D'+C_*'+w-K_0 .
+\end{array}
+\end{equation}
+For example, $h+a=120-X-R$ and $c+a=134+X+C_*+D-R$
+give G3 and G4. In particular G4 requires $R\ge17.5$, and
+I4 requires $S\ge17.5$ because $D'+C_*'\ge J'\ge X-Y\ge K_0$.
+
+\begin{lemma}\label{no4}
+Neither G4 nor I4 holds.
+\end{lemma}
+\begin{proof}
+Use the test on $F$, for which
+$(m,n,e)=(q,p,o)$. F4 is impossible since $p\ge67+X$ and
+$o\ge51$.
+
+We use $T'\ge7-2Y\ge-11/3$ and $X+Y\le32/3$.
+
+\step{F1.}
+From $p-q\ge37+Y$ and $p\le83-X-Y+\ell$ we get
+$q\le46-X-2Y+\ell$. Hence $x+q+j\le113-Y-w+2\ell<127$
+and case B of \eqref{disjunction} holds.
+The second inequality in \eqref{three}, with $a=67+D-R$, gives
+\[
+ R<2+D-3X+Y-3w+4\ell.
+\]
+For $\ell=0$ use \eqref{dor} to get $R<9-3X+3Y-4w\le9$.
+For $\ell>0$, $D=Y-\ell$ gives
+$R<2-3X+5Y-3w\le2+2Y\le38/3$.
+Both exclude G4, so $S\le R-T$ by \eqref{branches}.
+The respective bounds give $S<2+X+Y\le38/3$ or
+$S<-5+X+3Y\le49/3$, excluding I4.
+
+\step{F2.}
+Now $S+T\le p-x\le J+\ell$ gives
+\[
+ S\le9+2X-2Y-2w.
+\]
+Since $D'+C_*'\ge J'=16-X-2Y$, alternative I4 would imply
+$3X+K_0\ge24.5+3w$. If $K_0=0$ the left side is less
+than 21. Otherwise it is $4X-2Y$. In the three cases of
+\eqref{threecases} respectively, this is less than
+$28-14/3$, $26X/7-2<24$ or $2X+6<20$.
+This excludes I4. Hence $R\le S-T'\le2+2Y-4w\le38/3$,
+which excludes G4.
+
+\step{F3.}
+Here
+\begin{equation}\label{thirdF}
+ q+o\le106+4X-2Y-3w-S.
+\end{equation}
+For $\ell=0$ case A would require $Y-w>7$, which is impossible
+since $Y\le16/3$. By the second inequality in \eqref{three},
+$S<-5+2X+Y-6w\le11$. This excludes I4, so
+$R\le S-T'<11+11/3<17.5$.
+
+For $\ell>0$, \eqref{r12} and \eqref{thirdF} imply
+$a\ge81-4X-2Y+6w-2\ell+S$. As $a=67+Y-\ell-R$, we have
+\[
+ R+S\le -14+4X+4Y-6w\le86/3.
+\]
+If I4 holds, then $S\ge17.5$, so G4 fails and $R\ge S+T$.
+It follows that
+\[
+ 35+2X-2Y+2w-2K_0\le 2S\le -21+8X+2Y-8w,
+\]
+where the lower bound uses I4 and $D'+C_*'\ge J'\ge X-Y$.
+Thus $3X+2Y+K_0\ge28+5w$. If $K_0=0$ the left side
+is at most $80/3$ since $2X+Y\le16$ and $Y\le16/3$.
+Otherwise it is $4X<28$. Hence I4 fails.
+Now $R\le S-T'$ gives $2R\le86/3+11/3<35$, excluding G4.
+\end{proof}
+
+\begin{corollary}\label{gap}
+No pair of edges meets in size in $(60,68]$.
+\end{corollary}
+\begin{proof}
+By \eqref{branches} and Lemma~\ref{no4} we have
+$R\ge S+T$ and $S\ge R+T'$. Adding gives $X+Y\ge7+2w$.
+In the first two cases of \eqref{threecases}, $Y>1$ directly.
+In the third, $X-Y<3$ and $X+Y\ge7$ give $Y>2$.
+Hence $y>68$ and the claim follows from Lemma~\ref{min}.
+\end{proof}
+\section{Keeping both witnesses}
+
+\begin{lemma}\label{compact}
+In at least one of the first two rows, using local names for sets,
+let $x_0=|BE|$, $b=|BW|$, $d=|EW|$. The corresponding $B,E,W$
+are good with
+\[
+ |B\cup E\cup W|=314+\epsilon,\quad
+ 0<\epsilon<X+Y-7-2w\le11/3,\quad
+ b\le187-x_0,\quad d<97 .
+\]
+Here $X,Y$ are the original offsets, so $x_0$ is either $x$ or $y$.
+\end{lemma}
+\begin{proof}
+Return to the \emph{same} $W$ as in each row of
+Section~\ref{crossings}. Start with $(G,I)$, so $x_0=x$,
+$(m,n,e)=(h',c',a')$ and $v=|\VV W|$ satisfies $\nu\le v$.
+
+The first test in \eqref{pivot} fits because I1 is excluded.
+As I4 fails, $n+e>123.5-\lambda$. Thus
+$m+\delta\le63.5$ by \eqref{delta}, also when its positive part
+vanishes since $m\le53$. This gives the fourth test, and also the
+second since $v\le83$. The third must therefore fail, giving
+\[
+ 127<n+\delta+\nu\le y+S+v,
+\]
+where $n=y+C_*'$ and $\delta\le S-C_*'$.
+Let $e_W=|\ZZ W|$, so $d=e_W+v$. By Lemma~\ref{star} and
+the load inequality preceding \eqref{charge},
+\[
+ 0<\epsilon=247-x-b-d<b_G-v<S-R-T'.
+\]
+For $(I,G)$ the same argument gives $0<\epsilon'<R-S-T$.
+Select the row whose upper bound is smaller, breaking ties arbitrarily,
+and now use $\epsilon$ for its excess. The smaller upper bound
+is at most their average
+$-(T+T')/2=X+Y-7-2w\le11/3$.
+
+Write $(X_0,Y_0)=(X,Y)$ or $(Y,X)$ according to the choice,
+so $x_0=67+X_0$. With all sets now local we have $b\le187-x_0$
+since $W$ avoids $BE$. The cut in $\ZZ$ and \eqref{charge} give
+\begin{align*}
+ e_W&\le30+X_0-Y_0+\lambda_{\rm loc},
+ &\lambda_{\rm loc}&\le7-Y_0+w,\\
+ v&\le53+3Y_0-2X_0-2w-R_{\rm loc},
+ &R_{\rm loc}&\in\{R,S\}.
+\end{align*}
+Thus $d\le90+Y_0-X_0-w-R_{\rm loc}<97$ since $X<7$.
+\end{proof}
+
+\section{A three-colour assignment}\label{colours}
+
+The next lemma uses \emph{integer counts}, temporarily suspending
+normalization. In a good triple $A_1,A_2,A_3$ let $P_i$ be the
+double opposite $A_i$, $U_i$ the private region of $A_i$.
+Write $p_i,q_i$ for their cardinalities. For another edge $H$
+let $h_i,a_i$ be the counts on $P_i,U_i$ of points in $H$,
+and $w_i=\#(A_iH)$. Let $K$ be the cardinality of the union
+and $s$ the number of its points in $H$.
+
+\begin{lemma}\label{balance}
+For an integer $M$ put $Q_M=2M-k$. Suppose $K\ge2M-1$ and
+the following seven inequalities hold for $\{i,j,l\}=\{1,2,3\}$.
+\begin{align}
+ s&\le3M-K,\label{cut1}\\
+ 2h_i+a_j+a_l&\le Q_M\quad(i=1,2,3),\label{cut2}\\
+ s+w_i-h_i+q_i&\le2Q_M\quad(i=1,2,3).\label{cut3}
+\end{align}
+Then three blocks of at most $M$ points each cover all transversal
+pairs of $A_1,A_2,A_3,H$.
+\end{lemma}
+\begin{proof}
+Give $P_i$ colour $i$ and allow the points of $U_i$ either
+colour other than $i$. The endpoints of every transversal pair of
+the triple have different colours. For each colour call its number
+of points outside $H$ minus its number inside $H$ the balance.
+We first make every balance at least $\lambda=K-2M$.
+
+The contributions of $U_i$ to the balances at $j,l$ can be
+$r_{ij}-a_i,r_{il}-a_i$ for any nonnegative integers
+$r_{ij}+r_{il}=q_i$. Indeed, if $r_{ij}\ge a_i$ send
+$r_{ij}-a_i$ points outside $H$ to $j$. Otherwise send
+$a_i-r_{ij}$ points of $H$ to $j$. Send the rest to $l$.
+
+Thus colour $i$ starts at $b_i=p_i-2h_i-a_j-a_l$
+and receives $r_{ji}+r_{li}$ additional units.
+Put $d_i=(\lambda-b_i)_+$ and $q=\sum q_i$. By Hall's marriage
+theorem the demands can be met if
+\[
+ d_i\le q-q_i\quad(i=1,2,3),\qquad \sum_i d_i\le q .
+\]
+Indeed, use $d_i$ demand copies and $q_i$ supply copies of each
+index, with adjacency for distinct indices. Two demand indices
+together see all supply, and any unused supply can go to either
+allowed colour.
+
+The individual tests follow from \eqref{cut2} since
+$p_i+q_j+q_l=K-k$. For the sum of the positive parts, test
+the sum of $\lambda-b_i$ over every subset of indices.
+Singletons are covered. For the pair $j,l$ the test is
+\[
+ 2\lambda\le q+b_j+b_l=K-p_i-(s+w_i-h_i).
+\]
+This is \eqref{cut3} because $K+p_i=2k+q_i$.
+For all three the test is $3\lambda\le K-2s$, precisely
+\eqref{cut1}.
+
+Let $B_i$ be the resulting balances. Mark the points in $H$
+in the union and also mark $\floor{(B_i-\lambda)/2}$ further
+points of each colour $i$ outside $H$. If $u_i$ such points exist,
+the number needed is at most $\floor{(u_i+1)/2}\le u_i$ since
+$B_i\le u_i$ and $\lambda\ge-1$. The balances recalculated with all marks counted
+as presences are $\lambda+\epsilon_i$, each
+$\epsilon_i\in\{0,1\}$. Their errors sum to an even number as
+$\sum B_i=K-2s\equiv3\lambda\pmod{2}$.
+
+Put each unmarked point in the block of its colour and each marked
+point in the other two blocks. A transversal pair of the four edges
+has at least one mark. Two marks share a block, and a single mark
+shares the block of its differently coloured partner.
+The load at $i$ is the total number of marks plus the new balance
+at $i$, namely
+\[
+ \frac{K-3\lambda-\sum_j\epsilon_j}{2}+\lambda+\epsilon_i
+ =M+\epsilon_i-\tfrac12\sum_j\epsilon_j\le M,
+\]
+as there are zero or two ones.
+\end{proof}
+\section{An adaptive threshold}\label{end}
+
+Use the triple of Lemma~\ref{compact}, with normalized sizes again
+until the final rounding step. Let $K=314+\epsilon$. The private
+sizes of $B,E,W$ are respectively
+\[
+ q_B=d-60+\epsilon,\qquad q_E=b-60+\epsilon,\qquad q_W=187-b-d.
+\]
+Set
+\[
+ m_*=30+(x_0+\epsilon)/2 .
+\]
+We have $x_0+\epsilon<60+2X+Y\le76$ and
+\[
+ x_0-60-3\epsilon>28-3X-2Y\ge28-80/3>0.
+\]
+Consequently
+\[
+ 63.5<m_*<68,\qquad 60+2\epsilon<m_*<x_0-\epsilon .
+\]
+In particular $q_B<41$ and $q_E\le127-x_0+\epsilon<127-m_*$.
+Both private sizes are below $m_*$.
+
+Leave the private regions of $B,E$ intact, none of the private
+region of $W$, and the following amounts in $BE,EW,BW$ respectively.
+\[
+ u_*=x_0+30-m_*,\qquad v_*=\frac{m_*+q_B-q_E}{2},\qquad
+ v_*'=\frac{m_*-q_B+q_E}{2}.
+\]
+These are positive. We have $u_*<x_0$, and $v_*\le d$, $v_*'\le b$
+since $b+d=247-x_0-\epsilon>169>m_*$ and $q_B-q_E=d-b$.
+Query the rest of the union. The nominal amount left is
+$q_B+q_E+u_*+v_*+v_*'=K-t$. In the doubles leave exactly
+$\ceil{u_*N},\floor{v_*N},\floor{v_*'N}$ points, respectively.
+The query costs strictly less than $tN+2$ points.
+
+For the reply $H$ we have $|HW|\le v_*+v_*'=m_*<68$.
+Corollary~\ref{gap} gives $|HW|\le60$. Apply the notation
+of Lemma~\ref{balance} in order $W,B,E$, so $a_W=0$,
+$h_B+h_E\le60$ and $h_W$ is the trace on $BE$.
+First check the seven cuts using $t$ and the nominal bound $u_*$
+on $h_W$. For \eqref{cut1} we have
+\[
+ s\le q_B+q_E+u_*+60=K-t-m_*+60\le3t-K
+\]
+since $m_*\ge60+2\epsilon$.
+For \eqref{cut2} the three upper bounds are
+\[
+ 2u_*+q_B+q_E=127,\quad
+ 2v_*+q_E=m_*+q_B<127,\quad
+ 2v_*'+q_B=m_*+q_E<127 .
+\]
+For \eqref{cut3} with index $W$ the left side is at most
+$q_B+q_E+q_W+120=187+2\epsilon<254$. With index $B$ it is
+\[
+ 2h_W+2h_E+2a_B+a_E+q_B
+ \le 2u_*+2v_*'+3q_B+q_E=2(K-t)-m_*\le254 .
+\]
+Interchange $B,E$ and $v_*,v_*'$ for the last bound.
+
+To pass to point counts take $M=\ceil{tN}+1$. After multiplying
+the estimates by $N$, the only possible increase in a trace bound
+is less than one point in $h_W$, whose coefficient on the left
+is at most two. The right sides gain at least $3,2,4$ points
+respectively as $M-tN\ge1$. Also $NK\ge2M-1$.
+Otherwise the three binary half splits in Lemma~\ref{star}
+would cover all transversal pairs of the triple with each load
+at most $NK/2+3/2\le M+1/2$, hence at most $M$ by integrality.
+
+Lemma~\ref{balance} now supplies three blocks of at most $M$
+points for four anchors, a contradiction to $P_7$ since $\tau>M$.
+This proves Theorem~\ref{main}. \hfill\qedsymbol
+
+\step{Checks.}
+The accompanying scripts check block incidences, rational
+inequalities and the final colouring independently of the prose.
+They are optional checks. The argument above uses no numerical
+tolerance or exhaustive classification.
+
+\AI
+
+\begin{thebibliography}{6}\small
+\bibitem{B} T. F. Bloom, \href{https://www.erdosproblems.com/644}{Erd\H{o}s Problem 644}.
+\bibitem{C} K. Crick,
+\href{https://github.com/Keven-Crick/erdos-644-property-7-2-upper-bound}{A Four-Test Upper Bound on Transversal Numbers of $k$-Uniform Hypergraphs with Property $(7,2)$},
+version 1.3.0, 20 December 2026,
+\href{https://doi.org/10.5281/zenodo.25382787}{Zenodo}.
+We adapt the two orientations, response estimates and cross tests
+of this work with different parameters, assignments and reductions.
+\bibitem{F} D. G. Fon-Der-Flaass, A. V. Kostochka and D. R. Woodall,
+\href{https://kostochk.web.illinois.edu/docs/2000/dm1999FlaWoo.pdf}{Transversals in uniform hypergraphs with property $(7,2)$},
+\emph{Discrete Math.} 207 (1999), 277--284.
+\bibitem{M} F. Moreno Ruiz,
+\href{https://github.com/f3rnandomoreno/erdos-644-transversal-bounds/blob/c32f5556a439608a28340d6b37b1e0eadff7af47/seven.pdf}{A bound of $21/25$ for property $(7,2)$}, 21 December 2026.
+\bibitem{S} skyvegetable666,
+\href{https://github.com/skyvegetable666/erdos-644-11-over-13/blob/main/PROOF.md}{A computer-assisted bound for property $(7,2)$}, October 2026,
+especially sections 2--7 and the accompanying
+\href{https://github.com/skyvegetable666/erdos-644-11-over-13/blob/main/docs/maximum_pair_lemma.md}{maximum-pair lemma}.
+\bibitem{X} C. Xiang, \href{https://aixiv.online/pdf/2612.03865v1}{Kernel-Verified Transversal Upper Bounds for Uniform Hypergraphs with Properties $(7,2)$ and $(8,2)$}, December 2026.
+\end{thebibliography}
+\end{document}

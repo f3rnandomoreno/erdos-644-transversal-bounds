@@ -6,12 +6,21 @@ Let $P_r$ mean that every subfamily of at most $r$ edges of a $k$-uniform hyperg
 
 | Result | Write-up | Comparison |
 |---|---|---|
-| $f(k,7)\le\lceil 21k/25\rceil+1$ for every $k\ge1$ | [Main paper](seven.pdf) · [LaTeX](seven.tex) | The coefficient decreases by $1/1100$ from [Crick's $37/44$](https://github.com/Keven-Crick/erdos-644-property-7-2-upper-bound). |
+| $f(k,7)\le\lceil 157k/187\rceil+1$ for every $k\ge1$ | [Refined bound](refined.pdf) · [LaTeX](refined.tex) | The coefficient decreases by $2/4675$ from $21/25$ and by $1/748$ from $37/44$. |
+| $f(k,7)\le\lceil 21k/25\rceil+1$ for every $k\ge1$ | [First paper](seven.pdf) · [LaTeX](seven.tex) | The coefficient decreases by $1/1100$ from [Crick's $37/44$](https://github.com/Keven-Crick/erdos-644-property-7-2-upper-bound). |
 | $f(k,8)\le\lceil 4k/5\rceil$ for $k\ge2$, and $f(1,8)=2$ | [Companion paper](eight.pdf) · [LaTeX](eight.tex) | For $k\ge2$ the integer bound saves one point, or two if $5\mid k$, over [Crick's $\lfloor4k/5\rfloor+2$](https://github.com/Keven-Crick/erdos-644-property-r2-transversal-bounds). |
 
-Both proofs allow infinite families. If the test is only on exactly $r$ distinct edges, take the maximum of the bound and $r-1$. The papers leave open the conjecture $f(k,7)=(3/4+o(1))k$ and the general existence of the limits for fixed $r$. See [problem 644](https://erdosproblemaday.com/problem/644) and [Thomas Bloom's entry](https://www.erdosproblems.com/644).
+All three proofs allow infinite families. If the test is only on exactly $r$ distinct edges, take the maximum of the bound and $r-1$. The papers leave open the conjecture $f(k,7)=(3/4+o(1))k$ and the general existence of the limits for fixed $r$. See [problem 644](https://erdosproblemaday.com/problem/644) and [Thomas Bloom's entry](https://www.erdosproblems.com/644).
 
-## How to read the main proof
+## The refinement
+
+[The 157/187 paper](refined.pdf) is self-contained. It follows the [original two papers](https://github.com/f3rnandomoreno/erdos-644-transversal-bounds/tree/c32f5556a439608a28340d6b37b1e0eadff7af47). It strengthens the integer bound for seven edges by at least one for every $k\ge1496$ relative to [Crick's bound](https://github.com/Keven-Crick/erdos-644-property-7-2-upper-bound), and for every $k\ge2338$ relative to the first paper. These are sufficient thresholds.
+
+* **Sections 1–3** control the largest intersection of a triple with empty common intersection. Minimizing the middle intersection first among such triples with bounded maximum excludes a whole interval of pair sizes.
+* **Sections 4–6** use three covers for the second reply and two orientations. The third cover is needed for the estimate $X<7$ in Corollary 7. The interval of forbidden sizes includes $(60,68]$ when the edge size is normalized to 187.
+* **Sections 7–9** keep the replies from two cross tests. Their excesses have upper bounds whose average is at most $11/3$. Choose the better bound and use an adaptive cut with one ceiling and two floors. The three-colour lemma then yields integer blocks for four edges.
+
+## The first seven-edge paper
 
 Every time the proof uses a small set of points, an assumed counterexample supplies an edge missing the set. Thus if $s$ fixed edges have no common point, it is enough to place their transversal pairs inside $7-s$ small blocks. One more edge per block would leave at most seven edges with no transversal pair. The challenge is to arrange the blocks within the budget for every possible reply.
 
@@ -20,11 +29,11 @@ Every time the proof uses a small set of points, an assumed counterexample suppl
 3. **Section 6** uses the nesting of two prescribed sets to obtain a triple with union size at most $42+2/3$.
 4. **Sections 7–8** use three colours. A point in a double region has one possible colour. A private point has two options. Counting presences and absences turns the assignment into a matching problem with seven inequalities. The gap bounds the final reply and a parity argument gives integer blocks.
 
-The construction builds on [Fon-Der-Flaass, Kostochka and Woodall](https://kostochk.web.illinois.edu/docs/2000/dm1999FlaWoo.pdf), [skyvegetable666](https://github.com/skyvegetable666/erdos-644-11-over-13/blob/main/PROOF.md), [Xiang](https://aixiv.online/abs/2612.03865), and especially the adaptive cross tests of [Keven Crick, v1.3.0](https://github.com/Keven-Crick/erdos-644-property-7-2-upper-bound). Crick's integer bound $\lceil37k/44\rceil$ can be stronger for small $k$. The main paper saves at least one point for every $k\ge2200$. Xiang's earlier coefficient $21/25$ concerns eight edges.
+The construction builds on [Fon-Der-Flaass, Kostochka and Woodall](https://kostochk.web.illinois.edu/docs/2000/dm1999FlaWoo.pdf), [skyvegetable666](https://github.com/skyvegetable666/erdos-644-11-over-13/blob/main/PROOF.md), [Xiang](https://aixiv.online/abs/2612.03865), and especially the adaptive cross tests of [Keven Crick, v1.3.0](https://github.com/Keven-Crick/erdos-644-property-7-2-upper-bound). Crick's integer bound $\lceil37k/44\rceil$ can be stronger for small $k$. The first paper saves at least one point for every $k\ge2200$. Xiang's earlier coefficient $21/25$ concerns eight edges.
 
 ## Reproducing the checks
 
-Both mathematical arguments are given in the papers. These optional programs test separate steps. Reading the arguments is still necessary to verify the choice of edges, the quantified statements and how the steps fit together.
+The arguments in the papers do not depend on these checks. These optional programs test separate steps. Reading the arguments is still necessary to verify the choice of edges, the quantified statements and how the steps fit together.
 
 ~~~sh
 python3 -m venv .venv
@@ -32,7 +41,7 @@ python3 -m venv .venv
 .venv/bin/python -B checks/run.py
 ~~~
 
-Tested with Python 3.13.11 and 3.14.7, using z3-solver 5.5.0.0. Only the two linear arithmetic checks need Z3. After installation the checks run offline. Each script can also be run directly for details.
+Tested with Python 3.13.11 and 3.14.7, using z3-solver 5.5.0.0. Only the arithmetic scripts need Z3. After installation the checks run offline. Each script can also be run directly for details.
 
 | Program | Expected checks |
 |---|---|
@@ -51,8 +60,25 @@ tectonic seven.tex
 tectonic eight.tex
 ~~~
 
+## Reproducing the refinement
+
+Use the same virtual environment and dependency above. Run these commands from the repository root.
+
+~~~sh
+.venv/bin/python -I -B incidences.py
+.venv/bin/python -I -B arithmetic.py
+.venv/bin/python -I -B certificates.py
+.venv/bin/python -I -B checks/colours.py
+tectonic refined.tex
+~~~
+
+* [incidences.py](incidences.py) tests 26 covers, 189 pairs of membership types and 303 assignments. It detects six deliberate changes, including dropping a point from the second block of the third cover in Lemma 6.
+* [arithmetic.py](arithmetic.py) verifies 163 implications with satisfiable premises and detects seven deliberate changes. The example $X=7$, $Y=2$, $w=5/12$ shows the role of the third cover in the relaxed scalar system. This is a separate arithmetic audit of the text.
+* [certificates.py](certificates.py) independently verifies 421 rational certificates through Corollary 10 and tests two feasible control cases. It uses only Python's standard library. The certificate for each case is a nonnegative linear combination of the starting inequalities.
+* [colours.py](checks/colours.py) is unchanged because Lemma 12 of the refinement and Lemma 11 of the first paper are identical. Its small instances complement the general proof by matching and parity.
+
 ## Contributions and status
 
-Fernando Moreno Ruiz initiated and directed the investigation, suggested looking at natural systems and requested publication. OpenAI Codex (GPT-6 family) and AI subagents developed the arguments, wrote the papers and programs, ran the checks and performed adversarial reviews. These included GPT-6.3 Astra, GPT-6.2 Astra and GPT-6.2 Sol. A discussion of [nested plant–animal networks](https://pubmed.ncbi.nlm.nih.gov/12881488/) suggested asking which assignments can be interchanged. The three-colour lemma is purely combinatorial.
+Fernando Moreno Ruiz initiated and directed the investigation, suggested looking at natural systems and requested publication. OpenAI Codex (GPT-6 family) and AI subagents developed the arguments, wrote the papers and programs, ran the checks and performed adversarial reviews. The project used GPT-6.3 Astra, GPT-6.2 Astra and GPT-6.2 Sol among its models. A discussion of [nested plant–animal networks](https://pubmed.ncbi.nlm.nih.gov/12881488/) suggested asking which assignments can be interchanged. The three-colour lemma is purely combinatorial.
 
 These results are offered for scrutiny. No independent human review, formal verification of these papers or exhaustive priority check is claimed.
