@@ -10,7 +10,18 @@ Let $P_r$ mean that every subfamily of at most $r$ edges of a $k$-uniform hyperg
 | $f(k,7)\le\lceil 21k/25\rceil+1$ for every $k\ge1$ | [First paper](seven.pdf) · [LaTeX](seven.tex) | The coefficient decreases by $1/1100$ from [Crick's $37/44$](https://github.com/Keven-Crick/erdos-644-property-7-2-upper-bound). |
 | $f(k,8)\le\lceil 4k/5\rceil$ for $k\ge2$, and $f(1,8)=2$ | [Companion paper](eight.pdf) · [LaTeX](eight.tex) | For $k\ge2$ the integer bound saves one point, or two if $5\mid k$, over [Crick's $\lfloor4k/5\rfloor+2$](https://github.com/Keven-Crick/erdos-644-property-r2-transversal-bounds). |
 
-All three proofs allow infinite families. If the test is only on exactly $r$ distinct edges, take the maximum of the bound and $r-1$. The papers leave open the conjecture $f(k,7)=(3/4+o(1))k$ and the general existence of the limits for fixed $r$. See [problem 644](https://erdosproblemaday.com/problem/644) and [Thomas Bloom's entry](https://www.erdosproblems.com/644).
+These three bounds allow infinite families. If the test is only on exactly $r$ distinct edges, take the maximum of the bound and $r-1$. The papers leave open the conjecture $f(k,7)=(3/4+o(1))k$ and the general existence of the limits for fixed $r$. See [problem 644](https://erdosproblemaday.com/problem/644) and [Thomas Bloom's entry](https://www.erdosproblems.com/644).
+
+## A necessary intersection pattern
+
+The [six-page structural paper](structure.pdf) ([source](structure.tex)) uses a different approach. Write $k=4m$ with integer $m\ge1\,300\,000$. For every finite family with $P_7$ it proves the following statements.
+
+* **Theorem 1.** If no two edges intersect in more than $11m/6$ and at most $3m$ points, then $\tau\le 3m+1$.
+* **Corollary 5.** If $\tau=3m+2+h$ for an integer $h\ge0$, there are at least $\frac12\exp(h/60)$ pairs with intersection in that interval. All the selected edges are distinct. For any two of them $E,F$, even across different pairs, $|E\setminus F|> h/18$.
+
+The proof of the theorem partitions the edges by large intersections. A closed path of one-point changes shows that at most two classes can have small intersection with a given edge. A single set meets both classes. After removing them, complementary halves of the given edge force a short list of possible answers, whereas entropy and concentration preclude such lists. The corollary applies the theorem to what remains after removing balls around a maximal collection of pairs.
+
+This result does not improve the unrestricted coefficient in the first table. It constrains what a family exceeding the conjectured coefficient would have to contain. The cutoff on $m$ is a sufficient one.
 
 ## The refinement
 
@@ -77,8 +88,19 @@ tectonic refined.tex
 * [certificates.py](certificates.py) independently verifies 421 rational certificates through Corollary 10 and tests two feasible control cases. It uses only Python's standard library. The certificate for each case is a nonnegative linear combination of the starting inequalities.
 * [colours.py](checks/colours.py) is unchanged because Lemma 12 of the refinement and Lemma 11 of the first paper are identical. Its small instances complement the general proof by matching and parity.
 
+## Reproducing the structural checks
+
+[structure_checks.py](structure_checks.py) uses the Python standard library. The paper is self-contained. Run from the repository root with assertions enabled.
+
+~~~sh
+python3 -I -B structure_checks.py
+tectonic structure.tex
+~~~
+
+The script checks 1,441,684 local covers at $m=6$, 59,986 in a fixed-seed large sample, 628,224 one-point exchanges and 15,414 hypergeometric distributions. It detects a missing copy and an unassigned private part by identifying uncovered pairs of incidence types. It also checks three deliberately false scalar comparisons. The small cases exercise individual steps of the proof, outside the range of Theorem 1.
+
 ## Contributions and status
 
-Fernando Moreno Ruiz initiated and directed the investigation, suggested looking at natural systems and requested publication. OpenAI Codex (GPT-6 family) and AI subagents developed the arguments, wrote the papers and programs, ran the checks and performed adversarial reviews. The project used GPT-6.3 Astra, GPT-6.2 Astra and GPT-6.2 Sol among its models. A discussion of [nested plant–animal networks](https://pubmed.ncbi.nlm.nih.gov/12881488/) suggested asking which assignments can be interchanged. The three-colour lemma is purely combinatorial.
+Fernando Moreno Ruiz initiated and directed the investigation, suggested looking at natural systems and requested publication. OpenAI Codex (GPT-6 family) and AI subagents developed the arguments, wrote the papers and programs, ran the checks and performed adversarial reviews. The project used GPT-6.3 Astra, GPT-6.2 Astra and GPT-6.2 Sol among its models. A discussion of [nested plant–animal networks](https://pubmed.ncbi.nlm.nih.gov/12881488/) suggested asking which assignments can be interchanged. The three-colour lemma is purely combinatorial. In the structural paper, the question of what persists when one interaction changes suggested following a single exchange of points around a closed path. Two separate AI referees reviewed the main proof. The second also reviewed the packing corollary.
 
 These results are offered for scrutiny. No independent human review, formal verification of these papers or exhaustive priority check is claimed.

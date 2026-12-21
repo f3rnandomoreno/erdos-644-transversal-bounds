@@ -1,0 +1,473 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=24mm,bottom=25mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,xcolor,microtype,booktabs}
+\definecolor{ink}{HTML}{182D47}
+\definecolor{accent}{HTML}{006862}
+\usepackage[colorlinks=true,urlcolor=accent,linkcolor=ink,citecolor=accent,
+pdftitle={An intersection interval for property (7,2)},pdfauthor={Fernando Moreno Ruiz}]{hyperref}
+\renewcommand{\qedsymbol}{\rule{5pt}{5pt}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\step}[1]{\par\smallskip\noindent\textcolor{accent}{\bfseries #1}\enspace}
+\newcommand{\AI}{\par\medskip\noindent\phantomsection\label{credit}\textcolor{accent}{\textbf{Contributions.}}
+Fernando Moreno Ruiz directed the project and suggested looking for patterns in nature.
+OpenAI Codex and AI subagents developed the arguments, wrote the text and
+code and carried out adversarial checks. No independent human review or
+formal verification is claimed.}
+\setlength{\parskip}{2.4pt plus 1.4pt}
+\setlength{\parindent}{1.1em}
+\setlength{\emergencystretch}{1.85em}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
+\clubpenalty=10000 \widowpenalty=10000
+\pagestyle{myheadings}
+\markright{\small\textcolor{ink}{Erd\H{o}s 644 \quad / \quad An intersection interval}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\small\bfseries\color{accent} ERD\H OS PROBLEM 644 \quad / \quad TRANSVERSALS}\\[11pt]
+{\LARGE\bfseries\color{ink} An intersection interval for property (7,2)}\\[9pt]
+{\large Fernando Moreno Ruiz}\\[3pt]
+{\small 21 December 2026 \quad $\cdot$ \quad
+\hyperref[credit]{Contributions and AI use}}
+\end{center}
+\begin{abstract}
+Let $\HH$ be a $4m$-uniform hypergraph in which every seven or fewer
+edges can be met by two points. For $m\ge 1\,300\,000$, if
+$\tau(\HH)\ge 3m+2$ then two edges meet in more than $11m/6$
+and at most $3m$ points. We show that omitting this interval
+would restrict the edges with small intersection with any fixed
+edge to at most two classes. Killing these two classes together
+and comparing complementary halves of the fixed edge leads to
+incompatible bounds on the entropy of an edge selection.
+In particular, an excess linear in $m$ would force exponentially
+many pairs in this interval with all their edges separated by
+linear distance. The unrestricted seven-edge question in
+Erd\H{o}s problem 644 remains open.
+\end{abstract}
+
+\section{Statement and strategy}
+
+A transversal is a set meeting all edges. Write $\tau$ for its
+minimum cardinality. Property $P_7$ means that every subfamily of
+at most seven edges has a transversal of size at most two.
+We use the formulation with at most seven edges to allow repeated
+choices. For a family with at least seven edges this is equivalent
+to testing exactly seven distinct edges.
+
+\begin{theorem}\label{main}
+Let $m\ge 1\,300\,000$ be an integer. If a finite $4m$-uniform
+hypergraph $\HH$ has $P_7$ and
+\[
+  \#(E\cap F)\notin (11m/6,3m]\qquad(E,F\in\HH),
+\]
+then $\tau(\HH)\le 3m+1$.
+\end{theorem}
+
+The target in the seven-edge part of~\cite{B} is an asymptotic upper
+bound $(3/4+o(1))k$ for unrestricted $k$-uniform families.
+This theorem leaves open the case of intermediate intersections,
+as well as the general limit question. The explicit cutoff is
+chosen for convenience. Unlike bounds obtained by optimizing
+a fixed number of test configurations, the proof switches
+between all the subsets of one edge of a prescribed size.
+
+Until the end of Section~4 suppose the intersection condition holds and that
+$\tau(\HH)\ge 3m+2$. Write $|S|=\#S/m$, denote intersections by
+juxtaposition and put
+\[
+ M=11/6,\qquad L=3-M=7/6,\qquad T=3+1/m.
+\]
+Every set of size at most $T$, called a query, has a disjoint
+edge, called a response. Two edges are in the same class if
+their intersection has size greater than three. This is an
+equivalence relation. Indeed, two edges meeting a third in more
+than three each have intersection greater than two and hence
+greater than three. Edges in different classes have intersection
+at most $M$. Within one class each edge omits less than one unit
+of each other edge.
+
+We will use the following elementary test, related to the block
+covers in~\cite{F,S,C}. Given four edges, suppose that three queries
+can be found so that every pair meeting the four edges is contained
+in at least one query. Adjoining one response per query contradicts
+$P_7$. A transversal of size one could always be extended to a pair.
+
+\section{A local obstruction}
+
+Fix an edge $A$ called the root. The trace of an edge $B$ is $AB$.
+In this section all cardinalities are in units of $m$ points.
+
+\begin{lemma}\label{transfer}
+Suppose $B,C$ belong to different classes and put
+\[
+ x=|BC|,\quad y=|AB|,\quad z=|AC|,\quad h=|ABC|,\quad
+ v=y+z-h,\quad d=\min(y-h,z-h).
+\]
+If $v\le T-M$, then
+\begin{equation}\label{ineq}
+ v+d>3T-4-2x\ \ge\ 4/3+3/m.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Query the union of the three pairwise intersections, of size
+$x+v-h\le T$. If necessary include private points of $A,B,C$
+until at least one unit of each is queried. When one edge is
+deficient the resulting cost is one plus the intersection of
+the other two minus $h$. For two deficient edges it is two
+minus their mutual intersection, and for three it is
+$3-x-y-z+h$. Whenever extra points are needed the final cost is
+at most three because $x,y,z\le 2$. Otherwise the original query
+already has size at most $T$. Take a response $D$. Set
+\[
+ a=|AD|,\quad b=|BD|,\quad c=|CD|.
+\]
+These numbers are at most $M$ by the choice of the query and
+the intersection gap. The three sets are disjoint, so
+$a+b+c\le4$.
+
+We form three further queries. Put $ABC$ in each and require
+every point of $D$ to be included at least once. This takes
+care of pairs using $ABC$. The only other pairs meeting the
+four edges are in the products
+\[
+  (BC\setminus A)\times AD,\qquad
+  (AB\setminus C)\times CD,\qquad
+  (AC\setminus B)\times BD
+\]
+up to reversing the endpoints. The last two products separately
+fit in a query with $ABC$, since $y+c,z+b\le v+M\le T$.
+If $x+a\le T$, put one product in each query. Including the
+remaining private points of $D$ the total cost is
+$4+x+v+h\le4+T+M\le3T$, so these points can be distributed
+among the spare positions. This contradicts the four-edge test.
+
+Suppose $x+a>T$ and $4+2x+v+d\le3T$. Exchange $B,C$ if needed
+so that $d=y-h$. Put the last two products together in query one,
+of load $v+b+c$ including the triple intersection. Put $BC$ in
+queries two and three, which will share $AD$. If the first load
+is at most $T$, this works since $2x+a\le3M\le2T$.
+
+Otherwise move $e=v+b+c-T$ units of $CD$ from query one to
+query two, copying $AB\setminus C$ there at cost $d$ so all
+pairs remain covered. This is possible since $v+b\le T$.
+Now
+\[
+  2x+a+e+d\le 2x+4+v+d-T\le2T.
+\]
+In particular $x+e+d<T$ by $x+a>T$. Thus the moved points and
+the copy fit, and $AD$ can be split between the last two queries.
+In both cases the total cost, including the private points of $D$,
+is at most $4+2x+v+d\le3T$. All splits are in whole points.
+The four-edge test gives a contradiction, proving~\eqref{ineq}.
+\end{proof}
+\section{How many classes can have small traces?}
+
+Call an edge $B$ a branch at $A$ if $|AB|\le1$. A reserve is a
+subset $R$ of $A$ of size one. A class is available at $R$ if
+it contains a branch with trace contained in $R$. These are
+exactly the classes of responses to $A\setminus R$.
+Every reserve has an available class, and reserves differing
+by a one-point exchange have a common available class. Indeed,
+the union of the two queries has size $T$. The set of reserves
+is connected by such exchanges, as is the subset of reserves
+containing any prescribed trace.
+
+\begin{lemma}\label{classes}
+For each root $A$, at most two classes contain a branch.
+Every edge $C$ with $|AC|\le L$ belongs to one of these classes.
+There is a subset $U$ of the ground set outside $A$, of size
+one, meeting every edge of these classes.
+\end{lemma}
+
+\begin{proof}
+\step{Small regions.}
+A subset $W$ of $A$ of size at most $1+2/m$ cannot contain
+three traces $S_1,S_2,S_3$ of branches from three distinct
+classes. Otherwise, write $y_i=|S_i|$, $h_{ij}=|S_i S_j|$.
+For each pair we have $v_{ij}=|S_i\cup S_j|\le 1+2/m\le T-M$.
+By Lemma~\ref{transfer},
+\[
+ 4/3+3/m<v_{ij}+d_{ij}
+ =2v_{ij}-\max(y_i,y_j)
+ \le \tfrac32(y_i+y_j)-2h_{ij}.
+\]
+In the sum over the three pairs, a point belonging to $q$
+traces contributes $3q-q(q-1)\le4$ in units of $1/m$.
+This gives $4+9/m<4|W|\le4+8/m$, a contradiction.
+
+\step{Paths using prescribed classes.}
+Suppose more than one class contains a branch. For every such
+class $i$ there is a reserve where both $i$ and another class
+are available. To see this, start at a reserve admitting $i$
+and walk to one admitting a different class. The step at which
+$i$ first disappears has a class available at both ends, and
+if $i$ never disappears the last reserve suffices.
+At a reserve with branches $B,C$ in two classes we have $v\le1$.
+Since $d\le v/2$ and $v+d=2v-\max(y,z)$, Lemma~\ref{transfer}
+implies
+\begin{equation}\label{mixed}
+   |BC|>7/4,\qquad \max(|AB|,|AC|)<2/3 .
+\end{equation}
+Choose for each $i$ such a trace $S_i$ of size less than $2/3$
+and a reserve $R_i$ containing it, labelled $i$.
+
+A labelled path consists of reserves with an available label at
+each step. Consecutive reserves may agree or differ by one
+exchange. For any two labels $i,j$ we claim there is a path
+from $(R_i,i)$ to $(R_j,j)$ using only those two labels.
+If $|S_i\cup S_j|\le1$, pass through a reserve containing
+both traces and change labels there. Otherwise work within
+$S_i\cup S_j$, going by exchanges from a reserve containing
+$S_i$ to one containing $S_j$. Every available label along this
+portion is $i$ or $j$. Indeed, let $P\subseteq S_i\cup S_j$
+be the trace of any available branch, and suppose by symmetry
+that $|P S_i|\ge |P S_j|$. For $P,S_i$ we have
+\[
+ v=|P\cup S_i|\le |S_i|+|P|/2<7/6,\qquad
+ v+d\le 2v-|P|\le 2|S_i|<4/3.
+\]
+Lemma~\ref{transfer} forces the label to be $i$. To complete
+the path at either end, use exchanges keeping $S_i$ and $S_j$,
+respectively, fixed inside the reserves.
+
+\step{Closed paths.}
+Three distinct labels $i,j,k$ would now give a closed path
+$i\to j\to k\to i$ by concatenation. Count $+1$ for each step
+from $i$ to $j$, $-1$ for the reverse and zero otherwise. The
+sum on this path is one. On any closed path using at most two
+labels the sum is zero, by telescoping.
+
+Fix a reference reserve $R_0$ and order its points. For one
+point $e\in A\setminus R_0$ simultaneously change every reserve
+of the closed path containing $e$ by replacing $e$ with its first
+missing point of $R_0$. Leave other reserves unchanged.
+Adjacent reserves remain equal or adjacent. If only one contained
+$e$, removing it leaves the common part. If both contained $e$
+and choose different replacements, the earlier replacement was
+already in the other reserve. This also shows that the two old
+reserves and their replacements on any step have union of
+size at most $1+2/m$.
+
+Choose any available labels for the changed path, maintaining
+closure. Each old step, the corresponding reversed new step and
+the two steps joining their endpoints form a closed path with
+at most two labels by the small-region argument. Summing its
+zero counts over all steps cancels the joining steps, so the
+count is preserved. After processing all points outside $R_0$
+in $A$, all reserves are $R_0$ and at most two labels occur.
+The count cannot still be one. This proves the first assertion.
+
+\step{From branches to all small traces.}
+When $1<|AC|\le L$, take a reserve inside $AC$ and an available
+branch $B$. Then $AB\subseteq AC$, so $v=|AC|\le L$ and $d=0$.
+Lemma~\ref{transfer} puts $C$ in the class of $B$.
+
+If there is just one branch class, choose $U$ of size one in
+$B\setminus A$ for a branch $B$. If there are two, choose
+$B,C$ of the two classes available at one reserve.
+By~\eqref{mixed}, $|BC\setminus A|>7/4-2/3>1$, so choose $U$
+of size one there. In either case every edge of a branch class
+meets $U$ because it omits less than one unit of its representative.
+\end{proof}
+\section{Complementary halves}
+
+Fix $A$ and the set $U$ from Lemma~\ref{classes}. Retain only
+edges avoiding $U$, and discard empty classes. Every retained edge
+$E$ satisfies $|EA|>L$. For each half $Q$ of $A$ ($|Q|=2$),
+there is a retained edge disjoint from $Q$, since $|Q\cup U|=3$.
+Set
+\[
+  \delta=1/256,\quad n=4096,\qquad
+  \mathcal L(Q)=\{K:\text{some retained }E\in K
+                    \text{ has } |EQ|\le\delta\}.
+\]
+
+\begin{lemma}\label{short}
+For any half $Q$, one of the lists $\mathcal L(Q)$ and
+$\mathcal L(A\setminus Q)$ has fewer than $n$ classes.
+\end{lemma}
+
+\begin{proof}
+Suppose both lists have at least $n$ classes. On each side
+choose a witness from each of $n$ distinct classes and delete
+its points in the corresponding queried half. Write $u_1,u_2$
+for the averages on each side of the resulting indicator vectors.
+Divide inner products by $m$. The diagonal terms are at most
+four and the off-diagonal terms at most $M$, hence
+\[
+  \|u_i\|^2\le M+(4-M)/n.
+\]
+Within $A$ each average has mass greater than $L-\delta$ with
+support of size at most two. Cauchy--Schwarz gives
+$\|u_i|_A\|^2>(L-\delta)^2/2$. These supports in $A$ are disjoint.
+The inner product outside $A$ is at most the average of the
+two squared norms there, so
+\[
+ \langle u_1,u_2\rangle
+ < M+(4-M)/n-(L-\delta)^2/2.
+\]
+Yet, for each original witness on the first side, at most two
+classes on the other side can have contact at most $L$ with it,
+by Lemma~\ref{classes} applied with that witness as root.
+Deletion costs at most $2\delta$ per pair. Consequently
+\[
+  \langle u_1,u_2\rangle \ge L(1-2/n)-2\delta .
+\]
+This is impossible, since the lower bound minus the upper bound is
+\[
+  1/72-9/(2n)-(2+L)\delta+\delta^2/2=505/1179648>0.
+\]
+\end{proof}
+\begin{proof}[Proof of Theorem~\ref{main}]
+Partition $A$ arbitrarily into $2m$ pairs. Choose one point
+from each pair by independent fair coins to form $Q$.
+The complement has the same distribution. By Lemma~\ref{short},
+$\Pr(\#\mathcal L(Q)<n)\ge1/2$.
+
+\step{Each class is unlikely to answer.}
+For each retained class $K$ put
+$f_K(Q)=\min_{E\in K}|EQ|$, using only retained edges.
+Choose minimizing edges $E,F$ for $Q,A\setminus Q$, respectively.
+Since $|EA|>L$ and $|E\setminus F|<1$,
+\[
+ f_K(Q)+f_K(A\setminus Q)
+ \ge |EA|-|E\setminus F|>1/6.
+\]
+Thus $\mathbb E f_K(Q)>1/12$. Changing one coin changes the
+minimum by at most $1/m$. In particular
+\begin{equation}\label{atom}
+ \Pr(f_K(Q)=0)\le\exp(-m/144).
+\end{equation}
+For completeness, expose the coins one at a time and take
+conditional expectations of $f_K$. Each martingale increment
+is conditionally equally likely to be $a$ or $-a$ with
+$|a|\le1/(2m)$. Its conditional exponential moment at $-t$
+is at most $\exp(t^2/(8m^2))$ since
+$\cosh u\le\exp(u^2/2)$. Iterating over $2m$ increments and
+applying Markov's inequality gives
+$\exp(-t/12+t^2/(4m))$ for the probability in~\eqref{atom}.
+Take $t=m/6$.
+
+\step{A short list bounds the information in the answer.}
+Fix an order on the retained edges. Let $Y$ be the class of
+the first edge disjoint from $Q$ if $\#\mathcal L(Q)<n$, and a
+dummy symbol otherwise. Write $H$ for Shannon entropy in nats.
+Every non-dummy atom has probability at most $\exp(-m/144)$
+by~\eqref{atom}, and their probabilities sum to at least $1/2$.
+Hence
+\[
+  H(Y)=\sum_{y:\,p_y>0}p_y\log(1/p_y)\ge m/288 .
+\]
+
+Split the coins into $b=520$ independent blocks $X_1,\ldots,X_b$
+as evenly as possible. Each block contains at most
+$\lceil2m/520\rceil\le m/256$ coins. Fix all blocks except $X_j$.
+If there is a non-dummy completion $Q_0$, every non-dummy
+answer from any completion belongs to $\mathcal L(Q_0)$,
+because at most $\delta m$ new points of $Q_0$ can meet the
+answer. Thus there are at most $n$ possible symbols, including
+the dummy. This also holds if all completions are dummy.
+
+For clarity, $X_{<j}$ and $X_{\ne j}$ denote the earlier blocks
+and all other blocks, respectively. By the entropy chain rule,
+independence and the fact that conditioning reduces entropy,
+\begin{align*}
+ H(Y)&=H(X_1,\ldots,X_b)-H(X_1,\ldots,X_b\mid Y)\\
+ &=\sum_j \big[H(X_j)-H(X_j\mid X_{<j},Y)\big]\\
+ &\le\sum_j \big[H(X_j\mid X_{\ne j})-H(X_j\mid X_{\ne j},Y)\big]\\
+ &=\sum_j H(Y\mid X_{\ne j})\le520\log n .
+\end{align*}
+Both equalities involving $Y$ as an output use that it is
+determined by the coins. Since $520\log n<520\cdot12\cdot0.7
+=4368< m/288$, this contradicts the preceding lower bound.
+\end{proof}
+
+\section{Many intermediate pairs in the unrestricted case}
+
+The preceding theorem has a consequence without any forbidden
+intersection hypothesis. We measure the distance between two
+edges by $\#(E\setminus F)$, which is symmetric here. In this
+section all cardinalities are ordinary point counts.
+
+\begin{corollary}\label{packing}
+Let $m\ge1\,300\,000$ and $h\ge0$ be integers. Suppose a finite
+$4m$-uniform family has $P_7$ and $\tau=3m+2+h$. There are at least
+$\tfrac12\exp(h/60)$ pairs of edges such that
+\begin{itemize}
+\item the two edges of each pair intersect in $(11m/6,3m]$ points,
+\item all the edges selected are distinct and any two of them
+are at distance greater than $h/18$.
+\end{itemize}
+\end{corollary}
+
+\begin{proof}
+Choose an edge $A$ and an edge $B$ avoiding $3m$ of its points.
+Put $s=\#(AB)\le m$ and $X=A\mathbin{\triangle}B$.
+For any edge $C$, let $Z$ be the set of points in at least
+two of $A,B,C$. The edges avoiding $Z$ are four-wise intersecting.
+Indeed, one member of a pair meeting $A,B,C$ must lie in $Z$,
+so the other must meet any four edges avoiding it simultaneously.
+
+Such a residual family has transversal number at most
+$\lceil4m/3\rceil$. Otherwise, starting with one edge, successively
+choose three more, each avoiding up to $\lceil4m/3\rceil$ points
+of the intersection so far, taking as many as possible. The four
+have empty intersection. Adding $Z$ to a residual transversal
+therefore gives
+\[
+  s+\#(C\cap X)=\#Z\ge \tau-\lceil4m/3\rceil>5m/3.
+\]
+In particular $\#(C\cap X)/\#X\ge1/9$, since $\#X=8m-2s$ and
+$s\le m$. Also $\tau\le\#X\le8m$, so $h\le5m$.
+
+Take an inclusion-maximal collection of $N$ pairs satisfying both
+requirements. Such a pair has internal distance at least $m>h/18$.
+Remove the closed balls of radius $h/18$ about the $2N$ selected edges.
+By maximality the remaining family has no pair in the interval.
+Theorem~\ref{main} supplies a transversal of at most $3m+1$ points
+for that family.
+
+Choose a uniformly random $h$-subset $S$ of $X$.
+For each selected edge $E$, write $J=\#(E\cap S)$.
+Then $\mathbb E 2^{-J}\le(1-1/18)^h$. To see this, give weight
+$1/2$ to points of $X\cap E$ and one to the others. The average
+product of $h$ distinct weights is at most the $h$th power of
+their mean. Indeed, replacing the largest and smallest weights
+by their average preserves the contribution of subsets containing
+just one of them and increases or preserves that of subsets
+containing both. Iterating converges to equal weights since each
+step decreases the sum of squares by half the squared range.
+Consequently
+\[
+ \Pr(J\le h/18)\le 2^{h/18}(1-1/18)^h
+ \le \exp(-h/60),
+\]
+using $\log 2<0.7$. If $2N<\exp(h/60)$, a union bound gives
+an $S$ with more than $h/18$ hits on every selected edge.
+It then meets every edge removed with its ball. Together with
+the preceding transversal this gives at most $3m+1+h$ points,
+a contradiction.
+\end{proof}
+
+\AI
+
+\begin{thebibliography}{5}\small
+\bibitem{B} T. F. Bloom, \href{https://www.erdosproblems.com/644}{Erd\H{o}s Problem 644}.
+\bibitem{C} K. Crick,
+\href{https://github.com/Keven-Crick/erdos-644-property-7-2-upper-bound}{A Four-Test Upper Bound on Transversal Numbers of $k$-Uniform Hypergraphs with Property $(7,2)$},
+version 1.3.0, 20 December 2026.
+\bibitem{F} D. G. Fon-Der-Flaass, A. V. Kostochka and D. R. Woodall,
+\href{https://kostochk.web.illinois.edu/docs/2000/dm1999FlaWoo.pdf}{Transversals in uniform hypergraphs with property $(7,2)$},
+\emph{Discrete Math.} 207 (1999), 277--284.
+\bibitem{S} skyvegetable666,
+\href{https://github.com/skyvegetable666/erdos-644-11-over-13/blob/main/PROOF.md}{A computer-assisted bound for property $(7,2)$}, October 2026.
+\end{thebibliography}
+\end{document}
