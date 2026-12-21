@@ -1,0 +1,275 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=24mm,bottom=25mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,xcolor,microtype,booktabs}
+\definecolor{ink}{HTML}{182D47}
+\definecolor{accent}{HTML}{006862}
+\usepackage[colorlinks=true,urlcolor=accent,linkcolor=ink,citecolor=accent,
+pdftitle={A four-fifths bound for property (8,2)},pdfauthor={Fernando Moreno Ruiz}]{hyperref}
+\renewcommand{\qedsymbol}{\rule{5pt}{5pt}}\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\step}[1]{\par\smallskip\noindent\textcolor{accent}{\bfseries #1}\enspace}
+\newcommand{\AI}{\par\medskip\noindent\phantomsection\label{credit}\textcolor{accent}{\textbf{Contributions.}}
+Fernando Moreno Ruiz directed the project and requested submission.
+OpenAI Codex and AI subagents developed the arguments, wrote the text and
+code and carried out adversarial checks. No independent human review or
+formal verification is claimed.}
+\setlength{\parskip}{2.4pt plus 1.4pt}
+\setlength{\parindent}{1.1em}
+\setlength{\emergencystretch}{1.85em}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
+\clubpenalty=10000 \widowpenalty=10000
+\pagestyle{myheadings}
+\markright{\small\textcolor{ink}{Erd\H{o}s 644 \quad / \quad Eight local edges}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\small\bfseries\color{accent} ERD\H OS PROBLEM 644 \quad / \quad TRANSVERSALS}\\[11pt]
+{\LARGE\bfseries\color{ink} A four-fifths bound for property (8,2)}\\[9pt]
+{\large Fernando Moreno Ruiz}\\[3pt]
+{\small 21 December 2026 \quad $\cdot$ \quad
+\hyperref[credit]{Contributions and AI use}}
+\end{center}
+
+\noindent A transversal is a set meeting every edge of a hypergraph.
+Write $\tau$ for its minimum size. Let $P_r$ mean that every subfamily of
+at most $r$ edges has a transversal of size at most two. We give an
+integer bound for arbitrary $k$-uniform families with $P_8$.
+
+\begin{theorem}\label{main}
+If $\HH$ is a family of $k$-element sets with $P_8$, then
+\[
+  \tau(\HH)\le\max\{2,\ceil{4k/5}\}\qquad (k\ge1).
+\]
+If one tests only eight \emph{distinct} members, the bound is
+$\max\{7,\ceil{4k/5}\}$.
+\end{theorem}
+
+Crick~\cite{C} obtained $\floor{4k/5}+2$, improving on
+$\floor{21k/25}+2$ from Xiang~\cite{X}. For $k\ge2$ we save
+two points over Crick when $5\mid k$ and one otherwise, with the
+same leading coefficient. The bound also applies to every $P_r$
+with $r\ge8$. The limit questions in Erd\H{o}s problem 644~\cite{B}
+remain open. The proof needs no computation.
+
+\section{Five blocks from three edges}
+
+Fix $k\ge2$ and set
+\[
+ M=\ceil{4k/5},\qquad h=\floor{M/2},\qquad
+ T=2M-k-(k\bmod 2).
+\]
+The threshold $T$ is even and satisfies $k-M\le T\le M$ since
+$3M-2k\ge1$ and $M\le k$.
+
+Take three edges $E_a,E_b,E_s$ with empty common intersection.
+Let $P_a=E_b\cap E_s$, and define $P_b,P_s$ cyclically. Write
+$a,b,s$ for their sizes and $Q_i$ for the points belonging only to
+$E_i$ among the three chosen edges. Then
+\[
+ q_a=|Q_a|=k-b-s,\quad q_b=k-a-s,\quad q_s=k-a-b.
+\]
+Every two-point transversal of the three edges has a point in some
+$P_i$ and its partner in $E_i$. Thus the pairs to be covered are all
+pairs between different $P$-regions and all pairs from $P_i$ to $Q_i$.
+No singleton works.
+
+\begin{lemma}\label{blocks}
+If $a,b\le h$ and $s\le T$, five sets of at most $M$ points suffice
+to contain every such pair, both endpoints in the same set. Hence
+$P_8$ implies $\tau(\HH)\le M$ in the presence of these three edges.
+\end{lemma}
+
+For the last implication, if $\tau>M$, choose an edge avoiding each
+of the five sets. Any pair hitting the original three misses one of
+these five additional edges. Repetitions may be discarded.
+
+\newpage
+\section{The assignment of private points}
+
+\begin{proof}[Proof of Lemma~\ref{blocks}]
+Partition $P_s=S_L\sqcup S_R$ as evenly as possible. Let $s_i=|S_i|$,
+so $s_i\le T/2\le M-k/2$. Start the five blocks with the following
+fixed contents, for $i=L,R$,
+\[
+   A_i=P_a\cup S_i,\qquad B_i=P_b\cup S_i,\qquad C=P_a\cup P_b.
+\]
+These cover all pairs between the three $P$-regions. Their sizes fit,
+since $a+b\le M$ and $h+T/2\le M/2+M-k/2\le M$.
+
+Give each block as many slots as it still has room for. The following
+table describes which slots may be used for a point. Every point
+of $Q_s$ makes two requests, one for each side.
+\[
+\begin{array}{ccl}
+\toprule
+\text{Request type} &\text{Number}&\text{Eligible blocks}\\
+\midrule
+ a&q_a&A_L,\ A_R,\ C\\
+ b&q_b&B_L,\ B_R,\ C\\
+ s_L&q_s&A_L,\ B_L\\
+ s_R&q_s&A_R,\ B_R\\
+\bottomrule
+\end{array}
+\]
+A matching of all requests will suffice. Each $Q_a$ point will share
+a block with the whole of $P_a$, and likewise for $Q_b$. Each $Q_s$
+point will share one block with $S_L$ and another with $S_R$.
+
+For Hall's condition it suffices to check whole types, since all
+requests of a type have the same neighbors. For any collection of
+types, add the number of requests to the fixed contents of their
+eligible blocks, counted once per block. The resulting total must
+be at most $M$ times the number of eligible blocks. Here are all
+$15$ nonempty collections, using $x=a$ or $b$ and $i=L$ or $R$.
+\[
+\begin{array}{lcrr}
+\toprule
+\text{Types}&\text{Cases}&\text{Total or upper bound}&\text{Capacity}\\
+\midrule
+ x &2& k+3x &3M\\
+ s_i &2& k+2s_i &2M\\
+ s_L,s_R&1&2k+2s&4M\\
+ x,s_i&4&2k+2x+s_i&4M\\
+ \text{All other collections}&6&4k&5M\\
+\bottomrule
+\end{array}
+\]
+For example, the fourth row with $a,s_L$ gives
+$q_a+q_s+3a+2b+s+s_L$. The final row uses all five blocks and
+$3a+3b+2s+q_a+q_b+2q_s=4k$. The first and fourth rows use
+$k+3M/2\le3M$ and $3k/2+2M\le4M$. The others follow directly
+from $s_i\le M-k/2$ and $4k\le5M$.
+
+Hall's theorem now gives the assignment. The two requests of a
+$Q_s$ point always go to distinct blocks.
+\end{proof}
+
+\newpage
+\section{A maximal intersection below an even threshold}
+
+Suppose that $\tau>M$. Choose an edge and avoid $M$ of its points
+with a second edge. Their intersection has size at most $k-M\le T$,
+since the integer $3M-2k$ is positive. Among distinct pairs with
+intersection size at most $T$, choose one with maximum such size $s$.
+This selection is possible even for an infinite family.
+
+Avoid the whole intersection and $M-s$ points divided as evenly as
+possible between the two exclusive parts. The selection fits since
+$M\le k$ and touches both edges, including when $s=0$ since $M\ge2$.
+The new edge gives a triple with empty common intersection, with its
+other intersection sizes satisfying
+\[
+ a,b\le U=k-s-\floor{(M-s)/2}=\ceil{(2k-M-s)/2}.
+\]
+If $s\ge h+1$, then $U\le h$ since
+$2k\le\floor{5M/2}\le M+3h+1$. Lemma~\ref{blocks} rules this out.
+Thus $s\le h$. If both $a,b\le T$, maximality forces $a,b\le s\le h$,
+again contradicting Lemma~\ref{blocks}. This selection adapts the maximum below a
+threshold used in Case 4 of Fon-Der-Flaass, Kostochka and Woodall~\cite{F}.
+
+Hence one of $a,b$ exceeds $T$, giving $U>T$, or equivalently
+\[
+             s+(5M-4k)<2(k\bmod 2).
+\]
+Here $5M-4k=k\bmod5$. Thus $k$ is odd, $k\ge5$, and either $s=0$
+or $s=1$ with $k\equiv5\pmod{10}$. By maximality all intersections
+of distinct edges have size at most $s$ or at least
+\[
+              D=T+1=2M-k\ \ge\ 3k/5.
+\]
+
+\step{An observation on intersecting classes.}
+If every list of at most $j+1$ edges in a nonempty class has a common
+point, the class has a transversal of size at most $\ceil{k/j}$.
+Partition a fixed edge into $j$ parts as evenly as possible.
+Otherwise one could choose an edge missing each part and contradict
+the hypothesis with these edges and the fixed one.
+
+\step{The case $s=0$.}
+Intersection of size at least $D$ defines an equivalence relation
+since $2D-k\ge k/5>0$. Distinct classes have disjoint supports.
+There are at most two classes by $P_8$, and the selected pair shows
+there are two. Any seven or fewer edges of one class have a common
+point, by including a member of the other class in the local test.
+Thus $\tau\le2\ceil{k/6}\le M$ for $k\ge5$.
+
+\step{The case $s=1$ at $k=5$.}
+Here $M=4$, $T=2$, $U=3$. One of $a,b$ is three, and the other
+is at most one by maximality and $a+b\le5$. Relabel to put the
+three last. Number points from zero in consecutive regions
+$P_a,P_b,P_s,Q_a,Q_b,Q_s$. Each of the following five blocks per row
+has size four. A letter X denotes point 10.
+\[
+\begin{array}{c|ccccc}
+ (a,b,s)&\multicolumn{5}{c}{\text{Blocks}}\\
+ (1,0,3)&0124&0357&1278&129\mathrm X&389\mathrm X\\
+ (1,1,3)&0125&1346&2789&0347&3489
+\end{array}
+\]
+They cover respectively all $17$ and $18$ required pairs by inspection.
+
+\newpage
+\section{The last case and conclusion}
+
+\step{The case $s=1$ at $k\ge15$.}
+We have $D=3k/5$ and $M=4k/5$. Again intersection of size at least
+$D$ defines an equivalence relation, since $2D-k=k/5>1$.
+Within any class, $2k/5+1$ points of a single edge meet every member.
+One class cannot suffice for a counterexample.
+
+With at least three classes, three representatives of distinct
+classes must have a common point, by Lemma~\ref{blocks} applied
+otherwise to their intersections of size at most one.
+The common point is the unique intersection of each pair.
+For any other edge choose two of the three representatives outside
+its class. The same argument forces the edge to contain that very
+point. This too is impossible.
+
+There remain two classes. Each has transversal number at least
+$M+1-(2k/5+1)=2k/5\ge6$. Suppose a subfamily $\FF$ of at most
+four edges in the first class has no common point. Put
+$W=\bigcup\FF$. Choose $B_1$ in the second class and then $B_2$
+in that class avoiding $T_1=B_1\cap W$, which has at most four
+points. Thus $T_1$ and $T_2=B_2\cap W$ are disjoint.
+
+A pair meeting $\FF$ uses two points of $W$, so to hit both
+$B_i$ it must have one endpoint in each $T_i$. The viable pairs
+form a matching. Indeed, given $x\in T_1$ choose $F\in\FF$ with
+$x\notin F$. Any partner of $x$ belongs to $F\cap B_2$, a set of
+size at most one. The argument for $T_2$ is the same. A fixed
+$F\in\FF$ contains at most two points of $T_1\cup T_2$ and meets
+every viable pair. Hence there are at most two viable pairs.
+A third edge of the second class can avoid all four or fewer
+endpoints, contradicting $P_8$ on at most seven edges.
+
+Thus any four or fewer edges in either class have a common point.
+The observation with $j=3$ gives
+$\tau\le2\ceil{k/3}\le4k/5$ for $k\ge15$. This ends the contradiction.
+
+\step{Conventions.}
+For $k=1$ two distinct singletons attain two and three would violate
+$P_8$. With eight or more edges a smaller test extends to eight distinct
+edges. With fewer, take one point per edge. Seven disjoint edges
+explain the term seven when only exactly eight distinct edges are tested.
+This proves Theorem~\ref{main}. \hfill\qedsymbol
+
+\AI
+
+\begin{thebibliography}{4}\small
+\bibitem{B} T. F. Bloom, \href{https://www.erdosproblems.com/644}{Erd\H{o}s Problem 644}.
+\bibitem{C} K. Crick,
+\href{https://github.com/Keven-Crick/erdos-644-property-r2-transversal-bounds}{Upper Bounds on Transversal Numbers of $k$-Uniform Hypergraphs with Property $(r,2)$ for $r\in\{8,9,10\}$},
+version 1.0.0, 18 December 2026.
+\bibitem{F} D. G. Fon-Der-Flaass, A. V. Kostochka and D. R. Woodall,
+\href{https://kostochk.web.illinois.edu/docs/2000/dm1999FlaWoo.pdf}{Transversals in uniform hypergraphs with property $(7,2)$},
+\emph{Discrete Math.} 207 (1999), 277--284, p.~283.
+\bibitem{X} C. Xiang, \href{https://aixiv.online/pdf/2612.03865v1}{Kernel-Verified Transversal Upper Bounds for Uniform Hypergraphs with Properties $(7,2)$ and $(8,2)$}, December 2026, Theorem 1.2 and p.~12 (suggestion to try multiple masks with five blocks).
+\end{thebibliography}
+\end{document}
