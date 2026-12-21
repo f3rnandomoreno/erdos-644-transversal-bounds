@@ -1,0 +1,945 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=24mm,bottom=25mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,xcolor,microtype,booktabs}
+\definecolor{ink}{HTML}{182D47}
+\definecolor{accent}{HTML}{006862}
+\usepackage[colorlinks=true,urlcolor=accent,linkcolor=ink,citecolor=accent,
+pdftitle={Mean intersections and fractional transversals for property (7,2)},
+pdfauthor={Fernando Moreno Ruiz}]{hyperref}
+\renewcommand{\qedsymbol}{\rule{5pt}{5pt}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\step}[1]{\par\smallskip\noindent\textcolor{accent}{\bfseries #1}\enspace}
+\setlength{\parskip}{2.4pt plus 1.4pt}
+\setlength{\parindent}{1.1em}
+\setlength{\emergencystretch}{1.8em}
+\clubpenalty=10000 \widowpenalty=10000
+\pagestyle{myheadings}
+\markright{\small\textcolor{ink}{Erd\H{o}s 644 \quad / \quad Mean intersections}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\small\bfseries\color{accent} ERD\H OS PROBLEM 644 \quad / \quad TRANSVERSALS}\\[11pt]
+{\LARGE\bfseries\color{ink} Mean intersections and fractional\\[3pt]
+transversals for property (7,2)}\\[9pt]
+{\large Fernando Moreno Ruiz}\\[3pt]
+{\small 21 December 2026 \quad $\cdot$ \quad
+\hyperref[credit]{Contributions and AI use}}
+\end{center}
+\begin{abstract}
+Let $\HH$ be a finite $4m$-uniform hypergraph in which every seven
+or fewer edges have a transversal of size at most two. If more than
+$3m$ points are needed to meet all edges, then two independent
+edges with any common distribution have expected intersection
+size greater than $(1+1/3600)m$. Consequently the fractional
+transversal number is less than $14400/3601$. The argument extends
+to nonempty edges of size at most $k\le4m$, giving the bound
+$3600k/(3601m)$ for the fractional transversal number.
+It also forces more than $(21/20)^m$ edges, any two of which
+differ in more than $m/2$ points in each direction.
+We derive inequalities on three and four edges by selecting further
+edges disjoint from prescribed sets. A convex minimization decomposes
+a probability law into weighted pairs to which these inequalities
+apply. We obtain an explicit margin by using the same two responses
+in three different tests and then averaging over triples. The proof uses no
+computer calculations.
+\end{abstract}
+
+\section{The question}
+
+A transversal of a hypergraph $\HH$ on a finite set $V$ is a set meeting
+every edge. Its minimum cardinality is $\tau(\HH)$. A fractional transversal
+assigns nonnegative weights to the points of $V$ such that the sum on
+each edge is at least one. Its minimum total weight is $\tau^*(\HH)$.
+Write $P_7$ for the property that every subfamily of size at most seven
+has a transversal of size at most two. This allows repeated edges in a
+test. When edges repeat, incidences refer to labelled positions
+in the list. For families of at least seven edges it suffices to test seven
+distinct edges, since a shorter list can be extended.
+
+\begin{theorem}\label{main}
+Let $m\ge1$ be an integer and let $\HH$ be a finite $4m$-uniform
+hypergraph with $P_7$ and $\tau(\HH)>3m$. Then
+\begin{enumerate}
+\item for independent $A,B$ drawn from any one probability law on
+$\HH$, we have
+\[\mathbb E\,\#(A\cap B)>(1+1/3600)m,\]
+\item $\tau^*(\HH)<14400/3601$.
+\end{enumerate}
+\end{theorem}
+
+The seven-edge part of Erd\H{o}s problem~644 \cite{B} asks whether
+the maximum \emph{integer} transversal number for $k$-uniform hypergraphs is
+$(3/4+o(1))k$. For integer upper bounds see \cite{F,C,M}.
+The strict hypothesis $\tau>3m$ occurs in the parity construction
+of Fon-Der-Flaass, Kostochka and Woodall~\cite[Theorem 1]{F}.
+For $m\ge10$ they take all $4m$-subsets of a $(7m+1)$-set meeting
+a fixed $4m$-subset in an odd number of points. This family has
+$P_7$ and $\tau=3m+1$, yet giving each point weight $1/(4m)$
+shows $\tau^*\le(7m+1)/(4m)$.
+
+The research notes in~\cite{P} use three independent edges sampled
+from a normalized fractional matching to obtain the asymptotic upper
+endpoint $(18+2\sqrt{51})/5$ for $\tau^*$ when $\tau/k$ stays
+strictly above $3/4$. Corollary~\ref{cor:rank} below lowers that
+endpoint to $14400/3601$ and gives a stronger bound depending on
+$\tau/k$. Our mean intersection estimate holds for every common law.
+The unrestricted integer asymptotic and the general limit question
+remain open here.
+
+Use $AB$ for $A\cap B$ and $|W|=\#W/m$ for normalized size.
+We call $w(A,B)=|AB|$ the contact of two edges. Products $U\times W$
+denote pairs with one point in each set. All sets in the proof are
+ordinary finite sets. A size prescribed in these units is always an
+integer multiple of $1/m$ when points are selected.
+
+We assume the hypotheses of Theorem~\ref{main} through Section 6.
+A \emph{query} is a subset of at most $3m$ points, or three units.
+A request for $t$ units of a set means selecting $mt$ points.
+The number of edges and the number of points in a transversal are
+ordinary counts. Each query has a disjoint edge, called a response.
+After selecting $j$ edges, suppose all pairs meeting
+them can be covered by at most $7-j$ queries, where a query must
+contain \emph{both} points to cover a pair. Then the responses to
+these queries give a contradiction. Indeed any transversal of size two
+would miss a response. A one-point transversal is included by allowing
+the two points to coincide.
+\section{Three edges}
+
+The first lemma adapts the transfer of a product between queries
+in~\cite[Section 2]{M}. Here we allow two products to exceed the
+capacity and impose no gap in the possible intersection sizes.
+
+\begin{lemma}\label{lem:triangle}
+For three edges with contacts $x\ge y\ge z$ and common intersection
+of normalized size $h$,
+\[
+ 3x>5+h \qquad\text{or}\qquad 2x+2y+z>5+2h .
+\]
+\end{lemma}
+\begin{proof}
+Suppose both inequalities fail. Write $A_1,A_2,A_3$ for the edges,
+$J$ for their intersection, $P_i=A_jA_\ell$ for $\{i,j,\ell\}=\{1,2,3\}$,
+and $w_i=|P_i|$. Put $\sigma=x+y+z$ and $Z=\bigcup P_i$.
+Since $5z\le5+2h$ and $h\le z$, we have $h\le z\le5/3$. Hence
+\[
+ |Z|=\sigma-2h\le(5+z-2h)/2\le3,\qquad
+ 2\sigma\le5+2h+z\le10.
+\]
+
+Start a query with $Z$ and put in
+$(2w_i-2-w_j-w_\ell+h)_+$ additional points belonging only to $A_i$
+among the three edges, for each $i$. This ensures that at least
+$2w_i-2$ of $A_i$ is queried. The points exist since $w_i\le x<3$.
+Two positive supplements would imply
+$w_i+w_j>4+2(w_\ell-h)\ge4$, whereas $x+y\le(5+h)/2<4$.
+Any positive supplement thus corresponds to $x$ and brings the
+cost to $3x-2-h\le3$.
+
+Let $D$ be a response. The sets $D_i=DA_i$ are disjoint, and their
+sizes $q_i$ satisfy
+\[
+ \sum_i q_i\le4,\qquad 2w_i+q_i\le6.
+\]
+Every pair meeting $A_1,A_2,A_3,D$ belongs to some $P_i\times D_i$
+or to $J\times D$. Indeed, a point meeting two of the first three
+edges lies in $Z$ and misses $D$. We shall put $J$ in each of three
+queries, include every point of $D$ at least once and keep each
+pair of each product together in some query.
+
+Say $i$ overflows if $w_i+q_i>3$. All three cannot overflow since
+$\sigma+\sum q_i\le9$. With no overflow put $P_i\cup D_i$ in
+query $i$ and use the spare space for the remaining points of $D$.
+The total cost is $4+\sigma\le9$.
+
+If $i,j$ overflow, fill one query with $P_i$ and $3-w_i$ of $D_i$,
+and another similarly for $j$. Put $Z$ and all remaining points
+of $D$ in the third. Its size is
+\[
+ \sigma-2h+4-(3-w_i)-(3-w_j)
+ =2w_i+2w_j+w_\ell-2h-2\le3.
+\]
+
+For a single overflow write $(w,q)$ for its sizes, $(u,b),(v,c)$
+for the others. Repeat the set of size $w$ in the last two queries
+and split the set of size $q$ between them. The other products
+together cost $u+v-h+b+c$ in the first query. If this fits, the split
+is possible by $2w+q\le6$, and the total cost including the rest of
+$D$ is at most
+\[
+ 4+2w+u+v-h\le4+2x+2y+z-2h\le9.
+\]
+Here $y\ge h$.
+
+Otherwise let $e=u+v-h+b+c-3>0$. We may arrange
+$u+v-h+b\le3$. If both orientations failed, we would have
+$b+c>6-2u-2v+2h$, which with $q>3-w$ gives
+$w+2u+2v>5+2h$. Move $e\le c$ points of the side of size $c$
+to the second query and copy the opposite side there, at extra
+cost $v-h$. The total cost with $D$ included is at most
+$4+2w+u+2v-2h\le9$. The first query is full, so
+$2w+e+v-h+q\le6$. As $w+q>3$, the second query starts with
+$w+e+v-h<3$. Thus the split of the side of size $q$ fits, as do
+the remaining points of $D$. In every case the three queries
+contradict $P_7$.
+\end{proof}
+
+We will often use the consequence that if three contacts $i,j,k$
+are all at most $5/3$, then
+\begin{equation}\label{eq:weak}
+ 2(i+j+k)-\min(i,j,k)>5 .
+\end{equation}
+
+\begin{lemma}\label{lem:products}
+Let $A,B,D,E$ be edges, $K=BDE$, $\kappa=|K|$ and
+$b=|AB|+|AD|+|AE|$. If $AK=\varnothing$ and $\kappa\le1$,
+let $U_i$ be the points of $A$ belonging to exactly one of
+$B,D,E$, namely $i$. Put $u=\max_i|U_i|$, $y=|BD|$. Then
+\begin{align}
+ \kappa+b+u&>2,\label{eq:split}\\
+ \kappa+2b-|U_E|&>2 \qquad\text{if } b+y-\kappa\le3.\label{eq:fixed}
+\end{align}
+\end{lemma}
+\begin{proof}
+Suppose one assertion fails. In either case $\kappa+b\le2$. Put $W=A(B\cup D\cup E)$. Let $V_2$
+be its part in two of $B,D,E$, of size $v$, and $U_i$ its part in
+just one of them, indexed by $i\in\{B,D,E\}$. Thus $|W|=b-v$.
+Choose $F$ avoiding $K$ and $3-\kappa$ of $A$, including $W$.
+Write $p=|AF|\le1+\kappa$.
+
+For a pair meeting these five edges, one point belongs to $F$.
+If it lies in $A$, the other is in $K$. Otherwise its partner
+belongs to $W$, since $F$ misses $K$. A partner in $U_i$ requires
+the point of $F$ to lie in both of the other two edges. These
+three required subsets of $F$ are disjoint since $F$ misses $K$,
+and none meets $AF$.
+
+Start one query with $K\cup AF$, which fits by $\kappa+p\le3$.
+If $V_2$ does not fit too, put $W$ and $F\setminus A$ in the
+second query. This costs $4-p+b-v<1+\kappa+b\le3$.
+For the remaining case of \eqref{eq:split} put $V_2$ in both
+queries and allocate the three products
+with sides $U_i$ and the corresponding subsets of $F$. Include
+any leftover points of $F$ as a final group of zero copying cost.
+Before any copying the total is at most $4+\kappa+b$. Under the negation of \eqref{eq:split} this leaves
+a margin of at least $u$.
+Fill the first query with entire groups until one fails to fit.
+If its $U_i$ fits, repeat $U_i$ and split the opposite side to fill
+that query. Otherwise leave the remaining space unused and put the
+whole group in the second. In either case all subsequent groups fit
+in the second query, since the extra cost or unused space is at most
+$u$. The two responses give a contradiction.
+
+For \eqref{eq:fixed} let $d=b-|U_E|$, so $\kappa+b+d\le2$
+by assumption. Start afresh with $K\cup AF$ in the first query.
+If the space left is less than $d$, put $W$ and $F\setminus A$ in
+the second. Indeed $p>3-\kappa-d$, so the second costs at most
+$4-p+b<1+\kappa+d+b\le3$.
+Otherwise place $V_2,U_B,U_D$ in both queries, at cost at most $d$
+in each. Put $U_E$ and $FBD$ in the second. Its initial cost is at most
+$b+y-\kappa\le3$ since $F$ misses $K$. Distribute the remaining
+points of $F$ between the queries. Both occurrences of $V_2$ were
+charged in $b$, and the extra copy of $U_B,U_D$ costs at most $d$.
+The total is at most $4+\kappa+b+d\le6$. Each pair with a point in
+$U_E$ is accounted for by the second query, and every other required
+product is covered as well. This gives the contradiction in the
+second case.
+\end{proof}
+\section{Responses to three edges}
+
+Fix $A,C$ and put $X=AC$, $x=|X|$ and $R=3-x$. For a further edge
+$Z$ put
+\[
+ a_Z=|AZ|+|CZ|,\qquad h_Z=|XZ|,\qquad L_Z=Z(A\cup C).
+\]
+Thus $|L_Z|=a_Z-h_Z$ and $|X\cup L_Z|=x+a_Z-2h_Z$.
+
+\begin{lemma}\label{lem:column}
+Suppose $5/3\le x<3$ and
+\begin{equation}\label{eq:budget}
+ x+a_Z\le3,\qquad 2x+a_Z\le5,\qquad a_Z+4-2R\le3 .
+\end{equation}
+The last two bounds are equivalent and convenient in different forms.
+Suppose also that one of the following holds.
+\begin{enumerate}
+\item $a_Z<1$ and $2x+2a_Z\le5$.
+\item Every edge $G$ avoiding $X\cup L_Z$ satisfies
+$|AG|+|CG|+a_Z-h_Z\le3$.
+\end{enumerate}
+Then, for edges $G,E\in\HH$,
+\begin{align}
+ G\cap(X\cup L_Z)=\varnothing&\ \Longrightarrow\ |GZ|>2R,\label{eq:column1}\\
+ E\cap X=\varnothing&\ \Longrightarrow\
+ |EZ\setminus(A\cup C)|>2R-a_Z+2h_Z,\label{eq:column2}\\
+ 4x+a_Z&>7.\label{eq:column3}
+\end{align}
+\end{lemma}
+\begin{proof}
+Write $a=a_Z$, $h=h_Z$ and $f=|AG|+|CG|$. Suppose first that
+$G$ avoids $X\cup L_Z$ and $|GZ|\le2R$. Its intersections with
+$A,C,Z$ are disjoint. The pairs meeting $A,C,Z,G$ belong to
+\[
+ XZ\times G,\qquad X\times GZ,\qquad
+ AZ\times CG,\qquad CZ\times AG .
+\]
+When $a-h+f\le3$ put $L_Z,AG,CG$ in one query and $X$ in each of
+the other two. Split $GZ$ between the latter and fit in the rest of
+$G$ anywhere. The total is $4+2x+a-h\le9$ and $XZ$ occurs in all
+three queries. This is impossible.
+\par
+It remains to consider $a-h+f>3$ under condition 1. If
+$x+|GZ|>3$, arrange $|CG|\ge|AG|$. Since $|AG|\le2$, it fits with
+$L_Z$ in the first query. Move the excess $e=a-h+f-3$ from $CG$
+to the second query. Start the last two queries with $X$ and
+also include $AZ\setminus X$ in the second. The total including
+$G$ is at most $4+2x+2a\le9$. The first query is full, so
+$2x+e+|AZ\setminus X|+|GZ|\le6$. Since $x+|GZ|>3$, the second
+query fits before we distribute $GZ$ between it and the third,
+and there is space for the remaining points of $G$.
+
+If $x+|GZ|\le3$, use one query for each of the last three products
+if they fit. In case of overflow, say $|AZ|+|CG|>3$, we get
+$|AG|<1+a$, so that $L_Z,AG$ fit together. Put $X,GZ$ in the first
+query, $L_Z,AG$ in the second and $AZ$ in the third. There is room
+to split $CG$ between the last two as $2a+f<6$. In both cases each
+query contains $XZ$ and the total with $G$ included is at most
+$4+2x+2a\le9$. This proves \eqref{eq:column1}.
+
+Now let $E$ avoid $X$ and suppose \eqref{eq:column2} fails.
+Query $X\cup L_Z$ and as much of $EZ$ outside this set as will fit.
+The initial cost is $x+a-2h$, so the response $G$ satisfies
+\[
+ |GEZ|\le (|EZ\setminus(A\cup C)|-(R-a+2h))_+\le R .
+\] For $A,C,Z,E,G$ use the two queries
+\[
+ X\cup GEZ,\qquad L_Z\cup(G\setminus Z).
+\]
+The second has size less than $a+4-2R\le3$ by \eqref{eq:column1}.
+A point of $GZ$ misses $A,C$ and needs a partner in $X$.
+Since $E$ misses $X$, this point must be in $GEZ$. A point of
+$G\setminus Z$ misses at least one of $A,C$, so its partner has
+to lie in $L_Z$. These queries cover all pairs, a contradiction.
+\par
+Finally suppose $4x+a\le7$. Query $X\cup L_Z$ and complete in $Z$.
+For its response $G$ put $d=|GZ|$. We have
+$2R<d\le 4-(3-x)=1+x$ by \eqref{eq:column1} and the extra
+points queried. Choose $F$ avoiding $L_Z$, all of $G\setminus Z$,
+a part of $GZ$ of size $d-R$, and a part of $X$ of size $d-2R$.
+Here $x\le7/4$ ensures $d-2R\le x$. The cost is at most
+\[
+ a+4-d+(d-R)+(d-2R)\le 4x+a-4\le3.
+\]
+We have $FG\subseteq GZ$, which misses $A\cup C$.
+A pair meeting $A,C,Z,G,F$ must use $X$. Otherwise both points
+lie in $A\cup C$ and one must belong to $L_Z$, missing $G,F$, a
+contradiction. The partner of a point in $X$ belongs to $GZ$.
+Indeed it must meet $G$, and if the first point meets $Z$ it
+misses $F$, so its partner meets $FG$.
+Thus the pairs lie in $X\times FGZ$ or $XF\times GZ$.
+Start the queries with $X\cup FGZ$ and $XF$, respectively. They
+fit as $|FGZ|\le R$. Split $GZ\setminus F$ between them, since
+$x+|XF|+d\le 2x+2R=6$. The contradiction proves \eqref{eq:column3}.
+\end{proof}
+\section{A quantitative four-edge inequality}
+
+\begin{lemma}\label{lem:geometric}
+For four edges $A,C,B,D$ let $X=AC$, $Y=BD$, $x=|X|$, $y=|Y|$
+and $S=a_B+a_D$. If $5/3\le x\le y$, then
+\begin{align}
+ 8x+4y+3S&>24+1/20,\label{eq:linear}\\
+ 2\sqrt{(x-1)(y-1)}+S/2-2&>1/120.\label{eq:geom}
+\end{align}
+\end{lemma}
+\begin{proof}
+Suppose \eqref{eq:linear} fails. Let $e=1/80$, $z=2-x$ and
+$R=3-x=1+z$. Then
+\begin{equation}\label{eq:range}
+ S/4-e/3\le z\le1/3,\quad y\le2+2z-3S/4+e,\quad
+ S\le4/3+4e/3 .
+\end{equation}
+We first check Lemma~\ref{lem:column} for both $B,D$.
+Order them by $a_B\le a_D$. Since
+$2x+S\le4+S/2+2e/3<5$, also $4-2R+S<3$.
+For $B$ we have $a_B\le S/2<1$, $2x+2a_B<5$, so condition 1
+and the budget \eqref{eq:budget} hold. By \eqref{eq:column3},
+$3x+a_B\ge\max(3x,7-x)\ge21/4$. Thus
+\[
+ x+a_D=(4x+S)-(3x+a_B)\le11/4+4e/3<3.
+\]
+Any $G$ avoiding
+$X\cup L_D$ satisfies \eqref{eq:column2} with $Z=B$, hence
+$|AG|+|CG|+a_D<4-2R+S<3$. This proves condition 2 for $D$ and
+both columns are available.
+\step{Small cross contacts, $S\le1/20$.}
+We use two responses in three tests. Put
+$M=(A\cup C)(B\cup D)$, so $|M|\le S$. Query $X\cup M$ and as
+much of $Y$ as fits. For the response $E$ write $K=EY$,
+$\kappa=|K|$, $a=|AE|$ and $c=|CE|$, with $a\le c$ after
+exchanging $A,C$. Then
+\begin{equation}\label{eq:first-six}
+ \kappa\le(x+y+S-3)_+\le1+z+S/4+e,\quad
+ a+c<\kappa-4z\le1-3z+S/4+e .
+\end{equation}
+Indeed, by \eqref{eq:column1} both $BE$ and $DE$ have size greater
+than $2R$. Their union misses $AE$ and $CE$, themselves disjoint.
+Using $z\ge S/4-e/3$ gives
+\begin{align}
+ S+y-\kappa+c&\le2+5e/3<3,\label{eq:ub1}\\
+ 2S+\kappa+a&\le3/2+9S/4+5e/3<2.\label{eq:ub2}
+\end{align}
+For the second bound use $a\le(\kappa-4z)/2$.
+
+Now choose $F$ by querying $K\cup M\cup AE$ and as much of $X$
+as fits. The initial cost fits by \eqref{eq:ub2}. Put
+\[
+ u=|AF|,\quad v=|CF|,\quad w=|XF|,\quad g=|EF|,\quad j=|CEF|,
+ \qquad L=FY,\quad \ell=|L|.
+\]
+We have
+\begin{equation}\label{eq:second-six}
+ w\le a+5S/4+e,\quad \ell\le y-\kappa,\quad
+ u+\ell+g\le4,\quad v\le w+4-u-g+j .
+\end{equation}
+The first bound follows from $w\le(x+\kappa+S+a-3)_+$.
+The sets $AF,FY,EF$ are pairwise disjoint. Also $CF$ meets
+$AF$ in $XF$ and $EF$ in $CEF$, giving the last bound.
+\par
+First, every pair meeting all six edges lies in $M\cup K\cup XF\cup EF$.
+A point in $M$ needs a partner in $EF$. Otherwise the pair must
+use $X,Y$, hence $XF,K$ since $E$ misses $X$ and $F$ misses $K$.
+Thus this set cannot fit in one query, so
+\begin{equation}\label{eq:six-z}
+ g>3-\kappa-w-S .
+\end{equation}
+Second, for $A,B,D,E,F$ start two queries with
+\[
+ M\cup K\cup AF,\qquad M\cup L\cup AE.
+\]
+We also distribute $EF$ between them. This covers pairs using
+$M$. Otherwise a pair must use a point in $Y$ since meeting $B,D$
+separately would miss $A$. That point misses $A$ and cannot belong
+to both $E,F$ since $F$ avoids $K$. Nor can it miss both, as
+$AEF=\varnothing$. This leaves just $K\times AF$ and $L\times AE$.
+The second query starts with size at most $S+\ell+a<3$ by
+\eqref{eq:ub1}. The final total is at most
+\[
+ 2S+\kappa+\ell+u+a+g\le 2S+\kappa+a+4<6
+\]
+by \eqref{eq:ub2}. Hence the first query must already exceed three,
+giving
+\begin{equation}\label{eq:six-u}
+ u>3-\kappa-S .
+\end{equation}
+Third, omit $A$ instead of $C$. For $C,B,D,E,F$ start with
+\[
+ M\cup K\cup CF,\qquad M\cup(Y\setminus K)\cup CE .
+\]
+A point in $Y$ outside $M$ needs a partner in $CF$ if it belongs to
+$K$, or in $CE$ otherwise. We used the whole of $Y\setminus K$ here
+because $CEF$ may be nonempty. For instance, points of exact
+incidence types $BD$ and $CEF$ meet all five edges, yet the former
+need not be in $FY$. To cover pairs using $M$, distribute
+$EF\setminus C$ between the queries, as $CEF$ occurs in both.
+\par
+By \eqref{eq:second-six}--\eqref{eq:six-u} the first cost is at most
+\[
+ S+\kappa+v<2w+3\kappa-2+3S+j
+ \le 5/2+25S/4+7e<3.
+\]
+Here $2a+j\le3(a+c)/2$, so substituting
+\eqref{eq:first-six} leaves $5/2-3z/2+53S/8+13e/2$ before applying
+\eqref{eq:range}. The second cost fits by \eqref{eq:ub1}. The final
+total is bounded by
+\[
+ 2S+y+v+c+g-j\le2S+y+w+4-u+c
+ <3S+y+w+1+\kappa+c\le5+4S+4e<6.
+\]
+This time both queries fit, a contradiction.
+
+\step{Larger cross contacts, $S>1/20$ and $y-R>1$.}
+By \eqref{eq:range}, $z>3S/4-e>S/2$. Exchange $B,D$ if needed so
+that $a_B-h_B+h_D\le S/2$, possible since the two such expressions
+sum to $S$. In particular $a_B-2h_B\le S/2$. Query $X\cup L_B$
+and as much of $Y$ as possible. By \eqref{eq:column1} its response
+$G$ satisfies
+\[
+ |GB|>2R,\qquad |GBD|\le y-R+S/2\le R-S/4+e<R .
+\]
+For $A,C,B,D,G$ start two queries with
+\[
+ X\cup GBD,\qquad L_B\cup XD\cup(G\setminus B).
+\]
+The second costs less than $S/2+4-2R<3$. Distribute $GB\setminus D$
+between them, since the total is at most $4+x+S/2<6$.
+A point of $GBD$ needs a partner in $X$, and one of $G\setminus B$
+needs a partner in $L_B$. A point of $GB\setminus D$ needs a partner
+in $XD$, present in both queries. This gives another contradiction.
+\step{Larger cross contacts, $S>1/20$ and $y-R\le1$.}
+Query $X$ and up to $R$ of $Y\setminus X$, first taking all points
+of $Y(A\cup C)\setminus X$. These cost at most $S/2<R$.
+For the response $E$, the set $K=BDE$ misses $A,C$ and
+$\kappa=|K|\le y-R$ since $y>R$. The two parts of $EB,ED$
+outside $A\cup C$ overlap in $K$. By \eqref{eq:column2},
+\begin{equation}\label{eq:both}
+ f=|AE|+|CE|<4+\kappa-4R+S=\kappa-4z+S .
+\end{equation}
+For $T=A,C$ put $b_T=|TB|+|TD|+|TE|$. Use $U_i(T)$ as in
+Lemma~\ref{lem:products}, $u_T=\max_i|U_i(T)|$ and $d_T=b_T-u_T$.
+By \eqref{eq:split}, $\kappa+2b_T-d_T>2$ for each $T$.
+Since $b_A+b_C=S+f$ and $\kappa\le1+z-3S/4+e$, we obtain
+\begin{align*}
+ f&>2-\kappa-S\ge1-z-S/4-e>1/4,\\
+ d_A+d_C&<2\kappa+2(S+f)-4<4e+S-4z\le16e/3=1/15 .
+\end{align*}
+Hence $u_T=|U_E(T)|$ for at least one $T$. Otherwise $|TE|\le d_T$
+for both choices, contrary to the two bounds.
+Fix such a $T$. Since the other cost exceeds $1-\kappa/2$,
+\[
+ b_T<2S-4z-1+3\kappa/2 .
+\]
+Substituting the bounds in \eqref{eq:range} gives
+\[
+ \kappa+b_T<3/2+3e,\qquad
+ b_T+y-\kappa<3/2+S/2+2e<3 .
+\]
+Thus $\kappa+2b_T-|U_E(T)|=\kappa+b_T+d_T<2$, contrary to
+\eqref{eq:fixed}. This proves \eqref{eq:linear}.
+\par
+Finally let $\lambda=\sqrt{(y-1)/(x-1)}\ge1$. If $\lambda\le2$, then
+\[
+ 2\sqrt{(x-1)(y-1)}+S/2-2
+ =x+y+S/2-4-(y-x)\frac{\lambda-1}{\lambda+1}
+ >1/120
+\]
+since \eqref{eq:linear} gives $x+y+S/2-4>(y-x)/3+1/120$.
+If $\lambda>2$, then $(x-1)\lambda>4/3$, proving
+\eqref{eq:geom} in the remaining case.
+\end{proof}
+\section{Mean intersection and fractional transversals}\label{sec:potentials}
+
+Let \(\mathcal H\) be a finite nonempty family of edges of \(4m\) points
+with \(P_7\) and \(\tau(\mathcal H)>3m\). We use normalized sizes throughout,
+so that \(w(A,B)=|A\cap B|\) lies in \([0,4]\). For a probability law \(\mu\)
+on the edges, define
+\[
+ I(\mu)=\sum_{A,B}\mu_A\mu_B w(A,B),\qquad K_{AB}=w(A,B)-1.
+\]
+We will show that \(I(\mu)>1+1/3600\). The difficulty is that two edges of
+small intersection may carry different masses. We decompose a minimizing
+law into weighted pairs of edges and prove that every two such pairs
+give enough positive contribution with respect to \(K\).
+
+\paragraph{The pair decomposition.}
+Choose a minimizing law \(\mu\), which exists by compactness, and restrict
+the coordinates to its support. For two support edges \(A,B\), the laws
+\(\mu+\epsilon(e_A-e_B)\) are feasible for either sign of sufficiently
+small \(\epsilon\). The derivative of the energy at zero is
+\(2((K\mu)_A-(K\mu)_B)\). All rows therefore have the same mean, and
+averaging over rows gives
+\[
+ (K\mu)_A=\mu^{\mathsf T}K\mu=I(\mu)-1
+ \qquad(A\in\operatorname{supp}\mu).
+\]
+Here and below \(e_A\) denotes the coordinate vector at \(A\).
+We introduce potentials to represent this particular law by pairs whose
+masses at the two ends can differ. Choose them by solving
+\begin{equation}\label{eq:pot-opt}
+ \min_{\lambda}\ \sum_A4\mu_A e^{\lambda_A/4}
+ \qquad\text{subject to}\qquad
+ \lambda_A+\lambda_B\ge 1-w(A,B)\quad\text{for all }A,B.
+\end{equation}
+The diagonal constraints give \(\lambda_A\ge-3/2\), positive \(\mu_A\)
+make each feasible sublevel compact, and constant potentials \(1/2\)
+are feasible. Call a pair \emph{tight} if its inequality is an equality.
+At a minimum the gradient belongs to the cone generated by the inward
+normals of the tight constraints. If it lay outside that closed polyhedral
+cone, separation would give a direction with nonnegative products
+against all active normals and a strictly negative derivative.
+A sufficiently short step would preserve every inactive inequality. Thus there are nonnegative
+coefficients \(\pi_{AB}\) on unordered tight pairs such that
+\[
+ (\mu_A e^{\lambda_A/4})_A=\sum_{\{A,B\}}\pi_{AB}(e_A+e_B),\qquad
+ \mu=\sum_{\{A,B\}}\pi_{AB}v_{AB},\quad
+ v_{AB}=e^{-\lambda_A/4}e_A+e^{-\lambda_B/4}e_B .
+\]
+Indeed the normal at \(AB\) is \(e_A+e_B\), including \(2e_A\) on
+the diagonal. Multiplying coordinate \(A\) of the gradient identity
+by \(e^{-\lambda_A/4}\) recovers its original mass \(\mu_A\). Each edge in the support belongs to a tight pair, whence
+\(\lambda_A\le 1+3/2=5/2\). The total coefficient
+\(M=\sum\pi_{AB}=\tfrac12\sum_A\mu_Ae^{\lambda_A/4}\) is bounded above
+and away from zero by absolute constants.
+
+\begin{lemma}\label{lem:potential-gap}
+If the minimum energy is at most \(1+1/3600\), every support
+potential in \eqref{eq:pot-opt} exceeds \(-1/3\).
+\end{lemma}
+\begin{proof}
+Lemma~\ref{lem:triangle} gives, for the contacts \(i,j,k\) of any triangle,
+\begin{equation}\label{eq:pot-triangle}
+ \max(i,j,k)>5/3\quad\text{or}\quad
+ f(i,j,k):=2(i+j+k)-\min(i,j,k)>5 .
+\end{equation}
+Suppose \(\lambda_C\le-1/3\). Take a tight pair \(A,B\) with
+contact \(s\). We show \((Kv_{AB})_C>1/400\).
+Each coefficient \(e^{-\lambda_A/4}\) is between \(1/2\) and \(3/2\)
+as \(-3/2\le\lambda_A\le5/2\). If the two contacts with \(C\)
+are at least one, at least one exceeds \(13/12\). Otherwise
+\(\lambda_A,\lambda_B\ge1/4\), \(s\le1/2\), and the second
+expression in \eqref{eq:pot-triangle} is at most \(4(13/12)+1/2<5\),
+impossible. In this case the row contribution exceeds \(1/24\).
+
+Otherwise put \(w(A,C)=1-z\), \(0<z\le1\), and \(w(B,C)=y\),
+interchanging the ends if needed. Feasibility gives
+\[
+ y-1\ge s+z-1/3,\qquad
+ \lambda_B-\lambda_A\le1/3-s-2z .
+\]
+It suffices to show
+\(y-1-z\exp((\lambda_B-\lambda_A)/4)>1/200\).
+\begin{itemize}
+\item If \(s\ge1/3\) and \(z\ge1/8\), the difference is at least
+\(z(1-e^{-z/2})\ge 1/136\), by \(e^{1/16}\ge17/16\).
+\item If \(s\ge1/3\) and \(z<1/8\), the difference is at least
+\(s-1/3\), sufficient for \(s\ge2/5\). For smaller \(s\),
+\eqref{eq:pot-triangle} gives \(y-1>\min(2/3,z+1/10)\).
+\item If \(s<1/3\), we have \(y-1>\min(2/3,z+1/6)\) by the same
+triangle bound. The subtracted term is at most \(z e^{1/12-z/2}\).
+This function increases on \([0,1]\) to \(e^{-5/12}<33/50\).
+It is at most \(z\) for \(z\ge1/6\) and at most \(12z/11\) otherwise.
+When the minimum is \(2/3\), the margin is greater than
+\(2/3-33/50=1/150>1/200\).
+\end{itemize}
+All exponential estimates here follow by summing \(e^a\) to degree
+seven for \(0<a\le5/8\), with a positive remainder at most
+\(2a^8/8!\). Since \(M>1/3\), summing the row contributions gives
+\(I(\mu)-1>1/1200\), impossible.
+\end{proof}
+
+\paragraph{The four cross contacts.}
+Take tight pairs \(AB,CD\) whose potentials exceed \(-1/3\), and set
+\[
+ s=w(A,B),\qquad t=w(C,D),\qquad
+ (a,b,c,d)=\bigl(w(A,C),w(A,D),w(B,C),w(B,D)\bigr).
+\]
+View \(a,b\) and \(c,d\) as the two rows of the cross-contact matrix.
+Write \(X=\lambda_A-\lambda_B\), \(Y=\lambda_C-\lambda_D\),
+\(P=(X+Y)/2\), \(Q=(X-Y)/2\), and \(h=(s+t)/2\). Tightness gives
+\(s,t<5/3\), and feasibility gives
+\begin{equation}\label{eq:pot-rectangle}
+ |X|\le5/3-s,\quad |Y|\le5/3-t,\qquad
+ a\ge h-P,\ d\ge h+P,\ b\ge h-Q,\ c\ge h+Q .
+\end{equation}
+Set \(r=e^{Y/4}\), \(z=e^{X/4}\). The product \(v_{AB}^{\mathsf T}Kv_{CD}\)
+equals \(e^{-(\lambda_A+\lambda_C)/4}F\), where
+\begin{equation}\label{eq:pot-F}
+ F=(a-1)+r(b-1)+z(c-1)+rz(d-1).
+\end{equation}
+Every normalization factor here and below is bounded above and away
+from zero. We call a cross contact \emph{strong} if it exceeds \(5/3\).
+If two opposite contacts are strong we can use the geometric inequality
+directly. In its absence the strong positions form a single row or
+column, or there are none. Each of the remaining patterns leaves at
+least one face of the tetrahedron on which \(f>5\).
+
+Let \(K^+\) denote the entrywise positive part of \(K\).
+Let \(F^+\) denote the expression in \eqref{eq:pot-F} with the
+four centered contacts replaced individually by their positive
+parts. The same factor relates it to \(v_{AB}^{\mathsf T}K^+v_{CD}\).
+
+\begin{lemma}\label{lem:pair-comparison}
+Every two tight pairs with all potentials greater than \(-1/3\)
+satisfy
+\[
+ 300\,v_{AB}^{\mathsf T}Kv_{CD}>v_{AB}^{\mathsf T}K^+v_{CD}.
+\]
+\end{lemma}
+
+\begin{proof}
+\emph{Opposite strong contacts.}
+Place them in \(a,d\). Divide \(F\) by \(e^{P/4}\). The terms containing
+\(a,d\) become \((a-1)e^{-P/4}+(d-1)e^{P/4}\), at least
+\(2\sqrt{(a-1)(d-1)}\). The terms containing \(b,c\) become
+\((b-1)e^{-Q/4}+(c-1)e^{Q/4}\). Write
+\(b=h-Q+\beta\), \(c=h+Q+\gamma\), where \(\beta,\gamma\ge0\).
+Since \(e^{-|Q|/4}\ge e^{-5/12}>1/2\), their sum is at least
+\[
+ 2(h-1)\cosh(Q/4)+2Q\sinh(Q/4)+(\beta+\gamma)/2
+ \ \ge\ 2(h-1)+(\beta+\gamma)/2 .
+\]
+The last inequality follows from \(h\ge0\) and
+\(\cosh q-1=\sinh q\,\tanh(q/2)\le q\sinh q/2\).
+With \(S=s+t+b+c\), the lower bound for
+\(e^{-P/4}F\) is \(2\sqrt{(a-1)(d-1)}+S/2-2>1/120\)
+by Lemma~\ref{lem:geometric}. Only \(b,c\) can give negative
+terms, so
+\[
+ e^{-P/4}(F^+-F)\le 2\cosh(5/12)<11/5<299 e^{-P/4}F .
+\]
+This proves the claim in this case.
+
+\emph{Exactly one strong contact.}
+Place it in \(a\) and transpose the matrix if necessary to have
+\(X\ge Y\), allowing either sign for both differences. The two weak triangles
+give \(s+b+d,t+c+d\ge5/2\) by \eqref{eq:pot-triangle}. Put
+\(k=e^{P/4}=\sqrt{rz}\), \(E=b+c-2h\). Then \(E\ge0\) and
+\(E+2d\ge5-4h\). Using \(b=h-Q+\beta,c=h+Q+\gamma\) as above gives
+\[
+ r(b-1)+z(c-1)\ge(r+z)(h-1)+(z-r)Q+rE\ge2k(h-1)+rE .
+\]
+Indeed \(r+z-2k=(z-r)\tanh(Q/8)\le(z-r)Q/8\), whereas
+\(h-1\ge-1\). Since \(a-1\ge2/3\) and \(rz=k^2\), this leaves the
+lower bound
+\begin{equation}\label{eq:pot-single}
+ F\ge 2/3+2k(h-1)+k^2(d-1)+rE .
+\end{equation}
+The two weak triangle inequalities control the same combination
+\(d+E/2\). We use it in different ways depending on the sign of
+\(1-k\).
+
+If \(k\le1\), then \(r/k=e^{-Q/4}>1/2\). With \(H=h+E/4\),
+we have \(d\ge5/2-2H\) and \(H\ge5/12\) since \(d\le5/3\).
+It follows that
+\[
+ F\ge2/3+2k(H-1)+k^2(3/2-2H)
+ \ge (4-7k+4k^2)/6=5/32+2(k-7/8)^2/3 .
+\]
+If \(k\ge1\), then \(r=k^2/z>k^2/2\) since \(z\le e^{5/12}<8/5\).
+Now \(d+E/2\ge\max(5/2-2h,h+P)\). Inserting this maximum gives a
+piecewise affine lower bound
+\[
+ 2/3+2k(h-1)+k^2\bigl(\max(5/2-2h,h+P)-1\bigr)
+\]
+for \(F\) as a function of \(h\). Its two slopes are \(2k(1-k)\le0\) and \(2k+k^2>0\). At their intersection
+\(h=5/6-P/3\), the bound is
+\[
+ 2/3-k/3-k^2/6+2Pk(k-1)/3
+ \ge (15k^2-34k+20)/6=11/90+5(k-17/15)^2/2 ,
+\]
+using \(P=4\log k\ge4(1-1/k)\). Thus a single strong contact
+has a uniform margin, even when its size tends to the cutoff.
+
+\emph{Two adjacent strong contacts.}
+Orient both pairs by decreasing potential and transpose if needed so
+that \(X\ge Y\ge0\). The two weak entries lie in one row or column.
+Write them as \(i,j\) in order of increasing weights \(q,qJ\).
+The strong entries in the parallel row or column have weights
+\(q',q'J\). This follows from the factorization of the four weights
+as the products of the row factors \(1,z\) and the column factors \(1,r\). Here \(q\ge1\), \(1\le J<8/5\), and \(q'/q>5/8\).
+The third edge of the weak triangle has contact \(w=t\) for a row,
+\(w=s\) for a column. Thus \(i+j\ge5/2-w\),
+\(J\le e^{(5/3-w)/4}\), and
+\[
+ F/q\ge i+Jj+\big((2/3)q'/q-1\big)(1+J).
+\]
+For \(q'\ge q\) this is at least \(i+j-(1+J)/3\).
+If \(w\le1\), use \(i+j\ge3/2\), and if \(w\ge1\), use \(i+j\ge5/6\)
+and \(J\le e^{1/6}<6/5\). Both bounds give \(F/q\ge1/10\).
+For \(q'<q\) the weak side is the bottom row or right column,
+so we can take \(j=d\). From \eqref{eq:pot-rectangle},
+\(j\ge h\ge w/2\) and both \(b+d,c+d\ge2h\ge w\). Hence
+\(i+Jj\ge\max(w,5/2-w)+(J-1)w/2\ge(5/8)(1+J)\).
+The minimum occurs at \(w=5/4\). We get
+\(F/q\ge(1+J)((2/3)q'/q-3/8)>1/12\).
+Both the adjacent case and the case with one strong contact give
+\(F\ge1/12\) in the chosen orientation. In both cases \(r,z<8/5\)
+and \(F^+-F\le(1+r)(1+z)<7<299F\).
+
+\emph{Four weak cross contacts.}
+Keep \(X\ge Y\ge0\). Let \(h,h_2,h_3\) be the means of the opposite
+pairs \((s,t),(a,d),(b,c)\), and \(D\) the largest absolute half-difference
+within these three pairs. By \eqref{eq:pot-rectangle}, \(h_2,h_3\ge h\).
+Some triangular face of the tetrahedron satisfies
+\(f(\text{face})\le f(h,h_2,h_3)-D\). Indeed, choosing the smaller edge
+of each opposite pair gives either a face or a star. In the former
+case each decrease of a coordinate lowers \(f\) by at least that
+decrease. In the latter case switch the edge with smallest
+half-difference \(e\) to its opposite, obtaining a face. Starting from
+the means, lower all coordinates by \(e\), which subtracts \(5e\), then
+raise the switched coordinate by \(2e\), which adds at most \(4e\).
+The remaining decreases sum to at least \(D-e\). This proves the claim.
+
+Set \(K_0=a+b+c+d-4\) and \(H=h-1\). Every face has \(f>5\), so
+\(D<K_0+H\). We also have \(H\le K_0/4\), whence \(K_0>0\).
+Replacing \(a,d\) and \(b,c\) by their respective means in \(F\)
+gives \((r+z)K_0/2+(r-1)(z-1)(h_2-1)\), with error at most
+\((rz-1+z-r)D=(r+1)(z-1)D\). Using \(h_2-1\ge H\) yields
+\[
+ F\ge\big((r+z)/2-(r+1)(z-1)\big)K_0-2(z-1)H .
+\]
+If \(H\le0\), the bilinear coefficient of \(K_0\) is at least \(1/25\)
+at the four corners of \([1,8/5]^2\), hence throughout. If \(H>0\),
+then \(s>1/3\), since \(s+t>2\) and \(t<5/3\). Thus
+\(z\le e^{1/3}<36/25\), and \(H\le K_0/4\) gives
+\(F\ge(3/2-z)(r+1)K_0\ge3K_0/25\).
+We have
+\begin{align*}
+ (a-1)_++(b-1)_++(c-1)_++(d-1)_+
+ &\le 2(h_2-1)_++2(h_3-1)_++2D\\
+ &\le K_0+2(-H)_++2D\le 7 K_0/2 .
+\end{align*}
+For the first inequality, replacing a pair of equal numbers by
+their mean plus and minus \(d'\ge0\) increases the sum of positive
+parts by at most \(d'\). For the second, at most one of \(h_2,h_3\)
+is below one and both are at least \(h\). The last follows from
+\(D<K_0+H\) and \(H\le K_0/4\). Since each weight is at most
+\(64/25\), we have \(F^+\le224 K_0/25<300F\).
+\end{proof}
+\section{Averaging over triples}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+For any three edges with contacts $x\ge y\ge z$ and common
+intersection of size $h$, we claim
+\begin{equation}\label{eq:positive}
+ h\le(x-1)_++(y-1)_++(z-1)_+ .
+\end{equation}
+In the second alternative of Lemma~\ref{lem:triangle},
+$2h<2(x-1)+2(y-1)+(z-1)$ suffices. In the first alternative,
+if $x\le2$ then $h<3x-5\le x-1$. If $x>2$ and $h\le1$,
+the first term suffices. For $x>2$ and $h>1$ use $y,z\ge h$.
+
+Let $\mu$ be a minimizing law, and put $p_v=\Pr_\mu(v\in A)$.
+Write $I=I(\mu)$, so $\sum_vp_v=4m$ and $\sum_vp_v^2=mI$.
+Averaging \eqref{eq:positive} over three independent edges gives
+\[
+ 3\mu^{\mathsf T}K^+\mu\ge \frac1m\sum_v p_v^3\ge I^2/4
+\]
+by Cauchy--Schwarz. If $I\le1+1/3600$, the potentials are all
+greater than $-1/3$ by Lemma~\ref{lem:potential-gap}. Expand
+both quadratic forms in the pair decomposition and apply
+Lemma~\ref{lem:pair-comparison} to every pair of terms. This yields
+\[
+ I-1=\mu^{\mathsf T}K\mu>\frac1{300}\mu^{\mathsf T}K^+\mu
+ \ge \frac{I^2}{3600} .
+\]
+Thus $I>1$ and then $I>1+1/3600$, a contradiction.
+
+For the fractional assertion, normalize a maximum fractional
+matching of mass $q>0$ to obtain an edge law $\nu$. Each point
+has inclusion probability $p'_v\le1/q$, since the total matching
+weight of the edges through it is at most one. Hence
+$1+1/3600<I(\nu)=m^{-1}\sum_v(p'_v)^2\le4/q$.
+Finite linear programming duality gives $\tau^*(\HH)=q<14400/3601$.
+\end{proof}
+
+\section{Consequences at every rank}
+
+\begin{corollary}\label{cor:rank}
+Let $\HH$ be a finite nonempty family of nonempty sets of size at
+most $k$, satisfying $P_7$. For any positive integer $m$ such that
+$k\le4m$ and $\tau(\HH)>3m$,
+\[
+ \mathbb E\,\#(A\cap B)>(1+1/3600)m,\qquad
+ \tau^*(\HH)<\frac{3600k}{3601m},
+\]
+where $A,B$ are independent with any common law on $\HH$.
+In particular, if $\tau(\HH)>3\lceil k/4\rceil$ we may take
+$m=\lfloor(\tau(\HH)-1)/3\rfloor$. Along any sequence with
+$k\to\infty$ and $\liminf\tau(\HH)/k=\alpha>3/4$, this gives
+\[
+ \limsup\tau^*(\HH)\le\frac{10800}{3601\alpha}<\frac{14400}{3601}.
+\]
+\end{corollary}
+
+\begin{proof}
+Keep the edges of size $4m$. Replace each shorter edge by $3m+1$
+extensions to size $4m$, using fresh points disjoint across all
+extensions. The resulting family has $P_7$ by taking the original
+edges in each test. A set of at most $3m$ points misses some
+original edge and can meet at most $3m$ of its extensions if it
+was short. Thus the enlarged family still has transversal number
+greater than $3m$.
+
+Apply Lemmas~\ref{lem:triangle} and~\ref{lem:geometric} in the
+enlarged family. For each list of three or four original edges
+choose different extensions for different occurrences of a shorter
+edge, possible since $3m+1\ge4$. Every intersection of at least
+two positions is unchanged, including those between repeated
+occurrences. Thus the two lemmas hold on the original family.
+
+Now minimize $I$ on the original edge laws. The argument in
+Section~\ref{sec:potentials} uses only those two lemmas and
+$0\le w(A,B)\le4$, including on the diagonal. In the averaging
+step, $\sum_vp_v\le k\le4m$ gives the same lower bound $I^2/4$
+for the normalized third moment. This proves the strict mean bound.
+For a normalized maximum fractional matching the upper bound on
+$I$ is now $k/(mq)$, proving the second claim. The stated choice
+of $m$ is admissible and satisfies $m\ge(\tau(\HH)-3)/3$,
+which gives the limit assertion.
+\end{proof}
+
+\begin{corollary}\label{cor:separation}
+Under the hypotheses of Corollary~\ref{cor:rank}, for $d\ge0$ there
+is a subfamily $\mathcal M\subseteq\HH$ with
+$\#(A\setminus B)>d$ for every ordered pair of distinct members and
+\[
+ \#\mathcal M>
+ w^d\left(1-(1-w)\frac{3601}{19200}\right)^{-4m}
+ \qquad(0<w<1).
+\]
+In particular, for $d=m/2$ one has $\#\mathcal M>(21/20)^m$.
+\end{corollary}
+
+\begin{proof}
+Process the edges in nondecreasing order of cardinality. Add $B$ to
+$\mathcal M$ unless some earlier member $A$ has
+$\#(A\setminus B)\le d$. This gives both directions of separation
+since $\#(A\setminus B)\le\#(B\setminus A)$ for such an order.
+Every $B\in\HH$ has a representative $A\in\mathcal M$ with
+$\#(A\setminus B)\le d$, possibly $A=B$.
+
+Let $\mu$ minimize $I$ on $\HH$ and $p_v=\Pr_\mu(v\in B)$.
+The right derivative towards the point mass at any $A\in\HH$
+is $2(m^{-1}\sum_{v\in A}p_v-I)\ge0$. Put $x_v=3p_v/4$.
+Since $\sum_v x_v\le3m$, add dummy coordinates in $[0,1]$
+outside all edges to bring the sum to exactly $3m$.
+For each $A\in\mathcal M$ the sum of its coordinates exceeds
+$3m(1+1/3600)/4$. By the arithmetic--geometric mean inequality,
+extending each product to $4m$ factors with ones,
+\[
+ \Phi(x):=\sum_{A\in\mathcal M}\prod_{v\in A}(1-(1-w)x_v)
+ < \#\mathcal M\left(1-(1-w)\frac{3601}{19200}\right)^{4m}.
+\]
+
+We round $\Phi$ by elementary pipage rounding~\cite{H}.
+Move two fractional coordinates by $+u,-u$ up
+to either endpoint allowed by the unit interval. Each product is
+concave along this segment since its quadratic coefficient is
+nonpositive. At one endpoint $\Phi$ does not increase. Iteration
+leaves an integral vector since the sum is integral.
+Its support $T$ has $3m$ points, so some $B\in\HH$ misses $T$.
+The representative $A$ of $B$ contributes $w^{\#(A\cap T)}\ge w^d$
+to the final $\Phi$, as required. For the last assertion take
+$w=3/5$ and use $(21/20)^2(37/40)^8<3/5$.
+\end{proof}
+\par\medskip\noindent\phantomsection\label{credit}\textcolor{accent}{\textbf{Contributions.}}
+Fernando Moreno Ruiz directed the project and proposed looking for
+patterns in nature. OpenAI Codex and its AI subagents developed the
+arguments, wrote the manuscript and code, and performed independent
+adversarial checks. Claude Code agents using Opus 5.6 and 5.5 joined
+the exploratory discussions about products and local configurations.
+No independent human review or formal verification is claimed.
+
+\begin{thebibliography}{6}\small
+\bibitem{B} T. F. Bloom, \href{https://www.erdosproblems.com/644}{Erd\H{o}s Problem 644}.
+\bibitem{C} K. Crick,
+\href{https://github.com/Keven-Crick/erdos-644-property-7-2-upper-bound}{A Four-Test Upper Bound on Transversal Numbers of $k$-Uniform Hypergraphs with Property $(7,2)$},
+version 1.3.0, 20 December 2026.
+\bibitem{F} D. G. Fon-Der-Flaass, A. V. Kostochka and D. R. Woodall,
+\href{https://kostochk.web.illinois.edu/docs/2000/dm1999FlaWoo.pdf}{Transversals in uniform hypergraphs with property $(7,2)$},
+\emph{Discrete Math.} 207 (1999), 277--284.
+\bibitem{H} N. J. A. Harvey and N. Olver,
+\href{https://arxiv.org/abs/1307.2274}{Pipage Rounding, Pessimistic
+Estimators and Matrix Concentration}, arXiv:1307.2274, Sections 2--3.
+\bibitem{M} F. Moreno Ruiz,
+\href{https://github.com/f3rnandomoreno/erdos-644-transversal-bounds/tree/1a40a4c22ea4da921ff4d5965ba1e3670b06c0a8}{Transversal bounds for Erd\H{o}s problem 644},
+research notes, 21 December 2026. See in particular
+\href{https://github.com/f3rnandomoreno/erdos-644-transversal-bounds/blob/1a40a4c22ea4da921ff4d5965ba1e3670b06c0a8/structure.pdf}{the structural paper}, Section 2.
+\bibitem{P} Plasma AI, \href{https://github.com/plasma-ai/erdos/blob/3a9c2e48d1d96fb54e1bc157b6ad85f916a11cf1/wiki/research/erdos_644/structural_reductions.md#fractional-restrictions}{Structural reductions for Erd\H{o}s 644},
+research notes, subsection on fractional restrictions, equations (1)--(2).
+\end{thebibliography}
+\end{document}

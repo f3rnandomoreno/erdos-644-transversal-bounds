@@ -12,6 +12,17 @@ Let $P_r$ mean that every subfamily of at most $r$ edges of a $k$-uniform hyperg
 
 These three bounds allow infinite families. If the test is only on exactly $r$ distinct edges, take the maximum of the bound and $r-1$. The papers leave open the conjecture $f(k,7)=(3/4+o(1))k$ and the general existence of the limits for fixed $r$. See [problem 644](https://erdosproblemaday.com/problem/644) and [Thomas Bloom's entry](https://www.erdosproblems.com/644).
 
+## Mean intersections, fractional transversals and separated edges
+
+The [mean intersection paper](energy.pdf) ([source](energy.tex), [checks](energy_checks.py)) concerns finite families satisfying $P_7$. Suppose the edges are nonempty and have size at most $k\le 4m$, with integer $m\ge1$. Suppose also that the integer transversal number $\tau$ exceeds $3m$.
+
+* **Theorem 1 and Corollary 8.** If $A,B$ are independent edges with any common distribution, their expected intersection size exceeds $(1+1/3600)m$. Consequently the fractional transversal number satisfies $\tau^*<3600k/(3601m)\le14400/3601$.
+* **Corollary 9.** There are more than $(21/20)^m$ edges such that $|A\setminus B|>m/2$ for every ordered pair of distinct chosen edges. The paper gives a bound for general separation distances. The separation applies even when $\tau=3m+1$.
+
+For a sequence with $k\to\infty$ and $\liminf\tau/k=\alpha>3/4$, take $m=\lfloor(\tau-1)/3\rfloor$. This gives $\limsup\tau^*\le10800/(3601\alpha)<14400/3601$. Compare the upper endpoint $(18+2\sqrt{51})/5$ in [Plasma AI's fractional restrictions](https://github.com/plasma-ai/erdos/blob/3a9c2e48d1d96fb54e1bc157b6ad85f916a11cf1/wiki/research/erdos_644/structural_reductions.md#fractional-restrictions). The parity family of [Fon-Der-Flaass, Kostochka and Woodall](https://kostochk.web.illinois.edu/docs/2000/dm1999FlaWoo.pdf) has $\tau=3m+1$ for $m\ge10$, illustrating why the fractional result leaves the integer question open.
+
+The proof uses two responses in three tests to bound the intersections of four edges. A convex minimization then represents an edge distribution using pairs with different weights at their two ends. Averaging over triples gives the explicit margin. The rank extension uses disjoint private points **before** averaging so that repeated edges retain their original intersections. The separation result uses [pipage rounding](https://arxiv.org/abs/1307.2274).
+
 ## A necessary intersection pattern
 
 The [six-page structural paper](structure.pdf) ([source](structure.tex)) uses a different approach. Write $k=4m$ with integer $m\ge1\,300\,000$. For every finite family with $P_7$ it proves the following statements.
@@ -99,8 +110,19 @@ tectonic structure.tex
 
 The script checks 1,441,684 local covers at $m=6$, 59,986 in a fixed-seed large sample, 628,224 one-point exchanges and 15,414 hypergeometric distributions. It detects a missing copy and an unassigned private part by identifying uncovered pairs of incidence types. It also checks three deliberately false scalar comparisons. The small cases exercise individual steps of the proof, outside the range of Theorem 1.
 
+## Reproducing the mean intersection checks
+
+The proof is self-contained. Run the optional checks with the standard library of Python 3.10 or later, and use Tectonic to build the paper.
+
+~~~sh
+python3 -I -B energy_checks.py
+tectonic energy.tex
+~~~
+
+The script tests 39 covers, 477 pairs of incidence types and 684 placements. It detects four deliberate deletions and checks the exponential bounds and polynomial identities using rational arithmetic. The last two tests cover 30,600 intersections with private extensions, 40,833 integer rank choices and 3,840 rounding cases with 7,524 steps, of which 3,011 have strictly negative quadratic coefficient. These examples test individual operations independently of the seven-edge condition.
+
 ## Contributions and status
 
 Fernando Moreno Ruiz initiated and directed the investigation, suggested looking at natural systems and requested publication. OpenAI Codex (GPT-6 family) and AI subagents developed the arguments, wrote the papers and programs, ran the checks and performed adversarial reviews. The project used GPT-6.3 Astra, GPT-6.2 Astra and GPT-6.2 Sol among its models. A discussion of [nested plant–animal networks](https://pubmed.ncbi.nlm.nih.gov/12881488/) suggested asking which assignments can be interchanged. The three-colour lemma is purely combinatorial. In the structural paper, the question of what persists when one interaction changes suggested following a single exchange of points around a closed path. Two separate AI referees reviewed the main proof. The second also reviewed the packing corollary.
 
-These results are offered for scrutiny. No independent human review, formal verification of these papers or exhaustive priority check is claimed.
+Claude Code agents using Opus 5.6 and 5.5 joined the exploratory discussions about products and local configurations for the mean intersection paper. The quantitative argument and the consequences for arbitrary rank and separation were checked by AI agents. These results are offered for scrutiny. No independent human review, formal verification of these papers or exhaustive priority check is claimed.
