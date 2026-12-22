@@ -33,6 +33,12 @@ Run `python3 -I -B review-2026-12-22/run.py` from the repository root with Pytho
 
 The first result restricts the ground size. The second requires a suitable core. Both leave the unrestricted coefficient in the first table unchanged. These addenda arose from work by Claude Code and OpenAI Codex under Fernando Moreno Ruiz's direction.
 
+## Integral and fractional transversals
+
+**22 December 2026** · [Paper](fractional/fractional.pdf) · [Source and checks](fractional/README.md)
+
+For families with $P_7$ and any fractional cover of weight $z$, $\tau\le k(4z-1)/8+9/8$, with equality for $\binom{[7m+2]}{4m+1}$, and $\tau\le((6k+5)(z-1)+3)/(4z-1)$ for $z\le2$. A family with $\tau\ge(3/4+\varepsilon)k$ therefore needs $\tau^*\ge7/4+2\varepsilon-9/(4k)$. The proof uses the path bound above. It does not change the unrestricted coefficient in the first table.
+
 ## Mean intersections, fractional transversals and separated edges
 
 The [mean intersection paper](energy.pdf) ([source](energy.tex), [checks](energy_checks.py)) concerns finite families satisfying $P_7$. Suppose the edges are nonempty and have size at most $k\le 4m$, with integer $m\ge1$. Suppose also that the integer transversal number $\tau$ exceeds $3m$.

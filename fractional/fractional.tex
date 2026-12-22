@@ -1,0 +1,247 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=24mm,bottom=25mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,xcolor,microtype,booktabs}
+\definecolor{ink}{HTML}{182D47}
+\definecolor{accent}{HTML}{006862}
+\usepackage[colorlinks=true,urlcolor=accent,linkcolor=ink,citecolor=accent,
+pdftitle={Integral and fractional transversals under P7},pdfauthor={Fernando Moreno Ruiz}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\step}[1]{\par\medskip\noindent\textcolor{accent}{\bfseries #1}\enspace}
+\newcommand{\plasma}[2]{\href{https://github.com/plasma-ai/erdos/blob/3a9c2e48d1d96fb54e1bc157b6ad85f916a11cf1/wiki/research/erdos_644/#1.md}{#2}}
+\newcommand{\problem}{\href{https://erdosproblemaday.com/problem/644}{Erd\H{o}s problem 644}}
+\newcommand{\pathpaper}{\href{https://github.com/f3rnandomoreno/erdos-644-transversal-bounds/blob/8a769f7b22a9a407a1772ae05d1e70293a575449/addenda/path.pdf}{the path addendum}}
+\newcommand{\refined}{\href{https://github.com/f3rnandomoreno/erdos-644-transversal-bounds/blob/114c7c3415476bfe00dfa7b6755e1f1cde2ed68e/refined.pdf}{157/187}}
+\newcommand{\energy}{\href{https://github.com/f3rnandomoreno/erdos-644-transversal-bounds/tree/6a2b1a2188e53467eba0d47b5081f502b583eb6b}{the mean-intersection paper}}
+\setlength{\parskip}{3pt plus 1pt}
+\setlength{\parindent}{1.1em}
+\setlength{\emergencystretch}{1.6em}
+\clubpenalty=10000 \widowpenalty=10000
+\pagestyle{myheadings}
+\markright{\small\textcolor{ink}{Erd\H{o}s 644 \quad / \quad Integral and fractional transversals}}
+\linespread{1.115}\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\small\bfseries\color{accent} ERD\H OS PROBLEM 644 \quad / \quad TRANSVERSALS}\\[11pt]
+{\LARGE\bfseries\color{ink} Integral and fractional\\[3pt]transversals under $P_7$}\\[9pt]
+{\large Fernando Moreno Ruiz}\\[3pt]
+{\small 22 December 2026 \quad $\cdot$ \quad
+\hyperref[credit]{Contributions and AI use}}
+\end{center}
+\begin{abstract}
+Suppose every seven or fewer edges of a hypergraph with edges of size at
+most $k$ can be met by two points. If some fractional cover has total
+weight $z$, the transversal number satisfies $\tau\le k(4z-1)/8+9/8$, and for $z\le2$ also
+$\tau\le((6k+5)(z-1)+3)/(4z-1)$. The additive constant $9/8$ is
+attained by the complete $(4m+1)$-uniform family on $7m+2$ points for
+every $m\ge1$. Compared with the bound $\tau\le k(z-1)+1$ of Plasma AI,
+the slope in $z$ drops from $1$ to $1/2$ at the linear level. Consequently
+a family with $\tau\ge(3/4+\varepsilon)k$ must have fractional cover number
+at least $7/4+2\varepsilon-9/(4k)$. Neither asymptotic question of the
+problem is resolved here.
+\end{abstract}
+
+\section{Statement}
+Let $\HH$ be a finite nonempty family of nonempty subsets of $V$, each of
+size at most $k\ge1$. We write $P_7$ if every subfamily of at most seven
+edges has a transversal of size at most two. Put $t=\tau(\HH)$ and
+$B=t-1$. A \emph{fractional cover} is a weight $w\colon V\to[0,\infty)$ with
+$w(F)=\sum_{v\in F}w_v\ge1$ for every $F\in\HH$; its weight is
+$z=w(V)$. The least such $z$ is $\tau^*(\HH)$.
+
+\begin{theorem}\label{main}
+Assume $P_7$ and let $w$ be any fractional cover of weight $z$. Then
+\begin{equation*}\tag{F}
+ t\le \frac{k(4z-1)}8+\frac98 .
+\end{equation*}
+Moreover
+\begin{equation*}\tag{F$^+$}
+ t\le
+ \begin{cases}
+ \dfrac{(6k+5)(z-1)+3}{4z-1}, & 1\le z\le 2,\\[8pt]
+ \dfrac{3kz+8}{7}, & z\ge 2.
+ \end{cases}
+\end{equation*}
+\end{theorem}
+
+\begin{proposition}\label{equality}
+For every $m\ge1$ the family $\binom{[7m+2]}{4m+1}$ has $P_7$. It has
+$t=3m+2$ and $\tau^*=(7m+2)/(4m+1)$, and equality holds in (F) and in
+the first branch of (F$^+$).
+\end{proposition}
+
+\begin{corollary}\label{cor}
+Assume $P_7$ and $t\ge(3/4+\varepsilon)k$. Then
+$\tau^*\ge 7/4+2\varepsilon-9/(4k)$, with equality for the families of
+Proposition~\ref{equality}. If $k\to\infty$ along a sequence with
+$t/k\to\alpha>3/4$, then $\liminf\tau^*\ge 1+3\alpha/(6-4\alpha)$.
+\end{corollary}
+
+\step{Context.} Plasma AI proved $t\le k(z-1)+1$ by taking the $B$
+heaviest points and an edge avoiding them
+(\plasma{structural_reductions}{Structural reductions, (1)}). The leading
+coefficients of the two linear bounds agree at $z=7/4$, where the complete
+family on about $7k/4$ points is extremal, and (F) is stronger exactly when
+$z>7/4+1/(4k)$. In particular the necessary condition
+$\tau^*\ge7/4+\varepsilon-O(1/k)$ that follows from Plasma's bound becomes
+$\tau^*\ge7/4+2\varepsilon-O(1/k)$ in Corollary~\ref{cor}. The
+first branch of (F$^+$) improves the leading coefficient of (F) for
+$7/4<z<2$; for instance at $z=9/5$ the coefficients are $4/5$, $31/40$ and
+$24/31$. Taking the minimum of all three bounds is always allowed.
+
+The only nontrivial input is the anchored path bound of \pathpaper{}
+(Theorem 1 there). Theorem~\ref{main} shows that a cheap fractional cover
+\emph{manufactures} an almost-core in the sense of that addendum, with
+exterior controlled simultaneously for all edges. It does not improve the
+unrestricted coefficient \refined{}. By (F), an upper bound
+$\tau^*\le c$ with $c<1443/748\approx1.929$, valid under $P_7$ and
+$t\ge3k/4$, would improve it; no such bound is known. For fixed excess,
+the strongest upper bound on $\tau^*$ we know is the one in \energy{}:
+$\tau^*<3600k/(3601j)$ for every integer $j\ge1$ with $k\le4j<4t/3$.
+Plasma AI's bounds (2)--(3) in the same note give weaker constants.
+
+\section{Proof of Theorem~\ref{main}}
+\step{Reduction to uniform families.} Pad each edge of size less than $k$
+with new private points of weight $0$. A transversal of the padded family
+becomes one of the original family of no larger size by replacing each
+private point with a point of its edge, and conversely. Hence $t$, $P_7$
+and the cover are preserved, and we may assume $\HH$ is $k$-uniform.
+
+\step{The case $B=0$.} Every edge has weight at least one, so $z\ge1$ and
+both bounds are at least one.
+
+\step{The core.} Let $B\ge1$. Since $V$ is a transversal, $|V|\ge t>B$.
+Let $T$ consist of $B$ points of largest weight and put
+$\mu=\min_T w$. As $|T|<t$, some edge $A$ is disjoint from $T$. Every
+point outside $T$ has weight at most $\mu$, so $1\le w(A)\le k\mu$. Put
+$R=V\setminus(A\cup T)$ and
+\[
+\xi_1=B(\mu-1/k),\quad \xi_2=w(T)-B\mu,\quad \xi_3=w(A)-1,\quad \xi_4=w(R).
+\]
+These are nonnegative and sum to $\xi:=z-1-B/k$. Write $u=z-1$.
+
+\step{Exterior of an arbitrary edge.} Let $F\in\HH$ and $r=|F\cap R|$.
+Points of $F\cap A$ weigh at most $\mu$, and the excess of points of $T$
+over $\mu$ totals $\xi_2$. Since $|F\cap(A\cup T)|=k-r$,
+\begin{equation}\label{weight}
+ 1\le w(F)\le (k-r)\mu+\xi_2+\xi_4 = (k-r)\mu + w(T)+w(R)-B\mu
+ \le (k-r-B)\mu+u ,
+\end{equation}
+using $w(T)+w(R)=z-w(A)\le u$. We derive three bounds on $r$.
+
+\emph{(a) Linear bound.} With $x=k\xi_1/B$ we have $\mu=(1+x)/k$, and the
+first inequality in \eqref{weight} gives $r(1+x)/k\le x+\xi_2+\xi_4$. Hence
+\[
+ r\le k(x+\xi_2+\xi_4)\le k\max(1,k/B)\,\xi .
+\]
+\emph{(b) The case $z\le2$.} Then $u\le1$. Also $u\ge B\mu\ge B/k>0$.
+By \eqref{weight}, $(k-r-B)\mu\ge 1-u\ge0$, and $\mu\le u/B$ since
+$z\ge w(T)+w(A)\ge B\mu+1$. If $u<1$ this forces $k-r-B>0$ and
+$k-r-B\ge(1-u)B/u$; if $u=1$ it gives $k-r-B\ge0$ directly. Thus
+$r\le k-B/u$.
+
+\emph{(c) The case $z\ge2$.} If $k-r-B\ge0$ then $r\le k-B\le ku-B$.
+Otherwise \eqref{weight} and $\mu\ge1/k$ give $(r+B-k)/k\le u-1$. In both
+cases $r\le ku-B$.
+
+\step{Applying the path bound.} Let $d=\max_{F\in\HH}|F\cap R|$, an integer
+with $d\le k$. Theorem 1 of \pathpaper{} applies with anchor $A$, $a=k$,
+core $A\cup T$ with $|T|=B$ (so $c=0$), exterior $R$, $Z=\varnothing$,
+$s=0$ and $D=1$, since $d+s\le a$. It gives
+\begin{equation}\label{path}
+ t\le \frac{3(k+d)}4+\frac54 .
+\end{equation}
+For (F): if $B<3k/4$, then $z\ge1+B/k$ because $\xi\ge0$, so the right
+side of (F) is at least $(3k+4B+9)/8\ge B+1=t$, since $4B<3k$. If $B\ge3k/4$ then (a) gives $d\le\frac43k\xi$, and
+\eqref{path} becomes $t\le 3k/4+k\xi+5/4$. Substituting
+$k\xi=kz-k-t+1$ yields $8t\le k(4z-1)+9$.
+
+For (F$^+$) with $z\le2$, insert $d\le k-B/u$ from (b) into \eqref{path}:
+$4tu\le 6ku-3(t-1)+5u$, that is $t(4u+3)\le(6k+5)u+3$. For $z\ge2$, insert
+$d\le ku-B$ from (c): $4t\le 3kz-3t+8$. \hfill$\square$
+
+\section{The equality family}
+\begin{proof}[Proof of Proposition~\ref{equality}]
+Let $n=7m+2$, $k=4m+1$ and suppose $F_1,\dots,F_7$ are $k$-subsets of
+$[n]$, repetitions allowed, without a transversal of size two. For a point
+$v$ let $A(v)=\{i:v\notin F_i\}\subseteq[7]$. A pair $\{u,v\}$ (possibly
+$u=v$) is a transversal exactly when $A(u)\cap A(v)=\varnothing$, so the
+sets $A(v)$ are nonempty and pairwise intersecting. Each index lies in
+exactly $n-k=3m+1$ of them.
+
+If $|A(v)|\le2$ for some $v$, every point is absent from one of at most two
+edges, so two edges are disjoint or one edge is empty. Both are
+impossible because $n<2k$. Hence $|A(v)|\ge3$ for all $v$. As
+$\sum_v|A(v)|=7(3m+1)=3n+1$, one point has $|A(v)|=4$ and the other
+$7m+1$ points have triples. Let $h_i\in\{0,1\}$ record whether $i$ lies
+in the exceptional quadruple.
+
+A triple $\{1,2,3\}$ occurring $b$ times meets every other absence set, so
+$3(3m+1)\ge 3b+(n-b)$, that is $b\le m$. Hence there are at least eight
+distinct triples. Eight pairwise distinct triples on seven indices cannot
+use $24$ distinct pairs, so some pair lies in two distinct triples. Let
+$r_{ij}$ be the number of triples, with multiplicity, containing $i$ and
+$j$. Among pairs contained in two distinct triples choose one with
+$r_{ij}$ maximal, say $\{1,2\}$, with triples $123$ and $124$. A triple
+avoiding $1$ and $2$ meets both of these, so it contains $3$ and $4$.
+Counting triples through $1$ or $2$,
+\[
+ r_{34}\ \ge\ (7m+1)-(3m+1-h_1)-(3m+1-h_2)+r_{12}
+ \ =\ m-1+r_{12}+h_1+h_2\ \ge\ m+1 .
+\]
+As each triple occurs at most $m$ times, $\{3,4\}$ lies in two distinct
+triples, so $r_{34}\le r_{12}$ by maximality. This is impossible for
+$m\ge2$. For $m=1$ it forces $h_1=h_2=0$ and $r_{34}=r_{12}$; repeating the
+argument with $\{3,4\}$ in place of $\{1,2\}$ gives $h_3=h_4=0$. Then the
+exceptional quadruple lies in $\{5,6,7\}$, a contradiction.
+
+Thus $P_7$ holds. The complete family has $t=n-k+1=3m+2$. Uniform weights
+$1/k$ form a cover of weight $n/k$, and the uniform fractional matching
+on all edges shows $\tau^*\ge n/k$. Finally
+$k(4n/k-1)/8+9/8=(4n-k+9)/8=3m+2$, and the same value results from the
+first branch of (F$^+$).
+\end{proof}
+
+\begin{remark}
+For $m\ge2$, $P_7$ for this family also follows from the Fano
+classification criterion of Plasma AI
+(\plasma{fano_classification_extension}{Fano classification, (4)--(5)}).
+The family gives $\tau=\lceil3k/4\rceil+1$ for every $k\equiv1\pmod4$.
+\end{remark}
+
+\begin{proof}[Proof of Corollary~\ref{cor}]
+Apply (F) with $z=\tau^*$: $4\tau^*-1\ge(8t-9)/k\ge6+8\varepsilon-9/k$.
+Equality in Proposition~\ref{equality} has $\varepsilon=5/(4k)$. For the
+limit statement, if $\tau^*\le2$ along a subsequence, the first branch of
+(F$^+$) gives $\alpha\le 6u/(4u+3)$ in the limit with $u=\tau^*-1$, that
+is $u\ge3\alpha/(6-4\alpha)$. If $\tau^*>2$ the bound holds because
+$\alpha\le157/187<6/7$ by \refined{}.
+\end{proof}
+
+\section{Checks}
+The program \texttt{fractional\_checks.py} uses only the standard library.
+It decides $P_7$ for complete families $\binom{[n]}k$ with $3\le k\le8$ by
+an exhaustive search over absence multisets and prints the largest $n$
+for each $k$. It confirms $P_7$ and equality for the family of
+Proposition~\ref{equality} with $m=1,2$, checks an explicit witness that
+$\binom{[17]}9$ fails $P_7$, and checks the algebra behind (F), (F$^+$) and
+Corollary~\ref{cor} on a rational grid. Two deliberate changes of the
+additive constant are rejected, and two sanity checks of the search pass. The proofs above do not depend on it.
+
+\section*{Contributions and AI use}\label{credit}
+Fernando Moreno Ruiz directed the project. Claude Code agents
+(Claude Opus 5.5) found the stability argument behind (F), originally with
+constant $7/4$ and $k\ge12$, as a corollary of the internal version of the
+path bound. A review by OpenAI Codex (gpt-6.3-astra) derived it from the
+published path bound with constant $9/8$, found (F$^+$), the equality family and its
+elementary proof. Four independent AI readings (three by Claude agents, one
+by Codex) reconstructed the arguments and ran their own checks; their
+corrections are incorporated. There was
+no human refereeing and no formal verification.
+\end{document}
