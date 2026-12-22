@@ -1,0 +1,295 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=24mm,bottom=25mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,xcolor,microtype,booktabs}
+\definecolor{ink}{HTML}{182D47}
+\definecolor{accent}{HTML}{006862}
+\definecolor{paper}{HTML}{EDF5F4}
+\usepackage[colorlinks=true,urlcolor=accent,linkcolor=ink,citecolor=accent,
+pdftitle={Two adaptive queries for seven-edge transversals},pdfauthor={Fernando Moreno Ruiz}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\newcommand{\step}[1]{\par\medskip\noindent\textcolor{accent}{\bfseries #1}\enspace}
+\newcommand{\plasma}[2]{\href{https://github.com/plasma-ai/erdos/blob/3a9c2e48d1d96fb54e1bc157b6ad85f916a11cf1/wiki/research/erdos_644/#1.md}{#2}}
+\newcommand{\problem}{\href{https://erdosproblemaday.com/problem/644}{Erd\H{o}s problem 644}}
+\newcommand{\earlier}{\href{https://github.com/f3rnandomoreno/erdos-644-transversal-bounds/blob/114c7c3415476bfe00dfa7b6755e1f1cde2ed68e/refined.pdf}{the earlier paper}}
+\setlength{\parskip}{3pt plus 1pt}
+\setlength{\parindent}{1.1em}
+\setlength{\emergencystretch}{1.6em}
+\clubpenalty=10000 \widowpenalty=10000
+\pagestyle{myheadings}
+\markright{\small\textcolor{ink}{Erd\H{o}s 644 \quad / \quad Two adaptive queries}}
+\linespread{1.115}\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\small\bfseries\color{accent} ERD\H OS PROBLEM 644 \quad / \quad TRANSVERSALS}\\[11pt]
+{\LARGE\bfseries\color{ink} Two adaptive queries\\[3pt]for seven-edge transversals}\\[9pt]
+{\large Fernando Moreno Ruiz}\\[3pt]
+{\small 22 December 2026 \quad $\cdot$ \quad
+\hyperref[credit]{Contributions and AI use}}
+\end{center}
+\begin{abstract}
+Let $\HH$ be a $k$-uniform family on at most $15k/8$ points in which
+every seven or fewer edges can be met by two points. We prove that
+$\tau(\HH)\le\ceil{787k/1000}+3$. After fixing an edge we make up to
+two preliminary queries. We then choose which replies to retain
+and issue four or five final queries in one batch. A table of 24 integer assignments completes the
+argument by convexity. Padding by an auxiliary mass and one application
+of Hall's theorem give a uniform rounding bound. The table can be
+checked by hand.
+\end{abstract}
+
+\section{Result and scale}
+Let $k\ge1$ be an integer. A transversal meets every edge, and
+$\tau(\HH)$ denotes its minimum size. We use $P_7$ for the condition
+that every subfamily of at most seven edges has a transversal of size
+at most two. Throughout, $V$ is a finite set of $n$ points.
+
+\begin{theorem}\label{main}
+If $\HH\subseteq\binom Vk$ satisfies $P_7$ and $n\le15k/8$, then
+\[
+ \boxed{\displaystyle \tau(\HH)\le\ceil{787k/1000}+3.}
+\]
+\end{theorem}
+
+A fixed construction, given below, yields $\tau(\HH)\le(2n+k)/6+3$
+for every $n$. Theorem~\ref{main} reduces its leading coefficient
+precisely when $1861/1000<n/k\le15/8$ in the stated range.
+At the upper endpoint the coefficient drops from $19/24$ to
+$787/1000$, a difference of $7/1500$. The theorem gives no improvement
+of the unrestricted bound $\ceil{157k/187}+1$ of \earlier{}.
+Both asymptotic questions in \problem{} remain open.
+
+\step{The selection principle.}
+Suppose $\tau(\HH)>B$, where $B=\ceil{787k/1000}+3$. Every query
+of at most $B$ points has a reply, an edge disjoint from it. We
+will find a list of seven edges with no transversal of size two or
+less. The list may use repeated edges. Its underlying subfamily
+still contradicts $P_7$.
+
+The freedom to discard a reply matters. In one branch we inspect
+three edges, retain two of them, then select five more. The test
+applies to the seven retained edges.
+\newpage
+\section{Labels, padding and integer queries}
+Write $I=\{1,2,3\}$. Our seven labels are the proper subsets of $I$,
+written $0,1,2,3,12,13,23$ with $0$ denoting the empty set. Put
+$\bar i=I\setminus\{i\}$. The seven lines of the Fano plane are
+\[
+ L_i=\{p:i\in p\},\qquad F_i=\{0,i,\bar i\}\quad(i\in I),
+ \qquad G=\{1,2,3\}.
+\]
+Here $p$ runs over labels. Each line contains three labels, and any
+two distinct labels occur together on a line, as the list shows.
+
+\step{How a labelling works.}
+Some lines $L_i$ have already been assigned edges with complements
+$C_i$. A point may use a label $p$ only if it belongs to $C_i$ for
+each assigned $i\in p$. Suppose every remaining line has total label
+mass at most 787, in the units below. We will query the points with
+labels on each remaining line after rounding. Then each edge misses
+all points labelled on its line. Any pair of points is missed by the
+edge of a common line, using any line through their label if the two
+labels agree. The same observation rules out a singleton transversal.
+
+\step{One scale for all ground sizes.}
+Give each real point mass $1000/k$. Add an auxiliary amount
+$1875-1000n/k\ge0$, belonging to every complement and to no edge.
+Every edge now has mass 1000 and every complement mass 875. A region
+means points with specified memberships in the complements already
+seen, with auxiliary mass included where appropriate.
+We may prescribe an amount $q$ up to the mass of a region for inclusion
+in the next complement. Query $\min\{N,\ceil{qk/1000}\}$ of the $N$
+real points there. If all $N$ are used the auxiliary mass, when
+present, supplies any shortfall. In either case the complement of the
+reply contains at least the prescribed amount.
+
+Prescriptions in at most four disjoint regions totalling 787 therefore
+cost strictly less than $787k/1000+4$, hence at most $B$. Any
+additional mass in the complement counts as part of the unprescribed
+$875-787=88$ units. This includes any excess caused by rounding up.
+
+\step{Rounding the labels.}
+Fractional assignments within a nonempty region can be distributed proportionally
+over its points, since their allowed labels agree. Discard the auxiliary
+part and express the remaining masses in point units. If label $p$
+receives total $z_p$, give it $\ceil{z_p}$ slots. Any subset of real
+points sends its full size in fractional units to its allowed labels.
+Their slots are therefore at least as numerous as the subset. Hall's
+theorem gives an integral assignment. Each remaining line gains less
+than three points, so its query fits in $B$.
+
+\newpage
+\section{When two edges suffice}
+Suppose the two retained edges have complements $C_2,C_3$ and let
+$j$ be the mass of $C_2\cap C_3$. For $301\le j\le361$ we can finish
+with five queries. Assign the mass as follows, splitting equally
+whenever two labels are listed.
+\begin{center}
+\begin{tabular}{@{}lrl@{}}
+\toprule
+Membership & Mass & Labels\\
+\midrule
+Neither & $125+j$ & $0,1$\\
+Only $C_2$ & $875-j$ & $2,12$\\
+Only $C_3$ & $875-j$ & $3,13$\\
+Both & $j$ & $23$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Line $F_1$ carries $125+2j$ and the other four unassigned lines
+each carry $(1875-j)/2$. Transfer $e=\max(0,2j-662)$ units from
+label $23$ equally to $2,12$. This is allowed and $e\le j$.
+Now $F_1$ carries at most 787. The other four loads are
+$(1875-j+e)/2\le787$, since $j\ge301$ when $e=0$ and $j\le361$
+when $e>0$. Section 2 finishes the selection.
+
+\section{Two adaptive queries}
+Choose any edge as anchor, with complement $C_3$. Prescribe
+287 units inside $C_3$ and 500 outside it. Let $C_2$ be the complement
+of the reply. The mass $x$ of $C_3\cap C_2$ lies in $[287,375]$.
+If $301\le x\le361$, Section 3 applies immediately.
+
+Otherwise use the four regions in order $W,Y,Z,X$, meaning neither,
+only $C_3$, only $C_2$, and both. Their masses are
+\[
+ (125+x,\,875-x,\,875-x,\,x).
+\]
+Prescribe the following vector $q$ in the second query.
+\begin{center}
+\begin{tabular}{@{}lrl@{}}
+\toprule
+Branch & Range of $x$ & $q$ in order $W,Y,Z,X$\\
+\midrule
+Left & $[287,301]$ & $(228,273,286,0)$\\
+Right & $[361,375]$ & $(250+b,251-b,236-b,50+b)$, \quad $b=(x-361)/2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each vector is nonnegative, sums to 787 and fits in the regions,
+as one sees by checking the endpoints of these affine formulas. The intervals include
+their endpoints for interpolation. Let $C_1$ be the complement
+of the new reply. Its masses in the four regions are
+\[
+ (w,y,z,h)=q+o,\qquad o\ge0,\quad \sum_i o_i=88.
+\]
+\newpage
+\section{Choosing the retained edges}
+Put $r=o_W+o_Z$. The overlap of $C_3$ and $C_1$ is $y+h=875-w-z$.
+It is $361-r$ on the left and $389-r$ on the right. Thus for
+$r\le60$ on the left or $r\ge28$ on the right, discard the first
+reply and use Section 3 with $C_1$ renamed $C_2$.
+
+It remains to treat
+\[
+ [287,301]\times[60,88]\quad\text{and}\quad
+ [361,375]\times[0,28]
+ \qquad\text{in coordinates }(x,r).
+\]
+Keep all three edges on $L_1,L_2,L_3$. The full region of a point
+is now specified by the indices of complements containing it. In this
+notation the eight masses are
+\begin{align*}
+ N&=125+x-w &&\text{(no index)},\\
+ (a_1,a_2,a_3)&=(w,875-x-z,875-x-y) &&\text{(index $i$ only)},\\
+ (b_1,b_2,b_3)&=(x-h,y,z) &&\text{(indices $\bar i$)},\\
+ H&=h &&\text{(all indices)}.
+\end{align*}
+Start by giving each region except the last its own index set as
+label. The four loads before assigning $H$ are
+\[
+ f_i=N+a_i+b_i\quad\text{on }F_i,\qquad
+ g=a_1+a_2+a_3\quad\text{on }G.
+\]
+Use moves $D_{ij}$ from label $\bar i$ to $j$ for $j\ne i$, and
+$V_i$ from $i$ to $0$. Each move takes mass only from its original
+region. All moves are legal because the new label is a subset of the
+old one. Write $d_i=\sum_jD_{ij}$, $e_i=\sum_jD_{ji}$, $v=\sum_i V_i$.
+The updated loads are
+\[
+ f'_i=f_i-d_i+e_i+v-V_i,\qquad
+ g'=g+\sum_i d_i-v.
+\]
+We need just
+\begin{equation}\label{test}
+ d_i\le b_i,\quad V_i\le a_i,\quad
+ f'_i\le787,\quad g'\le787,\quad \sum_i(787-f'_i)\ge H.
+\end{equation}
+Indeed, mass $H$ may be sent to any of the three double labels
+$\bar i$, each of which charges only $F_i$ among the remaining lines.
+
+\step{Why 24 checks suffice.}
+For fixed $r$, split $r$ between $W,Z$ and $88-r$ between $Y,X$.
+This rectangle of choices is the convex hull of its corner allocations.
+Each corner is affine in $r$, so just the two endpoints of the
+$r$-interval suffice, giving six distinct allocations per branch.
+The $x$-interval is independent, giving twelve endpoint pairs per
+branch. All masses are nonnegative there. The assignments and
+\eqref{test} interpolate by convex combinations because $q$ is affine
+on each branch. The next table supplies all 24 witnesses.
+\newpage
+\section{Integer witnesses}
+Each cell lists nonnegative moves, with unlisted moves zero.
+For example $D_{31}(26)$ sends 26 units of label $12$ to label $1$.
+A dash means no moves. The two columns of each table correspond
+to the endpoints of its $x$-interval.
+\newcommand{\D}[2]{D_{#1}(#2)}
+\newcommand{\V}[2]{V_{#1}(#2)}
+\newcommand{\entry}[3]{$(#1)$ & $#2$ & $#3$\\}
+\begin{center}\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{Left}\quad $o$ & $x=287$ & $x=301$\\
+\midrule
+\entry{0,0,60,28}{\D{31}{26}\,\D{32}{32}\,\V{3}{56}}{\D{32}{58}\,\V{3}{28}}
+\entry{0,0,88,0}{\D{31}{26}\,\D{32}{60}\,\V{3}{56}}{\D{32}{86}\,\V{3}{28}}
+\entry{0,28,60,0}{\D{32}{30}}{\D{32}{30}}
+\entry{60,0,0,28}{\V{1}{2}\,\V{2}{30}\,\V{3}{86}}{\V{1}{2}\,\V{2}{2}\,\V{3}{86}}
+\entry{60,28,0,0}{\V{1}{2}\,\V{2}{30}\,\V{3}{58}}{\V{1}{2}\,\V{2}{2}\,\V{3}{58}}
+\entry{88,0,0,0}{\V{1}{58}\,\V{2}{30}\,\V{3}{58}}{\V{1}{58}\,\V{2}{2}\,\V{3}{58}}
+\midrule
+\textbf{Right}\quad $o$ & $x=361$ & $x=375$\\
+\midrule
+\entry{0,0,0,88}{\V{3}{4}}{-}
+\entry{0,0,28,60}{-}{-}
+\entry{0,60,28,0}{\D{13}{10}\,\D{23}{10}}{\D{13}{31}\,\D{23}{3}}
+\entry{0,88,0,0}{\D{13}{10}\,\D{23}{66}}{\D{13}{31}\,\D{23}{59}}
+\entry{28,0,0,60}{\V{3}{32}}{\V{3}{25}}
+\entry{28,60,0,0}{\D{13}{10}\,\D{23}{10}}{\D{13}{31}\,\D{23}{3}}
+\bottomrule
+\end{tabular}
+\end{center}
+For example, at $x=287$ in the first row the four masses in $C_1$
+are $(228,273,346,28)$. The initial loads are $(671,699,845)$
+and $g=785$. After the moves they are $(753,787,787)$ and $787$.
+The first line can absorb all 28 remaining units. Substitution in
+\eqref{test} checks all cells. This completes the proof of
+Theorem~\ref{main}. \hfill\rule{5pt}{5pt}
+
+\step{Fixed comparison.}
+In ordinary point units, distribute an anchor edge uniformly over
+the four labels outside its line and its complement uniformly over
+the three labels on it. Each other line has load
+$k/2+(n-k)/3=(2n+k)/6$. Section 2 gives the asserted fixed bound.
+For the empty family both bounds are immediate.
+
+\step{Related work and checks.}
+See Plasma AI's \plasma{forbidden_distances}{Forbidden distances},
+(11), for $(2k+n)/5+o(k)$ on $7/4\le n/k\le30/17$, and
+\plasma{online_avoidance_barrier}{Online avoidance barrier} for the
+obstruction when only seven replies are available. Here the ground
+set is bounded and a reply may be discarded. The optional program
+\texttt{narrow\_checks.py} reads the table directly from this source.
+
+\step{Contributions and AI use.}\label{credit}
+Fernando Moreno Ruiz directed the project. Claude Code agents
+(Opus 5.5) developed and tested the two-query method and its original
+certificate. \mbox{OpenAI Codex} derived the smaller table, the padding
+and rounding argument, and prepared this paper and its checks.
+No human peer review or formal verification is claimed.
+\end{document}

@@ -1,0 +1,41 @@
+\refpage{dyag9m}{The seven inequalities in Section 8}{\repo{c32f5556a439608a28340d6b37b1e0eadff7af47}{seven}{pp. 11--13}}{A}
+This table checks the input to Lemma 11, equations (22)--(24). Assume Lemmas 2, 9 and 10 under the submitted counterexample hypothesis $\tau>\lceil21k/25\rceil+1$ for a $k$-uniform family with $P_7$. Set $N=k/25$, use sizes in units of $N$ points, and put $t=21$, $\mu=47/5$ (the $m$ of Section 8). All decimals are exact.
+
+\step{Profile P (Lemma 10).} For the triple $B,E,W$ with empty common intersection,
+\[
+ x=|BE|\in[9.5,9.8),\quad b=|BW|\le14.2,\quad d=|EW|\le40/3,
+ \quad K=42+\epsilon,\quad 0<\epsilon\le2/3.
+\]
+Here juxtaposition means intersection and $K=75-x-b-d$ is the union size. The opposite doubles, in $B,E,W$ order, have sizes $(d,b,x)$. The private sizes are
+$q_B=d-8+\epsilon$, $q_E=b-8+\epsilon$, $q_W=25-b-d$. Thus $b,d>8.3$ and $0\le q_B,q_E<7$.
+
+\step{Profile R (one reply in Section 8).} Leave the private regions of $B,E$, none of the private region of $W$, and the following nominal amounts in $BE,EW,BW$, respectively,
+\[
+ u=x+4-\mu,\qquad v=(\mu+q_B-q_E)/2,\qquad v'=(\mu-q_B+q_E)/2.
+\]
+Here $0<u<x$, $0<v,v'<8$ since $|d-b|<6$, and $q_B+q_E+u+v+v'=K-t$.
+Leave $\lceil uN\rceil,\lfloor vN\rfloor,\lfloor v'N\rfloor$ points. Query the rest of the union, fewer than $tN+2$ points. For a single disjoint reply $H$, write $h_i,a_i$ for its hits on the double opposite $i$ and the private part of $i$. Then $a_W=0$, $a_i\le q_i$, $h_B\le v$, $h_E\le v'$. Temporarily cap $h_W$ at $u$.
+
+\step{Profile G (Lemma 9).} Since $|HW|=h_B+h_E\le\mu$ and $(8,\mu]$ is excluded, $h_B+h_E\le8$. Write $s=\sum(h_i+a_i)$ and $w_i=\sum_{j\ne i}h_j+a_i$, using the same cap.
+
+\smallskip
+{\small\renewcommand{\arraystretch}{1.13}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lllrcl@{}}
+\toprule
+Cut & Left side & Upper bound from the profile & Target & Slack $\ge$ & Inputs\\
+\midrule
+(22) & $s$ & $q_B+q_E+u+8=K-t-\mu+8$ & $63-K$ & $1/15$ & P,R,G\\
+(23) $W$ & $2h_W+a_B+a_E$ & $2u+q_B+q_E=x+6.2+\epsilon$ & $17$ & $1/3$ & P,R\\
+(23) $B$ & $2h_B+a_E$ & $2v+q_E=\mu+q_B$ & $17$ & $8/5$ & P,R\\
+(23) $E$ & $2h_E+a_B$ & $2v'+q_B=\mu+q_E$ & $17$ & $11/15$ & P,R\\
+(24) $W$ & $s+w_W-h_W+q_W$ & $\sum q_i+16=2K-75+16$ & $34$ & $23/3$ & P,R,G\\
+(24) $B$ & $s+w_B-h_B+q_B$ & $2u+2v'+3q_B+q_E$ & $34$ & $1/15$ & P,R\\
+(24) $E$ & $s+w_E-h_E+q_E$ & $2u+2v+3q_E+q_B$ & $34$ & $1/15$ & P,R\\
+\bottomrule
+\end{tabular*}}
+Both final bounds equal $2(K-t)-\mu$. The first and last two slacks are $\mu-8-2\epsilon$.
+For (23) use $q_B\le6$, $q_E\le103/15$. For instance, expanding (24) at $B$ gives $2h_W+2h_E+2a_B+a_E+q_B$, so the $h_B$ term cancels. At $E$ exchange $B,E$ and $v,v'$.
+
+\step{Integer counts (Lemmas 2 and 11).} Take $M=\lceil tN\rceil+1$. Multiply by $N$ and remove the cap. The increase is less than one point times the coefficient of $h_W$, in order $(1,2,0,0,0,2,2)$, with zero change for zero coefficients. Replacing $tN$ by $M$ gains at least $(3,2,2,2,4,4,4)$ on the right. If $NK<2M-1$, integrality gives $NK\le2M-2$. The three binary splits of Lemma 2 give four blocks of load at most $NK/2+3/2\le M+1/2$, hence at most $M$, already a contradiction. Otherwise Lemma 11 gives three blocks for four anchors. In either case one reply per block rules out every two-point transversal of the anchors and replies, contradicting $P_7$.
+
+\footcheck{seven\_rows.py}{Exact profile and trace vertices. See the README for coverage.}

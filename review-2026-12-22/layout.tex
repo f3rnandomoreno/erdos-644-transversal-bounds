@@ -1,0 +1,31 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm,top=18mm,bottom=19mm,footskip=9mm]{geometry}
+\usepackage{amsmath,amssymb,xcolor,booktabs,microtype}
+\definecolor{ink}{HTML}{182D47}
+\definecolor{accent}{HTML}{006862}
+\definecolor{muted}{HTML}{455B70}
+\usepackage[colorlinks=true,urlcolor=accent,linkcolor=accent,
+pdfauthor={Fernando Moreno Ruiz},pdftitle={Review notes for Erdos problem 644}]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.2pt plus .6pt}
+\setlength{\emergencystretch}{1em}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\step}[1]{\par\smallskip\textcolor{accent}{\textbf{#1}}\enspace}
+\newcommand{\repo}[3]{\href{https://github.com/f3rnandomoreno/erdos-644-transversal-bounds/blob/#1/#2.pdf}{\texttt{#2.pdf} \enspace #3}}
+\newcommand{\refpage}[4]{\pdfbookmark[1]{#2}{#1-#4}%
+{\small\bfseries\color{accent}ERD\H OS 644 \quad / \quad REVIEW NOTE #4\hfill
+\href{https://erdosproblemaday.com/submission/#1}{#1}}\par
+\vspace{2pt}{\LARGE\bfseries\color{ink}#2}\par
+{\small\color{muted}Fernando Moreno Ruiz \quad $\cdot$ \quad 22 December 2026\hfill #3}\par
+{\color{accent}\hrule height .9pt}\vspace{4pt}}
+\newcommand{\footcheck}[2]{\par\vfill{\color{muted}\hrule height .4pt}\vspace{4pt}
+{\small\color{muted}\textbf{Check}\quad\texttt{python3 -B #1}\quad $\cdot$ \quad #2\par
+Fernando Moreno Ruiz directed the project. OpenAI Codex and AI subagents prepared and tested this note.}}
+\AtBeginDocument{\color{ink}\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{4pt}}
+

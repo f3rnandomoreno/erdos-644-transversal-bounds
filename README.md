@@ -12,6 +12,27 @@ Let $P_r$ mean that every subfamily of at most $r$ edges of a $k$-uniform hyperg
 
 These three bounds allow infinite families. If the test is only on exactly $r$ distinct edges, take the maximum of the bound and $r-1$. The papers leave open the conjecture $f(k,7)=(3/4+o(1))k$ and the general existence of the limits for fixed $r$. See [problem 644](https://erdosproblemaday.com/problem/644) and [Thomas Bloom's entry](https://www.erdosproblems.com/644).
 
+## Review notes for the three original submissions
+
+**22 December 2026** · [Four-page supplement](review-2026-12-22/review.pdf) · [Sources and exact checks](review-2026-12-22/README.md) · [Guide to the remaining proof steps](review-2026-12-22/CHECKPOINTS.md)
+
+| Original entry | Page | What the supplement adds |
+|---|---|---|
+| [dyag9m](https://erdosproblemaday.com/submission/dyag9m) | 1 | Each of the seven inequalities in Section 8 of the $21/25$ paper is matched to its input profile, slack and rounding allowance. |
+| [pevrcm](https://erdosproblemaday.com/submission/pevrcm) | 2 | A standalone finite version of Lemma 4, with exhaustive checks on eight points and two boundary cases. |
+| [5e55xt](https://erdosproblemaday.com/submission/5e55xt) | 3–4 | A 22-vertex parity family with an explicit optimal law. Corollary 8 gives the fractional estimate and Corollary 9 concerns separation. A separate certificate checks the local seven-edge condition. |
+
+Run `python3 -I -B review-2026-12-22/run.py` from the repository root with Python 3.10 or later. These notes clarify the linked versions. The original manuscripts and claims are unchanged.
+
+## Two addenda on seven-edge transversals
+
+**22 December 2026** · [Proofs, sources and reproduction instructions](addenda/README.md) · [Guía ilustrada en español](addenda/guia.pdf)
+
+* [Two adaptive queries](addenda/narrow.pdf) proves $\tau\le\lceil787k/1000\rceil+3$ for $k$-uniform families with $P_7$ on at most $15k/8$ points. The proof uses 24 explicit assignments and an integral matching.
+* [A path bound for anchored almost-cores](addenda/path.pdf) reduces the exterior term in Plasma AI's anchored criterion from $3d$ to $3d/4$ for $d+s\le a$. The full bound is $\tau\le3(a+d+s)/4+c/2+5/4$ with the parameters defined in the paper.
+
+The first result restricts the ground size. The second requires a suitable core. Both leave the unrestricted coefficient in the first table unchanged. These addenda arose from work by Claude Code and OpenAI Codex under Fernando Moreno Ruiz's direction.
+
 ## Mean intersections, fractional transversals and separated edges
 
 The [mean intersection paper](energy.pdf) ([source](energy.tex), [checks](energy_checks.py)) concerns finite families satisfying $P_7$. Suppose the edges are nonempty and have size at most $k\le 4m$, with integer $m\ge1$. Suppose also that the integer transversal number $\tau$ exceeds $3m$.

@@ -1,0 +1,299 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=24mm,bottom=25mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,xcolor,microtype,booktabs}
+\definecolor{ink}{HTML}{182D47}
+\definecolor{accent}{HTML}{006862}
+\definecolor{paper}{HTML}{EDF5F4}
+\usepackage[colorlinks=true,urlcolor=accent,linkcolor=ink,citecolor=accent,
+pdftitle={A path bound for anchored almost-cores},pdfauthor={Fernando Moreno Ruiz}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\newcommand{\step}[1]{\par\medskip\noindent\textcolor{accent}{\bfseries #1}\enspace}
+\newcommand{\plasma}[2]{\href{https://github.com/plasma-ai/erdos/blob/3a9c2e48d1d96fb54e1bc157b6ad85f916a11cf1/wiki/research/erdos_644/#1.md}{#2}}
+\newcommand{\problem}{\href{https://erdosproblemaday.com/problem/644}{Erd\H{o}s problem 644}}
+\newcommand{\earlier}{\href{https://github.com/f3rnandomoreno/erdos-644-transversal-bounds/blob/114c7c3415476bfe00dfa7b6755e1f1cde2ed68e/refined.pdf}{the earlier paper}}
+\setlength{\parskip}{3pt plus 1pt}
+\setlength{\parindent}{1.1em}
+\setlength{\emergencystretch}{1.6em}
+\clubpenalty=10000 \widowpenalty=10000
+\pagestyle{myheadings}
+\markright{\small\textcolor{ink}{Erd\H{o}s 644 \quad / \quad Anchored almost-cores}}
+\linespread{1.115}\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\small\bfseries\color{accent} ERD\H OS PROBLEM 644 \quad / \quad TRANSVERSALS}\\[11pt]
+{\LARGE\bfseries\color{ink} A path bound\\[3pt]for anchored almost-cores}\\[9pt]
+{\large Fernando Moreno Ruiz}\\[3pt]
+{\small 22 December 2026 \quad $\cdot$ \quad
+\hyperref[credit]{Contributions and AI use}}
+\end{center}
+\begin{abstract}
+Suppose every seven or fewer edges of a hypergraph can be met by two
+points. Fix an edge $A$ and a set $T$ disjoint from it. We bound the
+transversal number when each edge has at most $d$ points outside $A\cup T$,
+apart from points of bounded degree. The coefficient of $d$ in the
+anchored bound of Plasma AI drops from $3$ to $3/4$ in the range below.
+The $d$-bound is needed only for three replies to one admissible
+partition. The proof
+orders the six edges of a complete graph on four vertices and
+reserves space in the last three queries to break all four stars.
+\end{abstract}
+
+\section{The anchored bound}
+Let $\HH$ be a finite nonempty family of nonempty subsets of $V$ of
+size at most $k$. We write $P_7$ if each subfamily of at most seven edges has
+a transversal of size at most two. A transversal meets every edge.
+We assume $P_7$ throughout. All partitions may have empty classes.
+Put $t=\tau(\HH)$, the minimum size of a transversal of $\HH$, and $B=t-1$.
+Every set of size at most $B$ has a disjoint edge, called a reply.
+Repeated replies are allowed since $P_7$ applies to the distinct edges.
+
+Fix $A\in\HH$, $|A|=a$, and write
+\[
+ V=A\ \dot\cup\ T\ \dot\cup\ R\ \dot\cup\ Z,\qquad |T|=B+c
+\]
+with integer $c\ge0$. The core is $A\cup T$. We impose no covering
+condition on $T$. Each point in $Z$ belongs to at most $D$ edges, for an
+integer $D\ge1$. With natural logarithms put
+\[
+ s=\begin{cases}
+ 0&\text{if }Z=\varnothing,\\
+ \ceil{(35k)^{1/3}\log(kD)}+1&\text{otherwise.}
+ \end{cases}
+\]
+\begin{theorem}\label{main}
+Assume $P_7$. If $|E\cap R|\le d$ for all $E\in\HH$, where $d$ is
+a nonnegative integer and $d+s\le a$, then
+\[
+ \boxed{\displaystyle t\le \theta+\frac54,\qquad
+ \theta=\frac{3a}4+\frac c2+\frac{3(d+s)}4.}
+\]
+If both $a+d+s$ and $a-d-s$ are divisible by four, then
+$t\le\ceil{\theta}$.
+\end{theorem}
+The conclusion is conditional on the core and its exterior. It leaves
+both asymptotic questions in \problem{} open.
+
+\newpage
+\section{Six queries and four stars}
+Here we impose no uniform bound on the intersections with $R$.
+Fix an integer $d\ge0$. Partition $A$ into $A_0,\dots,A_3$. Index six queries by the edges of
+$K_4$ on $0,1,2,3$. Partition $T$ into three classes $T_M$, one per
+perfect matching $M$. Write $M(ij)$ for the matching containing $ij$.
+The part of query $ij$ fixed in advance is
+\[
+ X_{ij}= A_i\cup A_j\cup T_{M(ij)}.
+\]
+We call the partitions \emph{admissible} if $|X_{ij}|+q_{ij}\le B$
+for the reserves in this table. The first three rows form the path
+$2,0,1,3$ and the remaining three form the path $0,3,2,1$.
+\begin{center}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Query in order & $01$ & $02$ & $13$ & $03$ & $12$ & $23$\\
+\midrule
+Reserve $q_{ij}$ & $0$ & $0$ & $0$ & $d+s$ & $d+s$ & $d+s$\\
+Stars completed & -- & -- & -- & $0$ & $1$ & $2,3$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{proposition}\label{local}
+Under $P_7$, for every admissible pair of partitions, at least one of
+$X_{01},X_{02},X_{13}$ has the following property.
+Every edge disjoint from it has more than $d$ points in $R$.
+Each of the three sets has at least one disjoint edge.
+\end{proposition}
+\begin{proof}
+The last assertion follows from $|X_{ij}|\le B$. Suppose we have replies
+$E_{01},E_{02},E_{13}$ to those sets, each meeting $R$ in at most $d$ points.
+We will choose three more replies $E_{ij}$ disjoint from $X_{ij}$ and
+additional sets of total size at most $q_{ij}$. Our aim is that no point
+in $R\cup Z$ lies in every reply of a star, the three rows incident to
+one vertex of $K_4$.
+
+Indeed, a pair meeting $A$ and all six replies must have a point
+in some $A_i$. This point misses the entire star at $i$. The other point
+must meet every reply of that star. A point of $A_j$ misses row $ij$
+if $j\ne i$, and a point of $A_i$ misses the whole star.
+Each point of $T_M$ misses the unique edge of $M$ incident to $i$.
+Thus the other point must be exterior. This necessary condition is all
+we use. A single point also cannot cover the list.
+
+\step{Forbidding a set of low-degree points.}
+For any $W\subseteq Z$ with $|W|\le k$, the subfamily of all edges
+meeting $W$ has at most $kD$ members. We may force a reply to miss
+$W$ by including a transversal of that subfamily in our query.
+This costs at most $s$ points, wherever the transversal lies.
+\newpage
+In any nonempty subfamily of $M$ edges sample seven times uniformly
+and independently. A two-point cover of the sample puts some point
+in at least four positions. For incidence frequencies $p_v$ the union
+bound gives
+\[
+ 1\le \binom74\sum_v p_v^4\le 35k\,(\max_v p_v)^3.
+\]
+Greedily choosing such a frequent point on the remaining edges
+reduces their number by a factor at most $1-(35k)^{-1/3}$ per step.
+After $\ceil{(35k)^{1/3}\log M}$ steps at most one edge remains.
+One more point suffices. Empty subfamilies cost zero. This proves
+the asserted bound, including $kD=1$.
+
+\step{One rule applied to both exterior sets.}
+Apply the following rule in parallel to $(Y,b)=(R,d)$ and $(Z,k)$.
+Write $P=Y\cap E_{01}$, $Q=Y\cap E_{02}$ and $S=Y\cap E_{13}$.
+Each has size at most $b$, by hypothesis for $R$ and by rank for $Z$.
+For each row, first compute both forbidden sets. Add the one in $R$
+directly to $X_{ij}$ and enforce the one in $Z$ by the transversal
+constructed above. Only then choose a single reply to the combined query.
+\begin{description}
+\item[Row 03.] Forbid $P\cap Q$ to close star 0, and exactly
+\[
+ \min\{b-|P\cap Q|,\ |S\setminus(P\cap Q)|\}
+\]
+further points from $S\setminus(P\cap Q)$.
+\item[Row 12.] Forbid $P\cap S$ to close star 1, and exactly
+$\min\{b-|P\cap S|,\ |Q\setminus(P\cap S)|\}$
+further points from $Q\setminus(P\cap S)$.
+\item[Row 23.] Forbid $(Q\cap E_{12})\cup(S\cap E_{03})$ to close
+stars 2 and 3.
+\end{description}
+The first two rules were chosen to keep the last union small.
+In fact
+\begin{align*}
+ |S\cap E_{03}|&\le
+ \max\{0,|S|-b+|(P\cap Q)\setminus S|\}
+ \le |(P\cap Q)\setminus S|,\\
+ |Q\cap E_{12}|&\le |(P\cap S)\setminus Q|.
+\end{align*}
+The two sets on the right are disjoint subsets of $P$. Thus the last
+union has size at most $|P|\le b$, regardless of the exterior sizes of
+$E_{03}$ and $E_{12}$. In particular even row 23 has one forbidden
+set in $Z$ of size at most $k$, costing only $s$ points for the two
+stars together. Each combined query uses at most its reserve beyond
+$X_{ij}$, so the replies exist. Every star is now missed by every exterior point
+in at least one of its rows. This contradicts $P_7$ as required.
+\end{proof}
+
+\step{Why the extra prohibitions matter.}
+In $R$ with $d=1$, take $P=\varnothing$ and let $Q,S$ be disjoint singletons.
+If the first two rules remove only the mandatory intersections, then
+$E_{03}$ may contain $S$ and $E_{12}$ may contain $Q$. The last row
+would have to exclude two points. This example concerns the allocation
+of the reserves alone.
+
+\newpage
+\section{An integer allocation}
+\begin{proof}[Proof of Theorem~\ref{main}]
+Write $a_i=|A_i|$, $h=d+s$ and $u=a_0+a_1$. For the matchings
+$01|23$, $02|13$, $03|12$, respectively, the larger cost of the two
+rows before adding their shared class of $T$ is
+\begin{align*}
+ m_1&=\max(u,a-u+h),\\
+ m_2&=\max(a_0+a_2,a_1+a_3),\\
+ m_3&=\max(a_0+a_3,a_1+a_2)+d+s.
+\end{align*}
+We can partition $T$ if
+\begin{equation}\label{cap}
+ B\ge\max_i m_i,\qquad 2B\ge c+m_1+m_2+m_3.
+\end{equation}
+Indeed, the three nonnegative integer capacities $B-m_i$ then sum
+to at least $|T|=B+c$. Such a partition contradicts
+Proposition~\ref{local} because all edges meet $R$ in at most $d$ points.
+
+The target costs are
+\[
+ (m_1^*,m_2^*,m_3^*)=((a+h)/2,\,a/2,\,a/2+d+s).
+\]
+Their sum is $2\theta-c$. The gaps $\theta-m_i^*$ are
+$(a+h+2c)/4$, $(a+3h+2c)/4$ and $(a-h+2c)/4$, all nonnegative.
+Choose $u$ nearest to $(a+h)/2$ among even integers in $[0,a]$ if
+$a$ is even and among all integers in $[0,a]$ otherwise.
+This is possible since $h\le a$. Split each of $u$ and $a-u$ as
+evenly as possible into its two classes. Put
+\[
+ \delta=|u-(a+h)/2|+\begin{cases}0&\text{for even }a,\\
+ 1&\text{for odd }a.\end{cases}
+\]
+If $a$ is even, both splits are exact. Only $m_1$ rises, by
+$\delta\le1$. Since $\theta-m_1^*\ge1/2$, we have
+$m_1\le\theta+\delta/2$. If $a$ is odd, exactly one split has unequal
+halves. The last two costs each exceed their targets by $1/2$ and
+the first by at most $1/2$. Now $\delta\ge1$, so again each cost
+is at most $\theta+\delta/2$.
+
+In both cases the sum of the three costs is $2\theta-c+\delta$.
+Thus $B\ge\ceil{\theta+\delta/2}$ would imply \eqref{cap}, giving
+\[
+ t\le\ceil{\theta+\delta/2}.
+\]
+If $a\pm h$ are multiples of four, $\delta=0$. Otherwise, for
+$\delta\le1$ the last bound is at most $\theta+5/4$ since $\theta$
+is a quarter-integer. The only larger value is $\delta=3/2$, requiring
+odd $a$ and even $h$. Then $\theta$ has fractional part $1/4$ or
+$3/4$, so $\ceil{\theta+3/4}\le\theta+5/4$ as well.
+\end{proof}
+
+\newpage
+\section{Consequences and comparison}
+\step{A local obstruction.}
+Fix the partition into $A,T,R,Z$, but now allow arbitrarily large
+intersections with $R$. For any proposed integer $d\ge0$ with
+$d+s\le a$, if $t>\theta+5/4$ the construction on the previous page
+still produces admissible partitions. For \emph{each} admissible choice,
+one of the three sets in Proposition~\ref{local} forces every disjoint
+reply to use at least $d+1$ points of $R$. This is a quantifier over
+admissible partitions only. It places no restriction on the exterior of
+the last three replies.
+
+\step{A critical edge.}
+If deleting $A$ lowers the transversal number, a minimum transversal of
+$\HH\setminus\{A\}$ has size $t-1$ and misses $A$. Indeed, adding
+one point of $A$ would cover $\HH$. Taking this transversal for $T$
+gives $c=0$. In the range of Theorem~\ref{main}, if
+$t\ge(3/4+\varepsilon)k$ with $\varepsilon>0$, then
+\[
+ d\ge \frac43\varepsilon k-s-\frac53.
+\]
+For $s=0$ the linear term in this necessary exterior size is four
+times that from the earlier estimate below.
+
+\step{Comparison.}
+Plasma AI's \plasma{almost_cores}{Almost cores}, equations (1) and (13),
+gives the greedy estimate used here and the anchored bound
+\[
+ t\le3\ceil{a/4}+3d+\ceil{(3s_0+c)/2},
+ \qquad s_0=\ceil{(35k)^{1/3}\log(6kD)}+1
+\]
+with $s_0=0$ permitted for empty $Z$. That bound allows all $d$.
+Our smaller coefficient applies when $d+s\le a$. For example, with
+$a=24$, $c=s=0$ and $d=4$, our integral choice has
+$(a_0,a_1,a_2,a_3)=(7,7,5,5)$ and costs $(14,12,16)$.
+This gives $t\le21$, compared with $30$ from (13).
+
+Neither estimate supplies a core with the required parameters in an
+arbitrary family. In particular this argument does not improve the
+unrestricted upper bound $\ceil{157k/187}+1$ of \earlier{}.
+
+\step{The additive term.}
+Two disjoint singleton edges with $A$ one of them, $T$ the other
+and $R=Z=\varnothing$ have $t=2$, $c=d=s=0$ and $\theta=3/4$.
+Thus the uniform additive constant $5/4$ is attained.
+
+\step{Reproduction.}
+The proof is independent of computation. The companion program
+\texttt{path\_checks.py} tests the stars, the last union and the integer
+allocation, including deliberately weakened rules.
+
+\step{Contributions and AI use.}\label{credit}
+Fernando Moreno Ruiz directed the project. Claude Code agents
+(Opus 5.5) developed and reviewed the path strategy. \mbox{OpenAI Codex}
+applied the path rule also to $Z$, reworked the rounding and prepared
+the text and checks. The review was AI-assisted. No human peer review
+or formal verification is claimed.
+\end{document}

@@ -1,0 +1,27 @@
+\refpage{5e55xt}{Why the parity family passes the seven-edge test}{\repo{6a2b1a2188e53467eba0d47b5081f502b583eb6b}{energy}{example on 22 vertices}}{D}
+We use the miss sets of the \href{https://www.erdosproblemaday.com/report/644}{portal report}. A classification of intersecting triples and a parity argument replace the integer feasibility search.
+
+\step{Columns.} Suppose seven edges admit no two-point transversal. Repetitions allow shorter tests. For every vertex $z$ form its column $C_z\subseteq\{1,\ldots,7\}$ of positions whose edge misses $z$. Every two columns intersect. Each row has ten ones, an odd number in $X$ and hence also in $Y$. A column has at least three ones because a row through it can account for only nine of its 21 partners. Thus
+\[
+ \sum_z(|C_z|-3)=70-66=4 .
+\]
+There are $q\le4$ long columns (size at least four) and $22-q\ge18$ triples. Every row hits at least $10-q\ge6$ triple columns. For any present triple $T$, its three rows see all 22 columns at least once with just $30-22=8$ incidences to spare. Each copy of $T$ uses two extra incidences, so its multiplicity is at most four.
+
+\step{Finite classification.} Extend the distinct triple types to a maximal intersecting family $F$ of triples on seven positions. The script starts from all 35 triples, branches on inclusion or exclusion and only keeps candidates meeting every selected triple. A leaf is reported when no possible or previously excluded triple extends it. The ordered tests count labelled families without symmetry reduction.
+
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrp{.704\linewidth}@{}}
+\toprule
+Case & Count & Condition and consequence\\
+\midrule
+Rare & 5,075 & Some row occurs in at most one type. It sees at most four triple columns.\\[2pt]
+Majority & 35 & Some three rows meet each type at least twice. They require at least 36 incidences but have only 30.\\[2pt]
+Centre & 777 & Some row is omitted by at most one type or by exactly two types sharing two rows. At least eight triple columns must omit it. This forces four copies of each of the two types. On the first type's rows they use at least $4\cdot2+4=12$ extra incidences, exceeding eight.\\[2pt]
+Plane & 30 & The seven types are lines of a plane, meaning seven triples with every two distinct lines meeting exactly once.\\[2pt]
+Extension & 210 & A triple $U$ meets each type at most once. Together with $U$, the types that meet it form a plane. Its rows require $30-3q\le22-q$, so $q=4$ and every present type meets $U$.\\
+\bottomrule
+\end{tabular*}
+
+\step{From triples to all columns.} In either surviving case every present type is a line of one plane. If a line is absent among the triples, its rows give $30\le22-q+3q$, forcing $q=4$ and every long column to contain that line. If all lines occur, every long column meets them all. The lines account for all 21 row pairs exactly once, so each row is on three lines. If a column of size $h$ meets all lines but contains none, each line meets it once or twice. Counting incidences gives $3h=7+\binom{h}{2}$, impossible since $h^2-7h+14>0$.
+
+\step{Parity.} Remove one contained line from every column. Both parts have even size and an odd total number of incidences before removal, so the four extra ones split as one and three. In the part with a single extra one in row $e$, the binary sum of removed lines is the all-ones vector except at $e$. Its dot product modulo two with a line depends on whether the line contains $e$. But every line meets each removed line oddly, including itself. This contradiction proves $P_7$.
+\footcheck{p7.py}{6,127 families. A seven-edge counterexample rejects the $m=2$ analogue.}

@@ -1,0 +1,41 @@
+\refpage{5e55xt}{An optimal law on 22 vertices}{\repo{6a2b1a2188e53467eba0d47b5081f502b583eb6b}{energy}{Corollaries 8 and 9}}{C}
+The fractional estimate is in Corollary 8 of the submitted version. Corollary 9 concerns separation. The following example tests both, including the strict hypothesis $\tau>3m$.
+
+\step{The hypergraph.} Use $m=3$, $k=12$ and disjoint labelled sets $X=\ZZ/12\ZZ$, $Y=\ZZ/10\ZZ$.
+Take the parity construction of \href{https://kostochk.web.illinois.edu/docs/2000/dm1999FlaWoo.pdf}{Fon-Der-Flaass, Kostochka and Woodall} at the small parameter studied in the \href{https://www.erdosproblemaday.com/report/644}{Erd\H{o}s Problem a Day report for 644}:
+\[
+ \HH=\{E\subset X\sqcup Y:\ |E|=12,\ |E\cap X|\text{ is odd}\},
+ \qquad |\HH|=\sum_{j=3,5,7,9,11}\binom{12}{j}\binom{10}{12-j}=323344 .
+\]
+Every edge meets $Y$. The complement of any nine points has size 13 and meets both parts. Removing a point of $X$ or one of $Y$ gives opposite parities, so one choice yields a disjoint edge. Thus $\tau=10>9$. The next page gives a finite certificate that every seven edges can be met by two points ($P_7$).
+
+\step{The law.} Write $J(s,\ell)=\{s,\ldots,s+\ell-1\}$ modulo 10 in $Y$. In $X$ take
+$S=\{0,1,2,4,7\}$ and $T=\{0,2,4,6,8\}$. Give probability $1/22$ to each of the following edges. All unlisted edges have probability zero. The family for the hypothesis on $\tau$ is the entire $\HH$.
+
+\smallskip
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llll@{}}
+\toprule
+Indices & Part in $X$ (modulo 12) & Part in $Y$ (modulo 10) & Edges\\
+\midrule
+$i=0,\ldots,11$ & $X\setminus(S+i)$ & $J(5i,5)$ & 12\\
+$i=0,\ldots,4$ & $X\setminus(T+i)$ & $J(2i+1,5)$ & 5\\
+$i=0,\ldots,4$ & $T+i$ & $J(2i,7)$ & 5\\
+\bottomrule
+\end{tabular*}
+
+Every point has degree 12 in the table. On $X$ the first row contributes seven and the last two rows together contribute five. On $Y$ the first contributes six. In the last two rows the odd starts of length five give three hits at odd points and two at even points. The even starts of length seven give three at odd points and four at even points.
+
+\step{Corollary 8.} Every vertex has marginal $6/11$. The samples may coincide. For example, the first two edges of the first row share four points, whereas two draws of the same edge give twelve. For any law, its marginals sum to 12, so independent samples $A,B$ satisfy $\EE|A\cap B|=\sum_z p_z^2\ge 12^2/22$. The table attains equality. Giving weight $1/12$ to every vertex covers each edge with weight one. Giving weight $1/12$ to each listed edge saturates each vertex in the dual fractional matching. The matching, normalized to total mass one, is exactly the law in the table. With $I=\EE|A\cap B|/m$, we obtain
+\[
+ \tau^*=\frac{11}{6}<\frac{14400}{3601},\qquad
+ \min\EE|A\cap B|=\frac{72}{11}>\frac{3601}{1200},
+ \qquad \min I=\frac{24}{11}.
+\]
+
+\step{Corollary 9.} For each $d\ge0$ we need a subfamily with every directed difference between distinct members greater than $d$ and size strictly above $w^d(1-c+cw)^{-12}$ for all $0<w<1$, where $c=3601/19200$. The least directed difference $|E\setminus F|$ over all $22\cdot21$ ordered pairs of distinct listed edges is three by direct enumeration. For $0\le d<3$ use all 22 edges. For every $0<w<1$,
+\[
+ w^d(1-c+cw)^{-12}\le(1-c)^{-12}<13<22 .
+\]
+For $d\ge3$ a singleton suffices since $1-c+cw\ge w^c$ by weighted AM--GM and $d>12c$. At $d=3/2$ and $w=3/5$, the required lower bound is approximately $1.18480$. Squaring gives the exact comparison
+$(21/20)^6<(3/5)^3(1-2c/5)^{-24}<22^2$.
+\footcheck{energy22.py}{Exact degrees, 497,420 nine-sets, both optima and separation.}

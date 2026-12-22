@@ -1,0 +1,35 @@
+\refpage{pevrcm}{Complementary halves as a finite lemma}{\repo{1a40a4c22ea4da921ff4d5965ba1e3670b06c0a8}{structure}{Lemma 4}}{B}
+\textbf{Finite list lemma.} Let $P,Q$ be disjoint sets of size $a>0$, $A=P\cup Q$. Fix integers $0\le b<n$ and nonnegative parameters $r,H,D,M,t$ with $H\ge D$. Use ordinary cardinalities. For $R=P,Q$ take a finite list $\LL(R)$ of distinct labels with one representative set $E$ per label. Labels may occur on both sides, with different representatives. Suppose that
+\begin{itemize}
+\setlength{\itemsep}{1pt}
+\item each representative on side $R$ satisfies $|E|\le r$, $|E\cap A|\ge H$ and $|E\cap R|\le D$,
+\item any two representatives on the same side intersect in at most $M$ points,
+\item for each $E$ on side $P$, at most $b$ labels on side $Q$ have a representative $F$ with $|E\cap F|<t$.
+\end{itemize}
+If
+\[
+ \underbrace{t(1-b/n)-2D}_{L_{\rm cross}}
+ \ >\ \underbrace{M+(r-M)/n-(H-D)^2/a}_{U_{\rm cross}},
+\]
+then $\min\{|\LL(P)|,|\LL(Q)|\}<n$.
+
+\step{Proof.} Otherwise select $n$ labels per side and keep their representatives. On the $P$ side delete $P$ from each representative, and on the $Q$ side delete $Q$. Denote the averages of the two lists of indicator vectors after deletion by $u,v$.
+In each squared norm the $n$ diagonal terms are at most $r$ and the $n(n-1)$ off-diagonal terms are at most $M$. Consequently
+\[
+ \|u\|^2,\|v\|^2\le M+(r-M)/n.
+\]
+On $A$ the two averages are supported on opposite halves. Each has mass at least $H-D$ there, hence squared norm there at least $(H-D)^2/a$ by Cauchy--Schwarz. With $O$ the complement of $A$,
+\[
+ \langle u,v\rangle=\langle u|_O,v|_O\rangle
+ \le(\|u|_O\|^2+\|v|_O\|^2)/2\le U_{\rm cross}.
+\]
+Fix a left representative before deletion. At least $n-b$ of the right representatives meet it in at least $t$ points, since their labels are distinct. Each cross intersection loses at most $2D$. Averaging over all $n^2$ pairs gives $\langle u,v\rangle\ge L_{\rm cross}$, a contradiction. \hfill\rule{5pt}{5pt}
+
+\step{Application to Lemma 4.} Label the lists by retained classes. For each half take one witness per listed class. Distinct classes on one side guarantee the intersection cap $M$. By Lemma 3, the discarded classes account for all root traces of size at most $7m/6$. Applying Lemma 3 again with $E$ as root bounds the number of opposite classes with intersection at most $7m/6$ by two, hence also the number strictly below it. Divide all sizes by $m$ (equivalently, multiply the following six size parameters by $m$ before applying the lemma).
+\[
+ (r,a,H,D,M,t)=(4,2,7/6,1/256,11/6,7/6),\qquad (n,b)=(4096,2).
+\]
+The normalized lower and upper bounds are $14233/12288$ and $1365863/1179648$. Their difference is $505/1179648>0$. No integer rounding of the thresholds is needed.
+
+\step{Brute-force check.} Take three-element witnesses and singleton halves in an eight-point set and $(r,H,D,M)=(3,1,0,1)$, $n=3$. Each witness uses the opposite singleton and two of the other six points. Within a list the three pairs must be disjoint. Order within a list is immaterial. The script tests all $15^2=225$ ordered pairs of lists. At $(b,t)=(1,2)$ none qualify. At the boundary $L_{\rm cross}=U_{\rm cross}$, 15 qualify for $(2,2)$ and 120 for $(1,1)$. A separate test isolates deletion. On eight points with $a=2$, it enumerates all 3,025 ordered pairs of four-sets meeting their respective queried halves in at most one point. Exactly 400 lose two common points, so a loss allowance of $D=1$ alone fails.
+\footcheck{halves.py}{Exact constants at $n=4096$ and two exhaustive small tests.}
