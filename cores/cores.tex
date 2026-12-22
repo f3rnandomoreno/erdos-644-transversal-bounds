@@ -1,0 +1,490 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=24mm,bottom=25mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,xcolor,microtype,booktabs}
+\definecolor{ink}{HTML}{182D47}
+\definecolor{accent}{HTML}{006862}
+\definecolor{paper}{HTML}{EDF5F4}
+\usepackage[colorlinks=true,urlcolor=accent,linkcolor=ink,citecolor=accent,
+pdftitle={Anchored almost-cores and fractional covers under P7},pdfauthor={Fernando Moreno Ruiz}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\theoremstyle{plain}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\newcommand{\step}[1]{\par\medskip\noindent\textcolor{accent}{\bfseries #1}\enspace}
+\newcommand{\plasma}[2]{\href{https://github.com/plasma-ai/erdos/blob/3a9c2e48d1d96fb54e1bc157b6ad85f916a11cf1/wiki/research/erdos_644/#1.md}{#2}}
+\newcommand{\problem}{\href{https://erdosproblemaday.com/problem/644}{Erd\H{o}s problem 644}}
+\newcommand{\earlier}{\href{https://github.com/f3rnandomoreno/erdos-644-transversal-bounds/blob/114c7c3415476bfe00dfa7b6755e1f1cde2ed68e/refined.pdf}{the earlier paper}}
+\newcommand{\refined}{\href{https://github.com/f3rnandomoreno/erdos-644-transversal-bounds/blob/114c7c3415476bfe00dfa7b6755e1f1cde2ed68e/refined.pdf}{157/187}}
+\newcommand{\energy}{\href{https://github.com/f3rnandomoreno/erdos-644-transversal-bounds/tree/6a2b1a2188e53467eba0d47b5081f502b583eb6b}{the mean-intersection paper}}
+\setlength{\parskip}{3pt plus 1pt}
+\setlength{\parindent}{1.1em}
+\setlength{\emergencystretch}{1.6em}
+\clubpenalty=10000 \widowpenalty=10000
+\pagestyle{myheadings}
+\markright{\small\textcolor{ink}{Erd\H{o}s 644 \quad / \quad Almost-cores and fractional covers}}
+\linespread{1.115}\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\small\bfseries\color{accent} ERD\H OS PROBLEM 644 \quad / \quad TRANSVERSALS}\\[11pt]
+{\LARGE\bfseries\color{ink} Anchored almost-cores\\[3pt]and fractional covers under $P_7$}\\[9pt]
+{\large Fernando Moreno Ruiz}\\[3pt]
+{\small 22 December 2026 \quad $\cdot$ \quad
+\hyperref[credit]{Contributions and AI use}}
+\end{center}
+\begin{abstract}
+Suppose every seven or fewer edges of a hypergraph with edges of size at
+most $k$ can be met by two points. Fix an edge $A$ and a set $T$ disjoint
+from it. We first bound the transversal number when each edge has at
+most $d$ points outside $A\cup T$, apart from points of bounded degree:
+when $d$, plus a logarithmic term for the low-degree points, is at most $|A|$, the coefficient of $d$ in the anchored bound of Plasma AI drops from $3$ to $3/4$. The proof orders the six edges of a complete graph on four
+vertices and reserves space in the last three queries to break all four
+stars. We then show that any fractional cover of weight $z$ produces
+such a core. This gives $\tau\le k(4z-1)/8+9/8$ and, for $1\le z\le2$, also
+$\tau\le((6k+5)(z-1)+3)/(4z-1)$. The constant $9/8$ is attained by the
+complete $(4m+1)$-uniform family on $7m+2$ points. A family with
+$\tau\ge(3/4+\varepsilon)k$ therefore has fractional cover number at
+least $7/4+2\varepsilon-9/(4k)$. Neither asymptotic question of the
+problem is resolved here.
+\end{abstract}
+
+\section{The anchored bound}
+Let $\HH$ be a finite nonempty family of nonempty subsets of $V$ of
+size at most $k$. We write $P_7$ if each subfamily of at most seven edges has
+a transversal of size at most two. A transversal meets every edge.
+We assume $P_7$ throughout. All partitions may have empty classes.
+Put $t=\tau(\HH)$, the minimum size of a transversal of $\HH$, and $B=t-1$.
+Every set of size at most $B$ has a disjoint edge, called a reply.
+Repeated replies are allowed since $P_7$ applies to the distinct edges.
+
+Fix $A\in\HH$, $|A|=a$, and write
+\[
+ V=A\ \dot\cup\ T\ \dot\cup\ R\ \dot\cup\ Z,\qquad |T|=B+c
+\]
+with integer $c\ge0$. The core is $A\cup T$, and we call $(A,T)$ an \emph{anchored almost-core}. We impose no covering
+condition on $T$. Each point in $Z$ belongs to at most $D$ edges, for an
+integer $D\ge1$. With natural logarithms put
+\[
+ s=\begin{cases}
+ 0&\text{if }Z=\varnothing,\\
+ \ceil{(35k)^{1/3}\log(kD)}+1&\text{otherwise.}
+ \end{cases}
+\]
+\begin{theorem}\label{main}
+Assume $P_7$. If $|E\cap R|\le d$ for all $E\in\HH$, where $d$ is
+a nonnegative integer and $d+s\le a$, then
+\[
+ \boxed{\displaystyle t\le \theta+\frac54,\qquad
+ \theta=\frac{3a}4+\frac c2+\frac{3(d+s)}4.}
+\]
+If both $a+d+s$ and $a-d-s$ are divisible by four, then
+$t\le\ceil{\theta}$.
+\end{theorem}
+The conclusion is conditional on the core and its exterior. It leaves
+both asymptotic questions in \problem{} open.
+
+\section{Six queries and four stars}
+Here we impose no uniform bound on the intersections with $R$.
+Fix an integer $d\ge0$. Partition $A$ into $A_0,\dots,A_3$. Index six queries by the edges of
+$K_4$ on $0,1,2,3$. Partition $T$ into three classes $T_M$, one per
+perfect matching $M$. Write $M(ij)$ for the matching containing $ij$.
+The part of query $ij$ fixed in advance is
+\[
+ X_{ij}= A_i\cup A_j\cup T_{M(ij)}.
+\]
+We call the partitions \emph{admissible} if $|X_{ij}|+q_{ij}\le B$
+for the reserves in this table. The first three rows form the path
+$2,0,1,3$ and the remaining three form the path $0,3,2,1$.
+\begin{center}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Query in order & $01$ & $02$ & $13$ & $03$ & $12$ & $23$\\
+\midrule
+Reserve $q_{ij}$ & $0$ & $0$ & $0$ & $d+s$ & $d+s$ & $d+s$\\
+Stars completed & -- & -- & -- & $0$ & $1$ & $2,3$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{proposition}\label{local}
+Under $P_7$, for every admissible pair of partitions, at least one of
+$X_{01},X_{02},X_{13}$ has the following property.
+Every edge disjoint from it has more than $d$ points in $R$.
+Each of the three sets has at least one disjoint edge.
+\end{proposition}
+\begin{proof}
+The last assertion follows from $|X_{ij}|\le B$. Suppose we have replies
+$E_{01},E_{02},E_{13}$ to those sets, each meeting $R$ in at most $d$ points.
+We will choose three more replies $E_{ij}$ disjoint from $X_{ij}$ and
+additional sets of total size at most $q_{ij}$. Our aim is that no point
+in $R\cup Z$ lies in every reply of a star, the three rows incident to
+one vertex of $K_4$.
+
+Indeed, a pair meeting $A$ and all six replies must have a point
+in some $A_i$. This point misses the entire star at $i$. The other point
+must meet every reply of that star. A point of $A_j$ misses row $ij$
+if $j\ne i$, and a point of $A_i$ misses the whole star.
+Each point of $T_M$ misses the unique edge of $M$ incident to $i$.
+Thus the other point must be exterior. This necessary condition is all
+we use. A single point also cannot cover the list.
+
+\step{Forbidding a set of low-degree points.}
+For any $W\subseteq Z$ with $|W|\le k$, the subfamily of all edges
+meeting $W$ has at most $kD$ members. We may force a reply to miss
+$W$ by including a transversal of that subfamily in our query.
+This costs at most $s$ points, wherever the transversal lies.
+In any nonempty subfamily of $N$ edges sample seven times uniformly
+and independently. A two-point cover of the sample puts some point
+in at least four positions. For incidence frequencies $p_v$ the union
+bound gives
+\[
+ 1\le \binom74\sum_v p_v^4\le 35k\,(\max_v p_v)^3.
+\]
+Greedily choosing such a frequent point on the remaining edges
+reduces their number by a factor at most $1-(35k)^{-1/3}$ per step.
+After $\ceil{(35k)^{1/3}\log N}$ steps at most one edge remains.
+One more point suffices. Empty subfamilies cost zero. This proves
+the asserted bound, including $kD=1$.
+
+\step{One rule applied to both exterior sets.}
+Apply the following rule in parallel to $(Y,b)=(R,d)$ and $(Z,k)$.
+Write $P=Y\cap E_{01}$, $Q=Y\cap E_{02}$ and $S=Y\cap E_{13}$.
+Each has size at most $b$, by hypothesis for $R$ and by rank for $Z$.
+For each row, first compute both forbidden sets. Add the one in $R$
+directly to $X_{ij}$ and enforce the one in $Z$ by the transversal
+constructed above. Only then choose a single reply to the combined query.
+\begin{description}
+\item[Row 03.] Forbid $P\cap Q$ to close star 0, and exactly
+\[
+ \min\{b-|P\cap Q|,\ |S\setminus(P\cap Q)|\}
+\]
+further points from $S\setminus(P\cap Q)$.
+\item[Row 12.] Forbid $P\cap S$ to close star 1, and exactly
+$\min\{b-|P\cap S|,\ |Q\setminus(P\cap S)|\}$
+further points from $Q\setminus(P\cap S)$.
+\item[Row 23.] Forbid $(Q\cap E_{12})\cup(S\cap E_{03})$ to close
+stars 2 and 3.
+\end{description}
+The first two rules were chosen to keep the last union small.
+In fact
+\begin{align*}
+ |S\cap E_{03}|&\le
+ \max\{0,|S|-b+|(P\cap Q)\setminus S|\}
+ \le |(P\cap Q)\setminus S|,\\
+ |Q\cap E_{12}|&\le |(P\cap S)\setminus Q|.
+\end{align*}
+The two sets on the right are disjoint subsets of $P$. Thus the last
+union has size at most $|P|\le b$, regardless of the exterior sizes of
+$E_{03}$ and $E_{12}$. In particular even row 23 has one forbidden
+set in $Z$ of size at most $k$, costing only $s$ points for the two
+stars together. Each combined query uses at most its reserve beyond
+$X_{ij}$, so the replies exist. Every star is now missed by every exterior point
+in at least one of its rows. This contradicts $P_7$ as required.
+\end{proof}
+
+\step{Why the extra prohibitions matter.}
+In $R$ with $d=1$, take $P=\varnothing$ and let $Q,S$ be disjoint singletons.
+If the first two rules remove only the mandatory intersections, then
+$E_{03}$ may contain $S$ and $E_{12}$ may contain $Q$. The last row
+would have to exclude two points. This example concerns the allocation
+of the reserves alone.
+
+\section{An integer allocation}
+\begin{proof}[Proof of Theorem~\ref{main}]
+Write $a_i=|A_i|$, $h=d+s$ and $p=a_0+a_1$. For the matchings
+$01|23$, $02|13$, $03|12$, respectively, the larger cost of the two
+rows before adding their shared class of $T$ is
+\begin{align*}
+ m_1&=\max(p,a-p+h),\\
+ m_2&=\max(a_0+a_2,a_1+a_3),\\
+ m_3&=\max(a_0+a_3,a_1+a_2)+d+s.
+\end{align*}
+We can partition $T$ if
+\begin{equation}\label{cap}
+ B\ge\max_i m_i,\qquad 2B\ge c+m_1+m_2+m_3.
+\end{equation}
+Indeed, the three nonnegative integer capacities $B-m_i$ then sum
+to at least $|T|=B+c$. Such a partition contradicts
+Proposition~\ref{local} because all edges meet $R$ in at most $d$ points.
+
+The target costs are
+\[
+ (m_1^*,m_2^*,m_3^*)=((a+h)/2,\,a/2,\,a/2+d+s).
+\]
+Their sum is $2\theta-c$. The gaps $\theta-m_i^*$ are
+$(a+h+2c)/4$, $(a+3h+2c)/4$ and $(a-h+2c)/4$, all nonnegative.
+Choose $p$ nearest to $(a+h)/2$ among even integers in $[0,a]$ if
+$a$ is even and among all integers in $[0,a]$ otherwise.
+This is possible since $h\le a$. Split each of $p$ and $a-p$ as
+evenly as possible into its two classes. Put
+\[
+ \delta=|p-(a+h)/2|+\begin{cases}0&\text{for even }a,\\
+ 1&\text{for odd }a.\end{cases}
+\]
+If $a$ is even, both splits are exact. Only $m_1$ rises, by
+$\delta\le1$. Since $\theta-m_1^*\ge1/2$ (as $a\ge2$), we have
+$m_1\le\theta+\delta/2$. If $a$ is odd, exactly one split has unequal
+halves. The last two costs each exceed their targets by $1/2$ and
+the first by at most $1/2$. Now $\delta\ge1$, so again each cost
+is at most $\theta+\delta/2$.
+
+In both cases the sum of the three costs is $2\theta-c+\delta$.
+Thus $B\ge\ceil{\theta+\delta/2}$ would imply \eqref{cap}, giving
+\[
+ t\le\ceil{\theta+\delta/2}.
+\]
+If $a\pm h$ are multiples of four, $\delta=0$. Otherwise, for
+$\delta\le1$ the last bound is at most $\theta+5/4$ since $\theta$
+is a quarter-integer. The only larger value is $\delta=3/2$, requiring
+odd $a$ and even $h$. Then $\theta$ has fractional part $1/4$ or
+$3/4$, so $\ceil{\theta+3/4}\le\theta+5/4$ as well.
+\end{proof}
+
+\section{Consequences and comparison}
+\step{A local obstruction.}
+Fix the partition into $A,T,R,Z$, but now allow arbitrarily large
+intersections with $R$. For any proposed integer $d\ge0$ with
+$d+s\le a$, if $t>\theta+5/4$ the construction of Section~3
+still produces admissible partitions. For \emph{each} admissible choice,
+one of the three sets in Proposition~\ref{local} forces every disjoint
+reply to use at least $d+1$ points of $R$. This is a quantifier over
+admissible partitions only. It places no restriction on the exterior of
+the last three replies.
+
+\step{A critical edge.}
+If deleting $A$ lowers the transversal number, a minimum transversal of
+$\HH\setminus\{A\}$ has size $t-1$ and misses $A$. Indeed, adding
+one point of $A$ would cover $\HH$. Taking this transversal for $T$
+gives $c=0$. In the range of Theorem~\ref{main}, if
+$t\ge(3/4+\varepsilon)k$ with $\varepsilon>0$, then
+\[
+ d\ge \frac43\varepsilon k-s-\frac53.
+\]
+For $s=0$ the linear term in this necessary exterior size is four
+times that given by Plasma's (13) below.
+
+\step{Comparison.}
+Plasma AI's \plasma{almost_cores}{Almost cores}, equations (1) and (13) there,
+gives the greedy estimate used here and the anchored bound
+\[
+ t\le3\ceil{a/4}+3d+\ceil{(3s_0+c)/2},
+ \qquad s_0=\ceil{(35k)^{1/3}\log(6kD)}+1
+\]
+with $s_0=0$ permitted for empty $Z$. That bound allows all $d$.
+Our smaller coefficient applies when $d+s\le a$. For example, with
+$a=24$, $c=s=0$ and $d=4$, our integral choice has
+$(a_0,a_1,a_2,a_3)=(7,7,5,5)$ and costs $(14,12,16)$.
+This gives $t\le21$, compared with $30$ from Plasma's (13).
+
+Neither estimate supplies a core with the required parameters in an
+arbitrary family. In particular this argument does not improve the
+unrestricted upper bound $\ceil{157k/187}+1$ of \earlier{}.
+
+\step{The additive term.}
+Two disjoint singleton edges with $A$ one of them, $T$ the other
+and $R=Z=\varnothing$ have $t=2$, $c=d=s=0$ and $\theta=3/4$.
+Thus the uniform additive constant $5/4$ is attained.
+
+\section{Fractional covers}
+We keep the conventions of Section~1. A \emph{fractional cover} is a weight $w\colon V\to[0,\infty)$ with
+$w(F)=\sum_{v\in F}w_v\ge1$ for every $F\in\HH$; its weight is
+$z=w(V)$. The least such $z$ is $\tau^*(\HH)$.
+
+\begin{theorem}\label{frac}
+Assume $P_7$ and let $w$ be any fractional cover of weight $z$. Then
+\begin{equation*}\tag{F}
+ t\le \frac{k(4z-1)}8+\frac98 .
+\end{equation*}
+Moreover
+\begin{equation*}\tag{F$^+$}
+ t\le
+ \begin{cases}
+ \dfrac{(6k+5)(z-1)+3}{4z-1}, & 1\le z\le 2,\\[8pt]
+ \dfrac{3kz+8}{7}, & z\ge 2.
+ \end{cases}
+\end{equation*}
+\end{theorem}
+
+\begin{proposition}\label{equality}
+For every $m\ge1$ the family $\binom{[7m+2]}{4m+1}$ has $P_7$. It has
+$t=3m+2$ and $\tau^*=(7m+2)/(4m+1)$, and equality holds in (F) and in
+the first branch of (F$^+$).
+\end{proposition}
+
+\begin{corollary}\label{cor}
+Assume $P_7$ and $t\ge(3/4+\varepsilon)k$. Then
+$\tau^*\ge 7/4+2\varepsilon-9/(4k)$, with equality for the families of
+Proposition~\ref{equality}. If $k\to\infty$ along a sequence with
+$t/k\to\alpha>3/4$, then $\liminf\tau^*\ge 1+3\alpha/(6-4\alpha)$.
+\end{corollary}
+
+\step{Context.} Plasma AI proved $t\le k(z-1)+1$ by taking the $B$
+heaviest points and an edge avoiding them
+(\plasma{structural_reductions}{Structural reductions, (1)}). The leading
+coefficients of the two linear bounds agree at $z=7/4$, where the complete
+family on about $7k/4$ points is extremal, and (F) is stronger exactly when
+$z>7/4+1/(4k)$. In particular the necessary condition
+$\tau^*\ge7/4+\varepsilon-O(1/k)$ that follows from Plasma's bound becomes
+$\tau^*\ge7/4+2\varepsilon-O(1/k)$ in Corollary~\ref{cor}. The
+first branch of (F$^+$) improves the leading coefficient of (F) for
+$7/4<z<2$; for instance at $z=9/5$ the coefficients are $4/5$, $31/40$ and
+$24/31$. Taking the minimum of all three bounds is always allowed.
+
+The only nontrivial input is the anchored path bound, Theorem~\ref{main}. Theorem~\ref{frac} shows that a cheap fractional cover
+\emph{manufactures} an anchored almost-core in the sense of Section~1, with
+exterior controlled simultaneously for all edges. It does not improve the
+unrestricted coefficient \refined{}. By (F), an upper bound $\tau^*\le z_0$ with $z_0<1443/748\approx1.929$, valid under $P_7$ and
+$t\ge3k/4$, would improve it; no such bound is known. Among known upper bounds on $\tau^*$ under $P_7$, the strongest we know is the one in \energy{}:
+$\tau^*<3600k/(3601j)$ for every integer $j\ge1$ with $k\le4j<4t/3$.
+Plasma AI's bounds (2)--(3) in \plasma{structural_reductions}{Structural reductions} give weaker constants.
+
+\section{Proof of Theorem~\ref{frac}}
+\step{Reduction to uniform families.} Pad each edge of size less than $k$
+with new private points of weight $0$. A transversal of the padded family
+becomes one of the original family of no larger size by replacing each
+private point with a point of its edge, and conversely. Hence $t$, $P_7$
+and the cover are preserved, and we may assume $\HH$ is $k$-uniform.
+
+\step{The case $B=0$.} Every edge has weight at least one, so $z\ge1$ and
+both bounds are at least one.
+
+\step{The core.} Let $B\ge1$. Since $V$ is a transversal, $|V|\ge t>B$.
+Let $T$ consist of $B$ points of largest weight and put
+$\mu=\min_T w$. As $|T|<t$, some edge $A$ is disjoint from $T$. Every
+point outside $T$ has weight at most $\mu$, so $1\le w(A)\le k\mu$. Put
+$R=V\setminus(A\cup T)$ and
+\[
+\xi_1=B(\mu-1/k),\quad \xi_2=w(T)-B\mu,\quad \xi_3=w(A)-1,\quad \xi_4=w(R).
+\]
+These are nonnegative and sum to $\xi:=z-1-B/k$. Write $u=z-1$.
+
+\step{Exterior of an arbitrary edge.} Let $F\in\HH$ and $r=|F\cap R|$.
+Points of $F\cap A$ weigh at most $\mu$, and the excess of points of $T$
+over $\mu$ totals $\xi_2$. Since $|F\cap(A\cup T)|=k-r$,
+\begin{equation}\label{fweight}
+ 1\le w(F)\le (k-r)\mu+\xi_2+\xi_4 = (k-r)\mu + w(T)+w(R)-B\mu
+ \le (k-r-B)\mu+u ,
+\end{equation}
+using $w(T)+w(R)=z-w(A)\le u$. We derive three bounds on $r$.
+
+\emph{(a) Linear bound.} With $x=k\xi_1/B$ we have $\mu=(1+x)/k$, and the
+first inequality in \eqref{fweight} gives $r(1+x)/k\le x+\xi_2+\xi_4$. Hence
+\[
+ r\le k(x+\xi_2+\xi_4)\le k\max(1,k/B)\,\xi .
+\]
+\emph{(b) The case $z\le2$.} Then $u\le1$. Also $u\ge B\mu\ge B/k>0$.
+By \eqref{fweight}, $(k-r-B)\mu\ge 1-u\ge0$, and $\mu\le u/B$ since
+$z\ge w(T)+w(A)\ge B\mu+1$. If $u<1$ this forces $k-r-B>0$ and
+$k-r-B\ge(1-u)B/u$; if $u=1$ it gives $k-r-B\ge0$ directly. Thus
+$r\le k-B/u$.
+
+\emph{(c) The case $z\ge2$.} If $k-r-B\ge0$ then $r\le k-B\le ku-B$.
+Otherwise \eqref{fweight} and $\mu\ge1/k$ give $(r+B-k)/k\le u-1$. In both
+cases $r\le ku-B$.
+
+\step{Applying the path bound.} Let $d=\max_{F\in\HH}|F\cap R|$, an integer
+with $d\le k$. Theorem~\ref{main} applies with anchor $A$, $a=k$,
+core $A\cup T$ with $|T|=B$ (so $c=0$), exterior $R$, $Z=\varnothing$,
+$s=0$ and $D=1$, since $d+s\le a$. It gives
+\begin{equation}\label{fpath}
+ t\le \frac{3(k+d)}4+\frac54 .
+\end{equation}
+For (F): if $B<3k/4$, then $z\ge1+B/k$ because $\xi\ge0$, so the right
+side of (F) is at least $(3k+4B+9)/8\ge B+1=t$, since $4B<3k$. If $B\ge3k/4$ then (a) gives $d\le\frac43k\xi$, and
+\eqref{fpath} becomes $t\le 3k/4+k\xi+5/4$. Substituting
+$k\xi=kz-k-t+1$ yields $8t\le k(4z-1)+9$.
+
+For (F$^+$) with $z\le2$, insert $d\le k-B/u$ from (b) into \eqref{fpath}:
+$4tu\le 6ku-3(t-1)+5u$, that is $t(4u+3)\le(6k+5)u+3$. For $z\ge2$, insert
+$d\le ku-B$ from (c): $4t\le 3kz-3t+8$. \hfill$\square$
+
+\section{The equality family}
+\begin{proof}[Proof of Proposition~\ref{equality}]
+Let $n=7m+2$, $k=4m+1$ and suppose $F_1,\dots,F_7$ are $k$-subsets of
+$[n]$, repetitions allowed, without a transversal of size two. For a point
+$v$ let $A(v)=\{i:v\notin F_i\}\subseteq[7]$. A pair $\{v,v'\}$ (possibly $v=v'$) is a transversal exactly when $A(v)\cap A(v')=\varnothing$, so the
+sets $A(v)$ are nonempty and pairwise intersecting. Each index lies in
+exactly $n-k=3m+1$ of them.
+
+If $|A(v)|\le2$ for some $v$, every point is absent from one of at most two
+edges, so two edges are disjoint or one edge is empty. Both are
+impossible because $n<2k$. Hence $|A(v)|\ge3$ for all $v$. As
+$\sum_v|A(v)|=7(3m+1)=3n+1$, one point has $|A(v)|=4$ and the other
+$7m+1$ points have triples. Let $h_i\in\{0,1\}$ record whether $i$ lies
+in the exceptional quadruple.
+
+A triple $\{1,2,3\}$ occurring $b$ times meets every other absence set, so
+$3(3m+1)\ge 3b+(n-b)$, that is $b\le m$. Hence there are at least eight
+distinct triples. Eight pairwise distinct triples on seven indices cannot
+use $24$ distinct pairs, so some pair lies in two distinct triples. Let
+$r_{ij}$ be the number of triples, with multiplicity, containing $i$ and
+$j$. Among pairs contained in two distinct triples choose one with
+$r_{ij}$ maximal, say $\{1,2\}$, with triples $123$ and $124$. A triple
+avoiding $1$ and $2$ meets both of these, so it contains $3$ and $4$.
+Counting triples through $1$ or $2$,
+\[
+ r_{34}\ \ge\ (7m+1)-(3m+1-h_1)-(3m+1-h_2)+r_{12}
+ \ =\ m-1+r_{12}+h_1+h_2\ \ge\ m+1 .
+\]
+As each triple occurs at most $m$ times, $\{3,4\}$ lies in two distinct
+triples, so $r_{34}\le r_{12}$ by maximality. This is impossible for
+$m\ge2$. For $m=1$ it forces $h_1=h_2=0$ and $r_{34}=r_{12}$; repeating the
+argument with $\{3,4\}$ in place of $\{1,2\}$ gives $h_3=h_4=0$. Then the
+exceptional quadruple lies in $\{5,6,7\}$, a contradiction.
+
+Thus $P_7$ holds. The complete family has $t=n-k+1=3m+2$. Uniform weights
+$1/k$ form a cover of weight $n/k$, and the uniform fractional matching
+on all edges shows $\tau^*\ge n/k$. Finally
+$k(4n/k-1)/8+9/8=(4n-k+9)/8=3m+2$, and the same value results from the
+first branch of (F$^+$).
+\end{proof}
+
+\begin{remark}
+For $m\ge2$, $P_7$ for this family also follows from the Fano
+classification criterion of Plasma AI
+(\plasma{fano_classification_extension}{Fano classification, (4)--(5)}).
+The family gives $\tau=\lceil3k/4\rceil+1$ for every $k\equiv1\pmod4$.
+\end{remark}
+
+\begin{proof}[Proof of Corollary~\ref{cor}]
+Apply (F) with $z=\tau^*$: $4\tau^*-1\ge(8t-9)/k\ge6+8\varepsilon-9/k$.
+Equality in Proposition~\ref{equality} has $\varepsilon=5/(4k)$. For the
+limit statement, if $\tau^*\le2$ along a subsequence, the first branch of
+(F$^+$) gives $\alpha\le 6u/(4u+3)$ in the limit with $u=\tau^*-1$, that
+is $u\ge3\alpha/(6-4\alpha)$. If $\tau^*>2$ the bound holds because
+$\alpha\le157/187<6/7$ by \refined{}.
+\end{proof}
+
+
+\section{Reproduction}
+The proofs are independent of computation. The program
+\texttt{path\_checks.py} tests the stars, the last union, the compression
+of low-degree points in $Z$ and the integer allocation of Sections 2--3,
+including deliberately weakened rules. The
+program \texttt{fractional\_checks.py} determines, for $3\le k\le8$, the largest $n$ for which $\binom{[n]}k$ has $P_7$, by an exhaustive search over absence multisets and monotonicity in $n$; confirms $P_7$ and equality for the family of
+Proposition~\ref{equality} with $m=1,2$, checks an explicit witness that
+$\binom{[17]}9$ fails $P_7$, and checks the algebra behind (F), (F$^+$) and
+Corollary~\ref{cor} on a rational grid. Both programs use only the
+standard library, exit with an error on failure and reject deliberate
+changes. With Python 3.14.7 the commands
+\begin{center}\texttt{python3 -I -B path\_checks.py}\qquad
+\texttt{python3 -I -B fractional\_checks.py}\end{center}
+run in about one second and two minutes; the expected output is listed in
+the accompanying README.
+
+\section*{Contributions and AI use}\label{credit}
+Fernando Moreno Ruiz directed the project. Claude Code agents
+(Claude Opus 5.5) developed and reviewed the path strategy, and found the
+stability argument behind (F), originally with constant $7/4$.
+OpenAI Codex applied the path rule also to $Z$, reworked the rounding and
+prepared the first text and checks of the path bound. A review by Codex
+(gpt-6.3-astra) derived (F) with constant $9/8$, found (F$^+$), the
+equality family and its elementary proof. Each part received several
+independent AI readings, whose corrections are incorporated. No human
+peer review or formal verification is claimed.
+\end{document}
