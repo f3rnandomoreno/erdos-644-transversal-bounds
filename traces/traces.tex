@@ -1,0 +1,257 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=23mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,microtype}
+\definecolor{ink}{HTML}{182D47}\definecolor{teal}{HTML}{006862}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,pdftitle={Large traces across a vertex cut under the seven-edge condition},pdfauthor={Fernando Moreno Ruiz}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\makeatletter
+\def\@oddhead{\small\color{teal}\bfseries ERD\H OS 644 \quad / \quad PARTIAL RESULTS\hfil\mdseries\color{ink}Exterior edges}
+\let\@evenhead\@oddhead
+\makeatother
+\setlength{\parindent}{1.2em}\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{2em}
+\begin{document}
+{\noindent\Large\bfseries\color{ink}Large traces across a vertex cut under the seven-edge condition\par}
+\smallskip
+{\noindent\small Fernando Moreno Ruiz\hfill 26 December 2026\par}
+\begin{abstract}
+Let \(H\) be a finite \(k\)-uniform hypergraph in which every seven or
+fewer edges can be met by two points. We give a lower bound for the
+transversal number of the edges that leave a prescribed set \(X\) but
+retain a large trace on \(X\). The proof rules out two disjoint small
+traces by assigning the two possible orders of a transversal to two
+separately chosen edges inside \(X\). For \(k=100\) and \(\tau(H)\ge78\), every
+ordering of the vertices has a prefix \(X\) with \(\tau(H[X])=35\).
+At every such prefix the edges with between \(1\) and \(84\) vertices
+outside \(X\) require at least \(43\) points to meet them. We also bound
+how many vertices must be deleted, along with their incident edges, to
+make the outside parts of the surviving exterior edges three-wise intersecting.
+\end{abstract}
+
+\section{Traces and the local condition}
+
+Let \(H\subseteq\binom{V}{k}\), where \(V\) is finite. A transversal of
+a family is a set meeting every member. Write \(\tau\) for its minimum
+size, with \(\tau(\varnothing)=0\). Property \(P_7\) means that
+\(\tau(F)\le2\) for every \(F\subseteq H\) with \(|F|\le7\).
+Thus repeated edges in a list of seven cause no problem.
+
+For \(X\subseteq V\), write \(H[X]=\{A\in H:A\subseteq X\}\).
+Call the other edges \emph{exterior}. For an exterior edge \(B\), we
+distinguish its trace \(B\cap X\) from its outside part \(B\setminus X\).
+All transversal numbers of edge families below refer to whole edges,
+with points allowed anywhere in \(V\).
+
+\begin{theorem}[Trace bound, Theorem Z]\label{thm:trace}
+Suppose \(H\) has \(P_7\), \(k\ge24\), and \(t,a\) are integers with
+\[
+ 3k+12\le4t,\qquad t\le\tau(H),\qquad 1\le a\le\tau(H[X]).
+\]
+Put
+\[
+ h=\lceil k/5\rceil,\qquad Q=k-2(t-a)+1,\qquad
+ \sigma=3t-k-2a-h-2.
+\]
+Assume \(\sigma\ge0\). If at least one exterior edge has trace of size
+at most \(Q\), then
+\[
+ \tau(\mathcal N)\ge\sigma+1,\qquad
+ \mathcal N=\{B\in H\setminus H[X]: |B\cap X|>Q\}.
+\]
+\end{theorem}
+
+The role of the two lower bounds on transversal numbers is different.
+We can choose an edge in \(H\) avoiding any set of at most \(t-1\)
+points. For a set of at most \(a-1\) points we can insist that the
+edge lie in \(X\). No relation between the choices is assumed.
+
+\section{Producing two disjoint traces}
+
+\begin{lemma}\label{lem:disj}
+For every \(E\in H\), the edges of \(H\) disjoint from \(E\) have a
+transversal of size at most \(h\) under \(P_7\).
+\end{lemma}
+\begin{proof}
+Otherwise take an edge \(F\) of this disjoint family and partition
+it into five pieces of size at most \(h\). For each piece choose a
+member of the family avoiding it. These five edges and \(F\) have
+empty intersection. A transversal of size at most two also meeting
+\(E\) would have at most one point left to meet all six, a contradiction.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:trace}]
+Suppose \(\tau(\mathcal N)\le\sigma\). Choose the given exterior
+edge \(B_1\) and put \(N_1=B_1\cap X\). Take a transversal \(L\) of
+the edges disjoint from \(B_1\) as in Lemma~\ref{lem:disj}, and a
+transversal \(T\) of \(\mathcal N\) of size at most \(\sigma\).
+Since \(B_1\cup L\) meets \(H\), we have \(t\le k+h\).
+In particular \(2(t-a)\ge k+h+2-t\ge2\).
+
+The set \(N_1\cup L\cup T\) has size at most
+\[
+ Q+h+\sigma=t-1.
+\]
+Choose \(B_2\in H\) avoiding it. Every edge inside \(X\) meets \(N_1\)
+or \(L\), so \(B_2\) is exterior. It avoids \(T\), hence its trace
+\(N_2=B_2\cap X\) also has size at most \(Q\). Thus
+\[
+ N_1\cap N_2=\varnothing,\qquad q_i=|N_i|\le Q\quad(i=1,2).
+\]
+
+\paragraph{Forcing both points into \(X\).}
+Whenever we include edges of \(H[X]\) with empty common intersection,
+any transversal of size at most two must use two points of \(X\).
+If the list also includes \(B_1,B_2\), these points must be
+\(u_1\in N_1\) and \(u_2\in N_2\), since the traces are disjoint.
+To obtain the empty intersection we cover an edge \(A_0\in H[X]\)
+by sets \(S_j\) of size at most \(d=a-1\), and choose
+\(A_j\in H[X]\) avoiding \(S_j\) for each \(j\). The sets \(S_j\)
+may contain points outside \(A_0\).
+
+\paragraph{Four covering sets when \(3d<k\).}
+Since \(Q\ge0\), we have \(d\ge t-(k+1)/2-1\ge k/4+3/2\).
+Also
+\[
+ 2Q-d=2k-4t+3d+6<3k-4t+6<0.
+\]
+Choose \(A_0\in H[X]\) avoiding \(N_1\cup N_2\). Partition it into
+four sets of size at most \(d\), and choose \(A_1,\ldots,A_4\) as
+above. For these five edges and \(B_1,B_2\), neither forced point
+can meet \(A_0\), contrary to \(P_7\).
+
+\paragraph{Three covering sets when \(3d\ge k\).}
+Put \(p=\lfloor d/2\rfloor\) and
+\(r=\max\{0,q_1+q_2-t+1\}\). We will use
+\begin{equation}\label{eq:capacity}
+ \lceil r/2\rceil\le p,\qquad
+ \lceil r/2\rceil+\max\{0,Q-p\}\le d,\qquad k+r\le3d .
+\end{equation}
+We check these inequalities below. Select \(P_i\subseteq N_i\) of
+size \(\min\{p,q_i\}\), then choose \(A_0\in H[X]\) avoiding
+\(P_1\cup P_2\). Write \(W_i=N_i\cap A_0\), so
+\(|W_i|\le\max\{0,Q-p\}\).
+
+Since \(q_i\le Q\le t-1\), we have \(r\le\min\{q_1,q_2\}\).
+By~\eqref{eq:capacity} we can choose \(R_i\subseteq P_i\) with
+\(|R_1|=\lfloor r/2\rfloor\) and \(|R_2|=\lceil r/2\rceil\).
+There is an edge \(E_0\in H\) avoiding
+\[
+ (N_1\cup N_2)\setminus(R_1\cup R_2),
+\]
+since this set has size \(q_1+q_2-r\le t-1\).
+
+Start the three covering sets with
+\[
+ S_1=R_1\cup W_2,\qquad S_2=W_1\cup R_2,\qquad S_3=\varnothing.
+\]
+Each has size at most \(d\) by~\eqref{eq:capacity}. Distribute the
+points of \(A_0\setminus(W_1\cup W_2)\) among them without exceeding
+\(d\) points per set. This is possible since the final total size is
+\(k+r\le3d\). Choose \(A_j\in H[X]\) avoiding the enlarged \(S_j\)
+for \(1\le j\le3\).
+
+Apply \(P_7\) to \(A_0,A_1,A_2,A_3,B_1,B_2,E_0\).
+The forced points \(u_i\in N_i\) must meet \(E_0\) in \(R_1\cup R_2\)
+and \(A_0\) in \(W_1\cup W_2\). As \(R_i\cap W_i=\varnothing\),
+the only possibilities are
+\[
+ (u_1,u_2)\in R_1\times W_2
+ \quad\text{or}\quad
+ (u_1,u_2)\in W_1\times R_2 .
+\]
+In the first case both points miss \(A_1\), and in the second both
+miss \(A_2\). This is the required contradiction.
+
+\paragraph{Verification of \eqref{eq:capacity}.}
+For \(r=0\), only \(Q-p\le d\) needs checking.
+The bound \(2a\le3t-k-h-2\) gives
+\(2(Q-p-d)\le2k-4t+a+6\le(3k-5t-h+10)/2<0\).
+For \(r>0\), put \(c=\lceil r/2\rceil\).
+Using \(2c\le2Q-t+2\), \(2p\ge d-1\), and the same bound on \(2a\)
+gives
+\begin{align*}
+ 2(c-p)&\le 2Q-t-d+3
+          \le (k-t-3h+6)/2,\\
+ 2(c+Q-p-d)&\le 4Q-t-3d+3
+          \le (3k-3t-5h+10)/2,\\
+ k+r-3d&\le3k-5t+a+6
+          \le (5k-7t-h+10)/2 .
+\end{align*}
+All three right sides are negative by \(t\ge3k/4+3\),
+\(h\ge k/5\), and \(k\ge24\). Since \(p\le d\), these estimates
+prove~\eqref{eq:capacity}.
+\end{proof}
+
+\section{A cut in every vertex ordering}
+
+Fix \(k\ge24\), assume \(P_7\), and put
+\[
+ t_0=\lceil3k/4\rceil+3,\qquad a_0=2t_0-k-h-1,\qquad
+ b_0=t_0-a_0=k+h+1-t_0.
+\]
+We assume \(\tau(H)\ge t_0\) throughout this section. The choice of
+\(a_0\) makes \(\sigma+1=t_0-a_0\) in Theorem~\ref{thm:trace}.
+
+\begin{corollary}\label{cor:cut}
+For every \(X\subseteq V\) with \(a=\tau(H[X])\le a_0\), let
+\(b=t_0-a\). Then
+\[
+ \tau(\mathcal B_X)\ge b,\qquad
+ \mathcal B_X=\{B\in H:1\le |B\setminus X|\le2b-2\}.
+\]
+Each \(B\in\mathcal B_X\) belongs to a triple of exterior edges
+\(B,C,D\) with \((B\cap C\cap D)\setminus X=\varnothing\), allowing
+repetitions.
+\end{corollary}
+\begin{proof}
+If all exterior edges belong to \(\mathcal B_X\), adding a transversal
+of \(H[X]\) to one of \(\mathcal B_X\) proves the bound. This includes
+\(a=0\), since then \(2b-2\ge k\). Otherwise some exterior edge has
+at least \(2b-1\) points outside \(X\). Its trace has size at most
+\(Q=k-2b+1\). With \(t=t_0\), the family \(\mathcal N\) in the theorem
+is exactly \(\mathcal B_X\), and \(\sigma+1=b+a_0-a\ge b\ge1\).
+
+For the triple, split \(B\setminus X\) into two sets of size at most
+\(b-1\). Adjoin a fixed minimum transversal of \(H[X]\) to each set.
+Each union has size at most \(t_0-1\), so choose edges \(C,D\) avoiding
+the respective unions. Both are exterior and their common outside
+part misses \(B\).
+\end{proof}
+
+Adding a vertex to \(X\) increases \(\tau(H[X])\) by at most one,
+since that vertex meets every newly included edge. As \(0<a_0<t_0\),
+every vertex ordering therefore has a prefix with
+\(\tau(H[X])=a_0\). At \(k=100\) the parameters are
+\(t_0=78\), \(a_0=35\), \(b_0=43\), giving the bound in the abstract.
+
+\begin{corollary}[Deletion bound]\label{cor:delete}
+Fix any \(X\) with \(\tau(H[X])\le a_0\). Let \(\mathcal U_X\)
+consist of the unions \(B\cup C\cup D\) of exterior triples whose
+common outside part is empty, with repetitions allowed. Then
+\[
+ \tau(\mathcal U_X)\ge \tau(H)-t_0+1.
+\]
+\end{corollary}
+\begin{proof}
+Take any \(S\subseteq V\) of size at most \(\tau(H)-t_0\).
+The family of edges avoiding \(S\) still has \(P_7\) and transversal
+number at least \(t_0\), since \(S\) covers all discarded edges.
+Its induced family in \(X\) has transversal number at most \(a_0\).
+Corollary~\ref{cor:cut} applied to this family supplies an exterior
+triple whose union avoids \(S\).
+\end{proof}
+
+In particular, an excess of order \(k\) above \(3k/4\) would require
+deleting a linear number of vertices to make all remaining outside
+parts three-wise intersecting at any such cut. The argument does not
+show that a cut admitting fewer deletions always exists.
+
+\section{Context and verification}
+The \href{https://github.com/plasma-ai/erdos/blob/3a9c2e48d1d96fb54e1bc157b6ad85f916a11cf1/wiki/research/erdos_644/almost_cores.md}{almost-core criterion of Plasma AI} controls families with a sparse or low-degree exterior. Here the cut can be chosen in every ordering, but the resulting lower bound concerns a subfamily of exterior edges. It does not impose a uniform upper bound on the outside size of every edge. Both general questions in \href{https://erdosproblemaday.com/problem/644}{Erd\H os problem 644} remain open in this work.
+
+The accompanying Lean project checks the contrapositive of Theorem~\ref{thm:trace}. The two corollaries have written proofs. Fernando Moreno Ruiz directed the project. Claude Code and OpenAI Codex agents developed the argument and formalization. Codex prepared the manuscript. We make no priority or human peer review claim.
+\end{document}
+
