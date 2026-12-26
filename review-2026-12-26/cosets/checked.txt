@@ -1,0 +1,18 @@
+'CosetLoads.clean' depends on axioms: [propext, Quot.sound]
+'CosetLoads.eps_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CosetLoads.split_parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CosetLoads.load_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CosetLoads.closes' depends on axioms: [propext, Quot.sound]
+'CosetLoads.cb_bound' depends on axioms: [propext, Quot.sound]
+'CosetLoads.ground_bound' depends on axioms: [propext, Quot.sound]
+'CosetLoads.reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CosetLoads.common' does not depend on any axioms
+'CosetLoads.fano' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CosetLoads.free_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CosetLoads.certificate_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CosetLoads.point_lower' does not depend on any axioms
+'CosetLoads.total_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CosetLoads.lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CosetLoads.upper_from_placement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CosetLoads.line_excess' depends on axioms: [propext, Quot.sound]
+'CosetLoads.sharp_arithmetic' depends on axioms: [propext, Classical.choice, Quot.sound]

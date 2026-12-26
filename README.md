@@ -12,6 +12,10 @@ Let $P_r$ mean that every subfamily of at most $r$ edges of a $k$-uniform hyperg
 
 These three bounds allow infinite families. If the test is only on exactly $r$ distinct edges, take the maximum of the bound and $r-1$. The papers leave open the conjecture $f(k,7)=(3/4+o(1))k$ and the general existence of the limits for fixed $r$. See [problem 644](https://erdosproblemaday.com/problem/644) and [Thomas Bloom's entry](https://www.erdosproblems.com/644).
 
+## Review supplements · 26 December 2026
+
+[Four proof guides and replay instructions](review-2026-12-26/README.md) cover selection and exchange, local-score rounding, the 157/187 proof and pencil-and-line certificates. The guides record which steps remain written arguments. The revised coset paper clarifies the nonempty case in Remark 15.
+
 ## Amplification along ordered chains · 26 December 2026
 
 [Paper](amplification/amplification.pdf) · [Sources and checks](amplification/README.md)

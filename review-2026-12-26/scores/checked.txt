@@ -1,0 +1,4 @@
+'ScoresReview.clearDeficits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScoresReview.smoothing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScoresReview.approximate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScoresReview.rounding' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -33,7 +33,7 @@ pdftitle={Pencil-and-line certificates for coset families under P7},pdfauthor={F
 {\small\bfseries\color{accent} ERD\H OS PROBLEM 644 \quad / \quad TRANSVERSALS}\\[11pt]
 {\LARGE\bfseries\color{ink} Pencil-and-line certificates\\[3pt]for coset families under $P_7$}\\[9pt]
 {\large Fernando Moreno Ruiz}\\[3pt]
-{\small 26 December 2026 (version 5) \quad $\cdot$ \quad
+{\small 26 December 2026 (version 5.1) \quad $\cdot$ \quad
 \hyperref[credit]{Contributions and AI use}}
 \end{center}
 \begin{abstract}
@@ -860,9 +860,9 @@ We know no family in the region that attains (iii).
 
 \section{Sharpness}\label{sec:sharp}
 \begin{remark}\label{complete}
-If $g$ is constant, then $\Delta=0$, $\rho=0$, (B) holds trivially, and
-$\HH_s$ is either empty or the complete family $\binom Uk$, with
-$d'=\Iv{k\text{ odd}}$. For $k\ge2$ put
+If $g$ is constant, then $\Delta=0$, $\rho=0$, and $\HH_s$ is either
+empty or the complete family $\binom Uk$. In the nonempty case (B) holds
+and $d'=\Iv{k\text{ odd}}$. For $k\ge2$ put
 \[
  n^*(k)=\ceil{7k/4}-1+\Iv{k\equiv1\!\!\pmod 4}.
 \]
@@ -1359,5 +1359,8 @@ and its agents rechecked the work, added the assumption $\rho\le k$
 in Proposition~\ref{referee}, clarified the scope of the load and equality
 statements, corrected the comparison with (8) and reran the checks.
 The hypothesis of Theorem~\ref{allN} already implies $\rho\le k$.
-No priority, human peer review or formal verification is claimed.
+Version 5.1 makes the nonempty case explicit in Remark~\ref{complete}.
+The accompanying Lean supplement checks the load arithmetic and Fano
+argument under stated inputs. No priority, human peer review or full
+formal verification is claimed.
 \end{document}
