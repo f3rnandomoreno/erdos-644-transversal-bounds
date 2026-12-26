@@ -1,0 +1,95 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=23mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,microtype}
+\definecolor{ink}{HTML}{182D47}\definecolor{teal}{HTML}{006862}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,pdftitle={A finite certificate for the seven-edge problem in rank four},pdfauthor={Fernando Moreno Ruiz}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\makeatletter
+\def\@oddhead{\small\color{teal}\bfseries ERD\H OS 644 \quad / \quad PARTIAL RESULTS\hfil\mdseries\color{ink}Rank four}
+\let\@evenhead\@oddhead
+\makeatother
+\setlength{\parindent}{1.2em}\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{2em}
+\begin{document}
+{\noindent\Large\bfseries\color{ink}A finite certificate for the seven-edge problem in rank four\par}
+\smallskip
+{\noindent\small Fernando Moreno Ruiz\hfill 26 December 2026\par}
+\begin{abstract}
+If every seven or fewer members of a family of four-element sets can be hit by two points, three points hit the entire family. Equality holds on six points. A finite descent certificate on 249,080 configurations proves the upper bound. Two programs check all transitions using different tests for local obstructions and isomorphism. The ground set can be arbitrarily large.
+\end{abstract}
+
+\section{A rule for requesting the next edge}
+A transversal meets every member of a family $H$. Write $\tau(H)$ for its minimum size. Property $P_7$ requires $\tau(S)\le2$ for every $S\subseteq H$ of size at most seven. Let $f(k,7)$ be the largest possible $\tau(H)$ among such $k$-uniform families.
+\begin{theorem}\label{value}
+$f(4,7)=3$.
+\end{theorem}
+For the lower bound take all four-subsets of six points. Each edge rules out just one of the fifteen pairs as a transversal, its complement. Any seven edges leave at least eight pairs. The full family defeats every pair, while every triple hits it.
+
+For the converse, begin with a single edge. If no triple hits the entire family, we can ask for an edge missing any chosen triple. Our certificate chooses the triple using all the edges seen so far and supplies a decreasing integer for every reply consistent with $P_7$.
+
+A node $i$ consists of a nonempty family $F_i$ of distinct four-sets, its union $U_i$, and a transversal $T_i\subseteq U_i$ of size at most three. A copy in $H$ is an injection of $U_i$ carrying the edges into $H$. Additional edges on the image are allowed. A reply is any four-set $E$ disjoint from $T_i$, possibly involving new points.
+\begin{lemma}\label{descent}
+Suppose some node in a finite indexed list has one edge. Suppose for each node $i$ and every reply $E$ at least one of the following holds.
+\begin{enumerate}
+\item Some subfamily of $F_i\cup\{E\}$ of size at most seven has no transversal of size at most two.
+\item $F_i\cup\{E\}$ is isomorphic as an edge family to $F_j$ for some $j<i$.
+\end{enumerate}
+Then every four-uniform family with $P_7$ has a transversal of size at most three.
+\end{lemma}
+\begin{proof}
+A nonempty $H$ contains a copy of the one-edge node. Take the least index of any node with a copy in $H$. If the image of its $T_i$ misses an edge, pull that edge back along the injection, using distinct fresh labels for its points outside the image. The first alternative contradicts $P_7$. The second contradicts minimality. The image of $T_i$ therefore hits $H$. The empty family is immediate.
+\end{proof}
+\newpage
+\section{An exhaustive set of replies}
+Partition $U_i\setminus T_i$ by equality of the columns of the incidence matrix of $F_i$. Within each class any permutation fixes every old edge and fixes $T_i$ pointwise. Choose an initial segment of each class, of total size $d\le4$, and add $4-d$ fresh points. This includes a representative of every reply up to relabelling. The transversal condition ensures the reply differs from every old edge. The next node may use a completely different transversal.
+
+For instance the last record is \texttt{N 4 1 15 14}. With bit zero denoting the first point, the edge occupies bits zero through three and the transversal consists of the last three. The two possible replies use either four new points or bit zero and three new points. In general the number of representatives is the sum of coefficients through degree four of
+\[
+  \prod_C (1+z+\cdots+z^{|C|}),
+\]
+with $C$ ranging over the classes just defined.
+
+\section{Two checks of the transition condition}
+\paragraph{Unions of endpoints.}
+For each nonempty $S\subseteq F_i$ with $|S|\le6$, a common point of $S$ can be paired with any point of $E$. Otherwise both points of every covering pair for $S$ must lie in $U_i$. Write $W(S)$ for the union of all such pairs, empty if there are none. Then $S\cup\{E\}$ has a covering pair exactly when $E$ meets $W(S)$. The program \texttt{vf.cpp} keeps inclusion-minimal unions, since missing a larger union entails missing a smaller one. A detected obstruction among old edges alone also suffices.
+
+To recognize isomorphism, start with the single cell $U$ of all points of the family being compared. Each successive edge splits every cell into its inside and outside parts, in that order, discarding empty parts. Record the inside counts in cell order. These counts, together with $|U|$, reconstruct every split and hence the final column multiplicities. Choose the lexicographically largest sequence over edge orders, retaining all ties at each stage. Equal states with identical ordered cells and unused edges have identical continuations. Thus identical codes certify isomorphism.
+
+\paragraph{Branching on a covering pair.}
+The second program, \texttt{verif.cpp}, starts with $E$. If the chosen edges have a covering pair, every obstruction extending them must add an edge missing both endpoints. Branch on these choices, excluding earlier alternatives in subsequent branches, until no pair survives or seven edges have been chosen. Pairs include repeated endpoints.
+
+The isomorphism test compares sorted lists of complete incidence columns after reordering edges. The search for orders is capped. Equality of two lists still gives an explicit bijection by matching equal columns with multiplicity. A missed match could cause rejection only. Both implementations compare the actual codes, including the number of edges, and require a strictly earlier node.
+\newpage
+\section{Certificate and reproducibility}
+Each line of \texttt{cert\_4\_3.txt} is a record
+\[
+  \texttt{N}\quad n\quad m\quad e_1\quad \cdots\quad e_m\quad T.
+\]
+The support comprises bits $0$ through $n-1$. The $m$ edge masks and the transversal mask are unsigned decimal integers. The node index is its line number counted from zero. The one-edge root has index 249,079. Records use at most 17 vertices and 24 edges, so adjoining one reply uses at most 21 vertices and 25 edges. These limits describe the certificate and place no restriction on $H$.
+
+\begin{center}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Quantity & Count\\ \midrule
+Nodes & 249,080\\
+Reply representatives & 38,808,191\\
+Rejected by a local obstruction & 38,505,328\\
+Matched to a node of smaller index & 302,863\\
+Unaccounted replies & 0\\ \bottomrule
+\end{tabular}
+\end{center}
+
+Both complete runs give these totals. The classification records the first successful check on each representative. An independent count by the polynomial expression of Section 2 gives the same number of representatives. Combined with Lemma~\ref{descent}, the checked alternatives prove the upper bound in Theorem~\ref{value}.
+
+\paragraph{Replay.}
+From the accompanying \href{https://github.com/f3rnandomoreno/erdos-644-transversal-bounds/tree/master/f47}{certificate directory}, run \texttt{sh check.sh} with Python 3 and a C++17 compiler on a 64-bit platform. The script checks the file digest, record sizes, support, edge sizes and transversal conditions, then runs both programs on the entire file. A final test removes the root and requires each program to report the missing root. Partial ranges alone do not certify the result. The search procedure that found the records need not be trusted.
+
+\paragraph{Scope.}
+The Lean file proves the abstract descent implication under the root and transition hypotheses. Checking that those hypotheses hold for the supplied data relies on the written reductions and compiled programs. This computer-assisted proof addresses a finite case of \href{https://www.erdosproblems.com/644}{Erd\H os problem 644}. It makes no asymptotic claim. See P.~Erd\H os, D.~Fon-Der-Flaass, A.~V.~Kostochka and Z.~Tuza, \href{https://experts.illinois.edu/en/publications/small-transversals-in-uniform-hypergraphs/}{Small transversals in uniform hypergraphs}, \emph{Siberian Advances in Mathematics} 2 (1992), 82--88, and the \href{https://mathweb.ucsd.edu/~erdosproblems/erdos/newproblems/SmallVertexCovers.html}{UCSD problem notes}. We make no priority claim for the numerical value.
+
+\paragraph{Contributions.}
+Fernando Moreno Ruiz directed this project. Claude Code agents produced the certificate and the two checkers. OpenAI Codex agents reviewed the argument, repeated the checks, formalized the abstract descent and prepared the paper. No human peer review is claimed.
+\end{document}

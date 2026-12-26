@@ -12,6 +12,12 @@ Let $P_r$ mean that every subfamily of at most $r$ edges of a $k$-uniform hyperg
 
 These three bounds allow infinite families. If the test is only on exactly $r$ distinct edges, take the maximum of the bound and $r-1$. The papers leave open the conjecture $f(k,7)=(3/4+o(1))k$ and the general existence of the limits for fixed $r$. See [problem 644](https://erdosproblemaday.com/problem/644) and [Thomas Bloom's entry](https://www.erdosproblems.com/644).
 
+## Rank four · 26 December 2026
+
+[Paper](f47/f47.pdf) · [Sources and checks](f47/README.md)
+
+Every four-uniform family with $P_7$ has a transversal of at most three points. Equality holds on six points. The package includes a finite certificate, two checkers and an abstract descent lemma in Lean.
+
 ## Local scores and linear tests · 26 December 2026
 
 [Paper](scores/scores.pdf) · [Proofs and sources](scores/README.md)
