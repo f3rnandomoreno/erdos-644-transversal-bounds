@@ -1,0 +1,139 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=23mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,microtype}
+\definecolor{ink}{HTML}{182D47}\definecolor{teal}{HTML}{006862}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,pdftitle={Amplification along ordered chains},pdfauthor={Fernando Moreno Ruiz}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\makeatletter
+\def\@oddhead{\small\color{teal}\bfseries ERD\H OS 644 \quad / \quad PARTIAL RESULTS\hfil\mdseries\color{ink}Ordered chains}
+\let\@evenhead\@oddhead
+\makeatother
+\setlength{\parindent}{1.2em}\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{2em}
+\begin{document}
+{\noindent\Large\bfseries\color{ink}Amplification along ordered chains\par}
+\smallskip
+{\noindent\small Fernando Moreno Ruiz\hfill 26 December 2026\par}
+\begin{abstract}
+Let a uniform family be closed under left shifts within each of $w$ ordered chains. Suppose any $r$ or fewer edges admit a transversal of at most two points. For every integer $L\ge1$ we multiply the rank by $L$ while preserving this condition and losing at most $\binom{r}{\lfloor r/2\rfloor}w$ in transversal number before scaling. The loss is independent of the number of vertices. This gives convergence for fixed chain count and a common limit for every diverging sublinear chain budget. We also show why allowing one unit of rank transfer between parity layers can destroy the seven-edge condition.
+\end{abstract}
+\section{A scaling theorem}
+Fix $r\ge3$. Families are finite, nonempty and $k$-uniform, $k\ge1$. Write $\tau(H)$ for the minimum size of a set meeting all edges. Property $P_r$ means each subfamily of size at most $r$ has a transversal of size at most two. We allow repeated edges in lists.
+
+Partition the ground set into $w$ linearly ordered chains. Call $H$ \emph{shifted within the chains} if replacing a vertex of any edge by any unused earlier vertex in the same chain always gives an edge. Equivalently, one can move the sorted positions of an edge componentwise to the left on each chain, retaining its counts. Indeed, move the first selected position to its required place, then the second and so on. For equal counts this ordering is equivalent to having at least as many selected vertices in every prefix.
+
+Put $M=\binom{r}{\lfloor r/2\rfloor}$ and $C=M-1$.
+\begin{theorem}\label{scale}
+Suppose $H$ satisfies $P_r$, is shifted within $w$ chains and has $t=\tau(H)>Cw$. For every integer $L\ge1$ there is an $Lk$-uniform family $G$ shifted within at most $w$ chains, satisfying $P_r$ and
+\[
+ \tau(G)\ge L(t-Cw)-(L-1)w=L(t-Mw)+w.
+\]
+\end{theorem}
+
+A family containing every realization of each allowed block profile is shifted in any order within each block. The \href{https://github.com/plasma-ai/erdos/blob/14395a4a7365b2a9884b34bd8436f879cf6b9974/wiki/research/erdos_644/block_profile_convergence.md}{block-profile convergence argument of Plasma AI} inflates positive coordinates and gives fixed-block and growing sublinear-block limits for that class. Here the realizations of one profile may be incomplete. Our construction keeps rank $Lk$ by reserving initial positions for simultaneous rounding at all prefixes. We do not assume one can shift an arbitrary family while retaining its transversal number and $P_r$.
+\newpage
+\section{Cloning and rounding prefixes}
+\begin{proof}[Proof of Theorem~\ref{scale}]
+Delete the first $\min(C,c)$ vertices in each chain of length $c$, retaining only edges avoiding all deletions. The remaining family $H_0$ has transversal number at least $t-Cw$, since adding the deleted vertices to a transversal covers $H$. In particular $H_0$ is nonempty.
+
+Replace each surviving vertex by $L$ consecutive copies, in chain order. Replace an edge of $H_0$ by all copies of its vertices. Close these expanded edges under all within-chain left shifts, obtaining $G$. Each edge of $G$ thus has some seed in $H_0$.
+
+\paragraph{Transversals.}
+A minimum transversal of $G$ may be taken to be a prefix on every chain. Indeed, if replacing a later selected vertex by an earlier unselected one spoiled a transversal, a witnessing edge would contain the later vertex and miss the earlier one. Shifting that edge would contradict the original transversal. Repeated replacements terminate. If the prefix lengths are $t_i$, the prefixes of lengths $\lceil t_i/L\rceil$ in the surviving chains cover $H_0$, since otherwise a literal expanded edge would be missed. Hence
+\[
+ L(t-Cw)\le\sum_i L\lceil t_i/L\rceil\le\tau(G)+(L-1)w.
+\]
+
+\paragraph{A common list of signatures.}
+Suppose $a\le r$ edges of $G$ cannot be hit by two points. Choose a seed for each edge. Label every clone by the subset of $[a]$ indexing the edges containing it. No two signatures, including equal ones, have union $[a]$. Enlarge each signature to a maximal one among those observed anywhere in the list. This still gives no covering pair, since every maximal signature occurred originally. There are $m\le M$ such signatures. Indeed they form an antichain, and a random ordering of $[a]$ contains at most one as an initial set. Each signature of size $d$ occurs this way with probability $1/\binom ad\ge1/M$.
+
+\paragraph{A simultaneous assignment.}
+In an original chain of length $c>C$, let $N_v(j)$ count occurrences of enlarged signature $v$ within the first $j$ groups of $L$ clones, $0\le j\le c-C$. Set $b_v(j)=\lceil N_v(j)/L\rceil$. These counts are nondecreasing and
+\[
+ \sum_v b_v(j)\le j+m-1\le j+C,
+\]
+because $\sum_v N_v(j)=jL$ and the total rounding excess is strictly less than $m$. Starting at the first vertex of the \emph{original} chain, append $b_v(j)-b_v(j-1)$ copies of each signature in turn at stage $j$. All stages fit. The first $C+j$ original positions now contain at least $b_v(j)$ occurrences of each $v$. Label unused positions, including wholly deleted chains, by the empty set.
+\newpage
+\paragraph{Recovering actual edges.}
+Fix a row and a chain. If its seed uses $d$ of the first $C+j$ original positions, its expansion uses $Ld$ of the first $jL$ surviving clone positions. Left shifts cannot lower this count and enlarging signatures can only increase it. Summing $b_v(j)$ over types containing this row therefore gives at least $d$. For shorter prefixes of length at most $C$ the seed demand is zero.
+
+In each chain keep just the earliest assigned occurrences of the row up to the seed's count there. The prefix inequalities still hold, as their right sides never exceed that count. These positions give an edge of $H$ by the shift hypothesis on the original chains. Do this for every row independently. The final signatures can only shrink, so no pair covers all rows. This contradicts $P_r$ in $H$ and proves the theorem.
+\end{proof}
+
+\section{Convergence for bounded and growing chain counts}
+Let $f_w(k,r)$ be the maximum transversal number under $P_r$ among families shifted within at most $w$ chains, and let $f(k,r)$ drop the chain condition. These maxima are finite since a maximal disjoint collection has at most two edges and its union is a transversal. Both quantities are at least $\lfloor(k-1)/(r-1)\rfloor+1$ by taking the complete layer on $k+\lfloor(k-1)/(r-1)\rfloor$ points. Any $r$ complements then miss some point.
+
+\begin{lemma}\label{pad}
+A family shifted within at most $w$ chains with $P_r$ and transversal number $t$ can be raised from rank $q$ to any rank $K\ge q$ with the same properties and the same $t$.
+\end{lemma}
+\begin{proof}
+Append enough new vertices at the end of one chain to have at least $K+t-1$ vertices in total. Take all $K$-sets containing an original edge. This preserves $P_r$ by choosing a contained edge in each set. An original transversal still works. A set of fewer than $t$ points misses an original edge, which can be extended to a $K$-set avoiding it. Finally, a left shift either retains the contained edge or moves a point of that edge earlier. In the latter case the replacement is original since new points were appended, so the shifted edge is again present.
+\end{proof}
+
+For $K\ge k$ and $L=\lfloor K/k\rfloor$, Theorem~\ref{scale} and Lemma~\ref{pad} give
+\begin{equation}\label{bound}
+ f_w(K,r)\ge L(f_w(k,r)-Mw)+w .
+\end{equation}
+If an extremizer uses fewer chains, the estimate only improves. When $f_w(k,r)\le Cw$ the right side is nonpositive.
+\newpage
+\begin{theorem}\label{limit}
+For each fixed $r\ge3$ and $w\ge1$ the sequence $f_w(k,r)/k$ has a positive limit $\lambda_w$. For any positive integer budget $w(k)\to\infty$ with $w(k)=o(k)$,
+\[
+ \lim_{k\to\infty}\frac{f_{w(k)}(k,r)}k=\sup_{w\ge1}\lambda_w .
+\]
+\end{theorem}
+\begin{proof}
+Divide \eqref{bound} by $K$ and first let $K$ tend to infinity at fixed $k,w$. This gives
+\[
+ \liminf_{K\to\infty} f_w(K,r)/K\ \ge\ (f_w(k,r)-Mw)/k .
+\]
+Now take $k$ along a sequence approaching the limit superior. The loss vanishes, proving convergence, and the complete layer gives positivity. In particular, for every $k,w$,
+\[
+ f_w(k,r)/k\le\lambda_w+Mw/k .
+\]
+Substitute $w=w(k)$ to bound the limit superior by $\sup_w\lambda_w$. For every fixed $w$, eventually $w(k)\ge w$, so monotonicity in the permitted chain count gives a limit inferior at least $\lambda_w$.
+\end{proof}
+
+\begin{corollary}
+If there exist ranks $k_j\to\infty$ and families $H_j$ with $P_r$, shifted within $w_j=o(k_j)$ chains, such that
+\[
+ \tau(H_j)/k_j\longrightarrow\limsup_{k\to\infty} f(k,r)/k ,
+\]
+then the unrestricted limit exists and equals $\sup_w\lambda_w$.
+\end{corollary}
+\begin{proof}
+Apply the finite estimate just proved with $w=w_j$ to bound the displayed limit by $\sup_w\lambda_w$. Conversely $f(K,r)\ge f_w(K,r)$ for every fixed $w$, giving the reverse bound on the limit inferior.
+\end{proof}
+
+\paragraph{What remains open.}
+The hypothesis requires the near-extremal families to be shifted within few chains before amplification. No existence result for such families is used or proved here. In particular, partitioning into singletons would give a chain count at least $k$ and would not suffice. The restricted limits need not have been identified numerically for the convergence argument to apply.
+\newpage
+\section{An obstruction to transferring rank between layers}
+We record a different operation for which a one-unit relaxation already loses $P_7$. On $7q+1$ points fix $X$ of size $4q$ and let $B(q)$ consist of all $4q$-sets meeting $X$ oddly. For $q\ge11$ these families have $P_7$ by \href{https://kostochk.web.illinois.edu/docs/2000/dm1999FlaWoo.pdf}{Fon-Der-Flaass, Kostochka and Woodall, Theorem 1 (1999)}. We use only this range.
+
+Take disjoint layers with parameters $q_1,\dots,q_d\ge11$, $d\ge2$. Allow a set in layer $i$ if it meets $X_i$ oddly, is comparable by inclusion with a member of $B(q_i)$, and has size $4q_i+s_i$ with $|s_i|\le S$. Take unions of allowed sets subject to $\sum_i s_i=0$. At $S=0$ projection to any layer gives $P_7$.
+\begin{proposition}
+For every integer $S\ge1$ the resulting uniform family fails $P_7$.
+\end{proposition}
+\begin{proof}
+Index seven rows by the nonzero binary triples, written as integers 1 through 7. Let $C_v=\{u:u\cdot v=1\}$ with binary dot product and $v\ne0$. Any two such sets miss a common row, since two homogeneous linear equations in three variables have a nonzero solution.
+
+Begin one layer with eight vertices. In the following table a string lists the rows \emph{containing} a vertex.
+\begin{center}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Inside $X$ & $57$ & $367$ & $1256$ & $4567$\\
+Outside $X$ & $237$ & $1346$ & $2345$ & $1247$\\ \bottomrule
+\end{tabular}
+\end{center}
+Each string lies in a $C_v$, as can be checked using the seven binary dot products. The row sizes are $3,4,4,4,4,4,5$ and the counts in $X$ are all odd. For each of $q-1$ further groups add one vertex of each type $C_v$, placing the four odd $v$ inside $X$. Each row gains four vertices, two or four inside $X$, by counting solutions of $u\cdot v=1$ with the low bit of $v$ equal to one. This gives the required ground set and sizes. Row 1 can be enlarged to a base edge by adding a missing outside vertex and row 7 reduced by deleting a present outside vertex, already available in the initial table. Thus every row is allowed.
+
+An invertible linear change of row indices permutes the sets $C_v$ and sends $(1,7)$ to any ordered pair of distinct rows. Choose a closed walk of length $d$ without loops on three row indices, using two-step returns and one triangle if $d$ is odd. For each layer send its deficit and surplus to the start and end of the corresponding step. The deviations cancel at every row. All signatures across layers still lie in the same seven sets $C_v$, so no two vertices hit all rows.
+\end{proof}
+
+\smallskip
+\noindent\small\textbf{Scope and credits.} This obstruction concerns the specified operation only. Python checks finite examples and Lean checks prefix arithmetic under explicit hypotheses. Fernando Moreno Ruiz directed the project. Claude Code explored scaling and parity layers. OpenAI Codex agents developed the prefix proof, conducted checks and prepared this note on \href{https://erdosproblemaday.com/problem/644}{Erd\H os 644}. No priority or human peer review is claimed.
+\end{document}
