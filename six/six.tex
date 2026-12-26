@@ -1,0 +1,83 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=23mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,microtype}
+\definecolor{ink}{HTML}{182D47}\definecolor{teal}{HTML}{006862}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,pdftitle={Two replies after dropping one of six edges},pdfauthor={Fernando Moreno Ruiz}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\makeatletter
+\def\@oddhead{\small\color{teal}\bfseries ERD\H OS 644 \quad / \quad PARTIAL RESULTS\hfil\mdseries\color{ink}Pairs on five positions}
+\let\@evenhead\@oddhead
+\makeatother
+\setlength{\parindent}{1.2em}\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{2em}
+\begin{document}
+{\noindent\Large\bfseries\color{ink}Two replies after dropping one of six edges\par}
+\smallskip
+{\noindent\small Fernando Moreno Ruiz\hfill 26 December 2026\par}
+\begin{abstract}
+Suppose every seven or fewer edges of a finite hypergraph can be hit by two points. Fix six edges on which each vertex occurs at most three times. After dropping one edge, keep only the vertices belonging to pairs that hit all five remaining edges. We bound the transversal number of the entire hypergraph by counting these vertices with two different weights. Filtering out vertices without partners can save a linear term even when the unfiltered bound is combined with the six-edge endpoint count. A second bound retains parity information.
+\end{abstract}
+
+\section{Which pairs can survive?}
+
+Let $H$ be a finite family of nonempty subsets of a finite set $V$ and write $t=\tau(H)$ for its minimum transversal size. Assume $P_7$, meaning that every subfamily of at most seven edges has a transversal of at most two points. We may repeat edges in a list. A pair covers a list if every entry contains at least one endpoint.
+
+Fix $E_1,\ldots,E_6\in H$ on which the maximum vertex degree, counted with multiplicity, is at most three. Write $U$ for their union and $T,Y$ for the sets of vertices of degrees three and two. Let $D$ consist of the vertices of $T$ for which another vertex has exactly the complementary three positions. Then $D$ hits every edge of $H$. Indeed, append any edge. A pair covering the resulting list must cover the first six with disjoint triples of positions. Both vertices belong to $D$ and one hits the appended edge.
+
+Delete position $i$. Among vertices belonging to a pair covering the remaining five positions, let $A_i$ be those of residual degree three and $C_i$ those of residual degree two. The partner must be a vertex of $V$ and must cover every position missed by the given vertex.
+
+\begin{theorem}\label{main}
+For every $i$,
+\begin{equation}
+ t\le |A_i|+\left\lceil |C_i|/2\right\rceil
+ \le |T\setminus E_i|+
+ \left\lceil (|T\cap E_i|+|Y\setminus E_i|)/2\right\rceil .
+ \label{pair}
+\end{equation}
+\end{theorem}
+\begin{proof}
+Split $C_i$ into halves $L,R$ differing in size by at most one. If the first inequality failed, neither $A_i\cup L$ nor $A_i\cup R$ could hit $H$. Choose $F,G\in H$ disjoint from these two sets respectively.
+
+A pair covering the retained five positions has at least one endpoint of residual degree three, since two vertices of degree at most two cover at most four positions. Its other endpoint has degree at least two. Thus one endpoint belongs to $A_i$ and the other to $A_i\cup C_i$. If the other belongs to $A_i\cup L$, the pair misses $F$. Otherwise it misses $G$. This contradicts $P_7$ on the five positions together with $F,G$.
+
+Restoring position $i$ gives $A_i\subseteq T\setminus E_i$ and $C_i\subseteq (T\cap E_i)\cup(Y\setminus E_i)$. This proves the second inequality.
+\end{proof}
+
+\section{Counting and a strict improvement}
+
+\begin{corollary}\label{count}
+Put $b_i=|T\cap E_i|+|Y\setminus E_i|$ and let $p$ count the odd $b_i$. Then
+\[
+12t\le 9|T|+4|Y|+p.
+\]
+If $|E_i|\le k$ for all six indices, then
+\[
+9|U|+24t+|Y|\le54k+2p,\qquad 3|U|+8t\le18k+4.
+\]
+\end{corollary}
+\begin{proof}
+Sum twice the rightmost bound in \eqref{pair}. Each vertex of $T$ contributes six from the three positions missing it and three from the positions containing it. Each vertex of $Y$ contributes four. Rounding contributes exactly $p$. Use
+$|U|+|Y|+2|T|=\sum_i |E_i|\le6k$ and $p\le6$.
+\end{proof}
+In particular, $t\ge(3/4+\varepsilon)k$ implies
+$|U|\le(4-8\varepsilon/3)k+4/3-|Y|/9$.
+
+\begin{proposition}
+For every integer $m\ge1$ there is a $4m$-uniform example where the filtered bound in \eqref{pair} saves $\lfloor m/2\rfloor$ over the better of $|D|$ and the minimum of the unfiltered bounds.
+\end{proposition}
+\begin{proof}
+Partition the six positions into two triples. For each triple put $m$ vertices on exactly those three positions. For each of the nine cross pairs put $m$ further vertices on just that pair. The six incidence rows form $H$. Each has size $4m$. The two triple types give a transversal and there is no common point, so $t=2$ and $P_7$ holds.
+
+Here $|D|=2m$. Delete any position. Only the intact triple has residual degree three. Its partner must hit both remaining positions of the other triple. Only the $m$ vertices of that other triple do so. Hence $|A_i|=|C_i|=m$. The unfiltered expression is $m+\lceil7m/2\rceil$, since six cross pairs avoid the deleted position. The filtered expression is $m+\lceil m/2\rceil$. Subtraction gives the claim.
+\end{proof}
+This example separates two estimates. Its transversal number stays equal to two, so it supplies no asymptotic counterexample.
+
+\section{Scope and verification}
+The \href{https://github.com/plasma-ai/erdos/blob/3a9c2e48d1d96fb54e1bc157b6ad85f916a11cf1/wiki/research/erdos_644/six_row_exchanges.md}{six-row exchange lemma of Plasma AI} uses a lexicographic choice with maximum degree four. Here the bound is for every choice satisfying the stronger degree-three hypothesis. The \href{https://github.com/plasma-ai/erdos/blob/3a9c2e48d1d96fb54e1bc157b6ad85f916a11cf1/wiki/research/erdos_644/degree_bounded_selections.md}{balanced exclusion lemma} applied with rank bound $k$ for all of $H$, six positions and degree three would require $t>k$. We do not obtain these positions from a linear excess over $3k/4$. The general questions of \href{https://erdosproblemaday.com/problem/644}{Erd\H os 644} remain open in this work.
+
+The companion Lean project records the checked statements. The example is a written proof with a separate finite check. Fernando Moreno Ruiz directed the project. Claude Code and OpenAI Codex agents contributed to the proofs and formalization. Codex prepared this note. We claim neither priority nor human peer review.
+\end{document}
+
