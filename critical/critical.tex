@@ -1,0 +1,117 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=23mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,microtype}
+\definecolor{ink}{HTML}{182D47}\definecolor{teal}{HTML}{006862}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,pdftitle={Critical families and exchanges with a prescribed point},pdfauthor={Fernando Moreno Ruiz}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\makeatletter
+\def\@oddhead{\small\color{teal}\bfseries ERD\H OS 644 \quad / \quad PARTIAL RESULTS\hfil\mdseries\color{ink}Critical families and exchanges}
+\let\@evenhead\@oddhead
+\makeatother
+\setlength{\parindent}{1.2em}\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{2em}
+\begin{document}
+{\noindent\Large\bfseries\color{ink}Critical families and exchanges with a prescribed point\par}
+\smallskip
+{\noindent\small Fernando Moreno Ruiz\hfill 26 December 2026\par}
+\begin{abstract}
+Let $H$ be a finite $k$-uniform family in which every seven or fewer edges admit a transversal of size at most two. We reduce the asymptotic upper bound in Erd\H os problem 644 to edge-critical families with incomparable vertex incidence sets. In the reduced family, exchanges starting with the same prescribed point of any given edge reach a family of transversal number at least $\lfloor(4\tau-3k-40)/28\rfloor$ when $4\tau\ge3k+68$. Every member of this family has more than this many points outside the initial edge and its critical witness. The proof uses a Fano plane on seven positions and successive choices of actual edges.
+\end{abstract}
+
+\section{Reducing the family}
+
+Write $t=\tau(H)$ for the minimum size of a set meeting all edges. Write $P_7$ for the local hypothesis above. Lists may repeat edges. All ground sets are finite and all edges nonempty. Call a family \emph{critical} if deleting any edge decreases $t$, and \emph{reduced} if for every ordered pair $x\ne y$ some edge contains $x$ but omits $y$.
+
+\begin{theorem}\label{red}
+If $H$ is $k$-uniform, satisfies $P_7$ and $4t\ge 3k+16$, there is a critical, reduced $q$-uniform family $G$ satisfying $P_7$ on $n$ points, with
+\[
+ q\le k,\qquad \tau(G)=t,\qquad n\ge q+t.
+\]
+\end{theorem}
+\begin{proof}
+Among uniform families satisfying $P_7$ with transversal number $t$, minimize in order the edge size $q$, the ground set size $n$ and the number of edges. This gives a critical family $G$ with $q\le k$. Any $n-q+1$ points meet every edge, so $n\ge q+t-1$.
+
+Use the Fano lines on seven positions
+\[
+123,\quad145,\quad167,\quad246,\quad257,\quad347,\quad356.
+\]
+If $n=q+t-1$, then $n\le\lfloor(7t-19)/3\rfloor\le7\lfloor(t-1)/3\rfloor$, by the three residues of $t$ modulo three. Assign each vertex to one line, with at most $\lfloor(t-1)/3\rfloor$ per line. At each position choose an edge avoiding the vertices assigned to the three lines through it. This is possible since fewer than $t$ vertices are forbidden. Any two vertices miss the edge at a common position of their lines, contrary to $P_7$.
+
+Suppose every edge containing $x$ contains $y\ne x$. Delete $x$ from the ground set and from each edge. Transversals can replace $x$ by $y$, and any transversal afterwards also works before deletion. Thus $t$ is preserved and the same reasoning on subfamilies preserves $P_7$. Now take all $q$-sets containing a resulting edge. This preserves $P_7$ by choosing one contained edge per set. Every set of size below $t$ misses a resulting edge, which extends to a $q$-set avoiding that set because $(n-1)-(t-1)\ge q$. Hence the transversal number remains $t$, contradicting minimality of $n$.
+\end{proof}
+
+\newpage
+\section{A bound on edges close to a given set}
+
+For clarity, the upper-bound assertion in \href{https://erdosproblemaday.com/problem/644}{Erd\H os 644} is that for every $\varepsilon>0$, all sufficiently large $k$ and all $k$-uniform $H$ satisfying $P_7$, one has $\tau(H)\le(3/4+\varepsilon)k$.
+
+\begin{corollary}
+This assertion is equivalent to its restriction to critical, reduced families.
+\end{corollary}
+\begin{proof}
+A $q$-uniform family with $P_7$ has transversal number at most $q+1$. Indeed, if one edge hits every edge we are done. Otherwise take two disjoint edges and split each into two nearly equal parts. If $t>q+1$, for each of the four choices of one part from each edge, take an edge avoiding their union. A pair hitting the initial edges has one point in each and misses one of the four replies, a contradiction.
+
+For fixed $\varepsilon>0$, a sequence violating the assertion with $k\to\infty$ eventually satisfies the hypothesis of Theorem~\ref{red}. The reduced ranks obey $q\ge t-1\to\infty$, and $t>(3/4+\varepsilon)k\ge(3/4+\varepsilon)q$. The reverse implication is immediate.
+\end{proof}
+
+Work now in any finite family $G$ satisfying $P_7$, with $\tau(G)=t$. Fix a set $T$ of size $t-1$, an edge $E$ disjoint from $T$, and $x\in E$. Put $U=T\cup E$. Given an integer $r\ge0$, call $F$ \emph{close} if $|F\setminus U|\le r$.
+
+\begin{lemma}\label{cut}
+For integers $r\ge0$ and $g\ge1$ satisfying
+\begin{equation}
+ 3|E|+21r+7g+40\le4t, \label{budget}
+\end{equation}
+there is a set $D$ containing $x$ and meeting every close edge of $G$, such that
+\[
+ |D|+g\le t,\qquad |D\setminus T|\le3\lceil |E|/7\rceil+3r+1.
+\]
+\end{lemma}
+\begin{proof}
+Assign the points of $T$ and of $E$ separately to the seven lines as evenly as possible. Let $P_i$ consist of all points assigned to lines through position $i$. We claim that for some $i$ and some $Z$ outside $U$ of size at most $3r$, the set $P_i\cup Z$ meets every close edge.
+
+Otherwise at each position $i$ we may choose a close edge $F_i$ avoiding $P_i$ and any previously specified such $Z$. Choose $F_1$ with $Z=\varnothing$, then $F_2,F_3$ avoiding $F_1\setminus U$. For each of the four remaining positions use
+\[
+ Z=(F_1\cup F_2\cup F_3)\setminus U.
+\]
+For a point of $U$, the positions containing it omit its assigned line and therefore contain no line. For an outside point, its positions cannot contain $123$ and cannot contain any other line, since each other line meets both $123$ and its complement.
+
+If two points hit all seven edges, color each position by a point hitting its edge. Neither color can contain a line. Every pair of positions lies in a unique line, and each line would contain exactly one monochromatic pair. Yet the two colors give at least $\binom{3}{2}+\binom{4}{2}=9$ such pairs. This proves the claim.
+
+Set $D=P_i\cup Z\cup\{x\}$. The bound on $|D\setminus T|$ follows from the assignment. Also
+\[
+ 7|D|\le 3(t-1+6)+3(|E|+6)+21r+7=3t+3|E|+21r+40.
+\]
+Apply~\eqref{budget}.
+\end{proof}
+
+\newpage
+\section{Exchanges with a prescribed first point}
+
+For a fixed target $Q$ containing $x$, start with $S=T$. A move chooses an edge $J$ disjoint from $S$ and replaces a point of $S\setminus Q$ by one of $J\cap Q$. Require the first edge and inserted point to be $E,x$. A state is final if every edge disjoint from $S$ also avoids $Q$. An edge disjoint from a final state is a \emph{reply} to that state.
+
+\begin{theorem}\label{move}
+Under~\eqref{budget} there is a single $D$ as in Lemma~\ref{cut} and a family $\mathcal A\subseteq G$ with $\tau(\mathcal A)\ge g$ such that each $F\in\mathcal A$ satisfies $|F\setminus U|>r$ and is a reply after at most $|D\setminus T|+g-1$ moves. The target $Q\supseteq D$ may depend on $F$. The first inserted point $x$ stays in the state.
+\end{theorem}
+\begin{proof}
+Take $D$ from Lemma~\ref{cut}. For each set $B$ of fewer than $g$ points, use $Q=D\cup B$. Thus $|Q|\le t-1$. We can begin with $E,x$ since $x\in Q\setminus T$ implies $T\setminus Q\ne\varnothing$. Whenever a state is not final, a disjoint edge meets $Q$. Its chosen point lies in $Q\setminus S$, so $S\setminus Q\ne\varnothing$ since $|S|=t-1\ge |Q|$. Each move decreases $|Q\setminus S|$ by one and never removes $x$. We finish in at most $|Q\setminus T|\le |D\setminus T|+g-1$ moves.
+
+A reply exists because $|S|<t$. It avoids both $D$ and $B$, hence is not close. Collect one such reply for every $B$. No set of fewer than $g$ points hits the resulting family.
+\end{proof}
+
+\begin{corollary}
+If $4t\ge3k+68$ in Theorem~\ref{red}, choose any $E\in G$ after the reduction. There is a witness $T$ meeting all other edges for which Theorem~\ref{move} applies to every $x\in E$ with
+\[
+ r=g=b=\left\lfloor(4t-3q-40)/28\right\rfloor\ge1.
+\]
+\end{corollary}
+\begin{proof}
+A smallest transversal of $G\setminus\{E\}$ misses $E$ by criticality and has size $t-1$ since adding one point suffices. Use~\eqref{budget}.
+\end{proof}
+Under the additional assumption $t\ge(3/4+\varepsilon)k$ this yields $b\ge\lfloor(4\varepsilon k-40)/28\rfloor$. The reduced family can have different edges from the original one, as the completion step can add sets. Within the reduced family, the witness is fixed before the choice of $x$, but $D$ and $\mathcal A$ may depend on $x$. Even for the same $x$, the replies can require different trajectories. The proof does not assemble seven edges with no transversal pair. Both general questions remain open in this work.
+
+\smallskip
+\noindent\small\textbf{Verification and credits.} The companion Lean project checks the reduction, the exchange bound and their composition (\texttt{critical\_scale}). Fernando Moreno Ruiz directed the project. Claude Code and OpenAI Codex agents contributed to the proofs and formalization. Codex prepared this note. We claim neither priority nor human peer review.
+\end{document}

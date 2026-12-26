@@ -1,0 +1,8 @@
+'Erdos644.canonico_reducido' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos644.Q1_iff_canonica' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos644.Corte.corte' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos644.Corte.fuerza' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos644.Alcanzables.dirigido' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos644.Alcanzables.intercambio_P7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos644.Alcanzables.escala' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos644.critical_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
