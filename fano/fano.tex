@@ -16,7 +16,7 @@
 \begin{document}
 {\noindent\Large\bfseries\color{ink}Prescribed edges at the Fano threshold\par}
 \smallskip
-{\noindent\small Fernando Moreno Ruiz\hfill 26 December 2026\par}
+{\noindent\small Fernando Moreno Ruiz\hfill 26 December 2026, revised exposition\par}
 \begin{abstract}
 When can two or three prescribed $k$-sets be extended to a list of seven with no transversal of size two? For $6n\le11k$ we give exact criteria in the complete layer on $n$ points, assuming empty common intersection in the three-set problem. At equality an extra class of triples occurs. We prove the underlying rigidity statement by a short extremal argument on weighted sets. The ordinary triple construction also works inside arbitrary families with sufficiently high transversal number.
 \end{abstract}
@@ -89,7 +89,9 @@ In the third row both repetitions would involve both positions. Their number wou
 Thus $(9-|B|)z=2$ and $z\le2/5$ force $|B|=4$, $z=2/5$, $W=11/5$.
 
 \paragraph{Returning to the original support.}
-A set meeting every Fano line contains a line. Indeed, label the positions by the nonzero vectors of $\mathbb F_2^3$, with lines the zero-sum triples. Three noncollinear points form a basis, and a set containing them with no line can add only their sum. The three pairwise sums form a disjoint line. Smaller sets miss a line as well. This model follows by labelling three noncollinear points and completing the lines through their pairs.
+A set meeting every Fano line contains a line. Indeed, label the positions by the nonzero vectors of $\mathbb F_2^3$, with lines the zero-sum triples. To see this model directly, label three noncollinear points $a,b,c$ by a basis. Label the third points on their three joining lines $a+b,a+c,b+c$. The last point must lie on the third line through each basis point, so label it $a+b+c$. The remaining line consists of the three pairwise sums.
+
+Suppose a line-free set contains at least three points. Choose three of them as $a,b,c$ above. The set cannot contain $a+b$, since that would complete the line through $a,b$, and the same holds for $a+c$ and $b+c$. Thus it misses the entire line of pairwise sums. A set of at most two points also misses a line, since two points meet at most five of the seven lines.
 
 If all seven lines occur originally, the claim follows. Otherwise the six-line case holds and $L_0$ is absent. The original normalized weights have total $11/5$ by optimality. Every original triple is one of the six lines or lies outside $L_0$, since a nonlinear triple misses a line. Let $u$ be the mass of the latter triples and $H_0$ that of larger sets. Summing original loads outside $L_0$ yields
 \[

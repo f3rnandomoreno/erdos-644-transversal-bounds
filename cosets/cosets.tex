@@ -33,7 +33,7 @@ pdftitle={Pencil-and-line certificates for coset families under P7},pdfauthor={F
 {\small\bfseries\color{accent} ERD\H OS PROBLEM 644 \quad / \quad TRANSVERSALS}\\[11pt]
 {\LARGE\bfseries\color{ink} Pencil-and-line certificates\\[3pt]for coset families under $P_7$}\\[9pt]
 {\large Fernando Moreno Ruiz}\\[3pt]
-{\small 26 December 2026 (version 5.1) \quad $\cdot$ \quad
+{\small 26 December 2026 (version 5.2) \quad $\cdot$ \quad
 \hyperref[credit]{Contributions and AI use}}
 \end{center}
 \begin{abstract}
@@ -958,10 +958,28 @@ removing a point of $W\setminus X$ leaves an edge; if $a$ is even,
 removing a point of $W\cap X$ does. So every $(k+1)$-set contains an
 edge, and no $n-k-1$ points form a transversal.
 
-(c) For $A,B,C\in\HH^X$ the set $A\triangle B\triangle C$ meets $X$ in an
-odd number of points and has even size, so it has at least two points.
-Thus $d_3(\HH^X)\ge2>12/7\ge3(4n-7k)/7$, and (15) of
-\plasma{forbidden_distances}{Forbidden distances} gives $P_7$.
+(c) Suppose a nonempty subfamily of at most seven edges has no
+two-point transversal. Repeat entries to form a list $E_1,\ldots,E_7$.
+Since $n<30k/17$ implies $6n<11k$, Lemma 2 of
+\href{https://github.com/f3rnandomoreno/erdos-644-transversal-bounds/blob/019c676cd447314f26b15fbf5e8e4e6da3166a5c/fano/fano.pdf}{\emph{Prescribed edges at the Fano threshold}}
+applies to this list. It gives one Fano plane on the seven positions.
+For each point $v$ choose a line $L_v$ of positions omitting $v$.
+Set $F_i=\{v:i\notin L_v\}$, so $E_i\subseteq F_i$. Each point
+belongs to four $F_i$, and hence
+\[
+ \alpha_i=|F_i\setminus E_i|,\qquad \sum_i\alpha_i=4n-7k.
+\]
+On a line $L=\{i,j,l\}$ each point occurs in zero or two of the
+three $F$-sets, since $|L\cap L_v|$ is three or one. A point of
+$E_i\triangle E_j\triangle E_l$ therefore requires at least one
+deletion on $L$. Each of the three edges meets both $X$ and its
+complement oddly, since $k$ is even. Their symmetric difference
+still meets both oddly, even for repeated entries. Thus
+\[
+ 2\le |E_i\triangle E_j\triangle E_l|\le\sum_{a\in L}\alpha_a.
+\]
+Each position lies on three lines. Summing gives
+$14\le3(4n-7k)\le12$, a contradiction.
 
 For the two families, $|X|\le k$ and $|U\setminus X|\le k$ hold, $4n-7k$
 equals $4$ and $2$, and $n<30k/17$ means $q>17$ and $m>8$. Then
@@ -973,7 +991,7 @@ $q,m\ge4$.
 
 For $q\ge10$, $P_7$ for the first family is Theorem~1 of Fon-Der-Flaass et
 al.\ (1999), which we know through Plasma's source note; the proof above
-uses only (15). The criterion (8) of
+uses the rigidity lemma and a direct count of deletions. The criterion (8) of
 \plasma{coding_refinement}{Coding refinement}, read literally with the
 minimum weight $d(1)=1$ of the affine space, fails its strict inequality
 for the first family ($1\le12/7$), but applies to the second
@@ -983,20 +1001,15 @@ minimum weight two, so (8) then applies to both in that range. With
 $q=18$, $k=72$, $n=127$, the program builds and verifies a T-certificate
 closing at $55=\tau$.
 
-$P_7$ for these families can also be checked without (15). For
+For comparison, the finite checks use a labelling test. When
 $n<30k/17$, a family fails $P_7$ if and only if some labelling by $\Pi$
-has an edge inside every $W_L$. The direction ``if'' is
-Lemma~\ref{fano}. The direction ``only if'' is the classification of bad
-seven-tuples in \plasma{coding_refinement}{Coding refinement},
-\S\S1--2: their degree-four points have the lines of a Fano plane as
-missing triples, with all seven lines represented. Every omission set
-meets every such line, as otherwise two points would cover the seven
-positions. It therefore contains a line. Indeed, any line-free set
-of three noncollinear points extends to a four-point arc by adding
-their sum in the binary vector model. The complement of that arc
-is a line. No further point can be added to the arc without a line.
-Smaller sets also extend to arcs. Choose a line contained in each
-omission set and use the dual plane to label the corresponding vertex.
+has an edge inside every $W_L$. Sufficiency follows from
+Lemma~\ref{fano} with all lines in $K$ and $q=0$, since the
+presence of an edge forces $\tau\ge1$. For necessity use the same rigidity lemma as in (c)
+and label each point by its chosen omission line in the dual plane.
+The seven positions become the seven dual lines and the $F_i$ become
+their complements $W_L$. Compare
+\plasma{coding_refinement}{Coding refinement}, \S\S1--2.
 For $\HH^X$ with $n-k\le|X|\le k$, write $u_L=n-k-\ell(L)$
 for the slack of a line. Then $\sum_Lu_L=4n-7k$, and the labelling
 works exactly when every $u_L\ge0$ and $|W_L\cap X|$ is odd on the
@@ -1053,9 +1066,9 @@ $n=k+p-1$, because $\tau\le n-k+1$.
 \toprule
 $k\bmod4$ & family & $n-7k/4$ & $n-(k+p)$ & $\tau$ & $P_7$ from\\
 \midrule
-$0$ & $\HH^X$, $|X|=k$ & $1$ & $0$ & $(3k+4)/4$ & (15), $k\ge72$\\
+$0$ & $\HH^X$, $|X|=k$ & $1$ & $0$ & $(3k+4)/4$ & Prop.\,\ref{parityfam}, $k\ge72$\\
 $1$ & $\binom{[n]}k$ & $1/4$ & $-1$ & $(3k+5)/4$ & companion note\\
-$2$ & $\HH^X$, $|X|=\lfloor n/2\rfloor$ & $1/2$ & $0$ & $(3k+2)/4$ & (15), $k\ge38$\\
+$2$ & $\HH^X$, $|X|=\lfloor n/2\rfloor$ & $1/2$ & $0$ & $(3k+2)/4$ & Prop.\,\ref{parityfam}, $k\ge38$\\
 $2$ & $\binom{[n]}k$ & $-1/2$ & $-1$ & $(3k+2)/4$ & degree argument\\
 $3$ & $\binom{[n]}k$ & $-1/4$ & $-1$ & $(3k+3)/4$ & degree argument\\
 \bottomrule
@@ -1119,8 +1132,9 @@ $d'(s)\le e+o(k)$ without a difference basis, but only for
 $n\le30k/17$ and with an error $o(k)$. Lemma~\ref{short}(ii) is exact and
 holds for all $n$, at the price of one difference basis. The criterion
 (15) there, $n<30k/17$ and $d_3(\HH)>3(4n-7k)/7$, implies $P_7$ for
-arbitrary families, and (16) gives $\tau\le3k/4+o(k)$ under it. We use
-(15) in Proposition~\ref{parityfam}, and Corollary~\ref{finer} sharpens
+arbitrary families, and (16) gives $\tau\le3k/4+o(k)$ under it. Criterion
+(15) also yields Proposition~\ref{parityfam}(c), whose proof now uses
+Fano rigidity directly. Corollary~\ref{finer} sharpens
 (16) for coset families with (B).
 
 \plasma{coding_refinement}{Coding refinement} treats families contained
@@ -1181,8 +1195,7 @@ have $P_7$.
 Math.\ 207, 277--284), as summarised in Plasma's source note, shows that
 the family $\HH^X$ with $n=7q+1$, $k=|X|=4q$ has $P_7$ for $q\ge10$ and
 $\tau=3q+1$. Proposition~\ref{parityfam} recovers $P_7$ for $q\ge18$
-from (15), and independently from the classification of Coding
-refinement (Section~\ref{sec:sharp}). It places the family inside
+by counting deletions in the Fano plane (Section~\ref{sec:sharp}). It places the family inside
 Theorems~\ref{allN} and~\ref{main}.
 
 \step{Companion notes.} The note \emph{Anchored almost-cores and
@@ -1231,10 +1244,10 @@ configurations, for instance four known lines no three of which are
 concurrent, are not analysed. We also do not claim that every family
 covering at $q$ contains a T-certificate with $m_1+\nu\le e+O(1)$. For
 general families this is open.
-\item No formal verification. The computations of
-Section~\ref{sec:repro} are checks; the proofs do not depend on them.
-The independent check of $P_7$ in Section~\ref{sec:sharp} relies on the
-classification of Coding refinement, which we cite and do not re-prove.
+\item The formal verification is partial. The proofs do not depend on
+the computations of Section~\ref{sec:repro}. Both the parity argument
+and the labelling test in Section~\ref{sec:sharp} use the written
+rigidity lemma in \emph{Prescribed edges at the Fano threshold}.
 \end{itemize}
 
 \section{Reproduction}\label{sec:repro}
@@ -1299,7 +1312,7 @@ inside the sets $W_L$, and, by brute force over all pairs, that they
 have no transversal of size two.
 \item For Proposition~\ref{kthree} it builds the seven edges for
 $m=1,\dots,40$ and checks them in the same way.
-\item It runs the independent check of $P_7$ for
+\item It runs the finite labelling check of $P_7$ for
 Proposition~\ref{parityfam} described in Section~\ref{sec:sharp}. The
 reduction is checked against direct enumeration of labellings on $34$
 cases with $n\le15$. As a positive control, the witnesses found for
@@ -1360,6 +1373,8 @@ in Proposition~\ref{referee}, clarified the scope of the load and equality
 statements, corrected the comparison with (8) and reran the checks.
 The hypothesis of Theorem~\ref{allN} already implies $\rho\le k$.
 Version 5.1 makes the nonempty case explicit in Remark~\ref{complete}.
+In version 5.2 OpenAI Codex and its agents incorporated a direct
+parity argument from the supplement into Proposition~\ref{parityfam}(c).
 The accompanying Lean supplement checks the load arithmetic and Fano
 argument under stated inputs. No priority, human peer review or full
 formal verification is claimed.

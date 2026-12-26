@@ -1,6 +1,6 @@
 # Pencil-and-line certificates for coset families under P₇
 
-**Fernando Moreno Ruiz · 26 December 2026 · Version 5.1 · Partial result on Erdős 644**
+**Fernando Moreno Ruiz · 26 December 2026 · Version 5.2 · Partial result on Erdős 644**
 
 [Paper (PDF)](cosets.pdf) · [LaTeX](cosets.tex) · [Python checks](teorema_l_checks_v4.py) · [Full run](teorema_l_checks_v4_full.out)
 
@@ -15,6 +15,8 @@ $$
 For each such $k$ the bound on $\tau$ is attained over the whole stated class. This does not classify equality cases or determine the maximum at each fixed rank. The result requires the entire weight layer and condition (B). Both questions remain open for general families.
 
 The paper compares earlier bounds and gives sources for the ingredients it uses, including [Plasma's notes](https://github.com/plasma-ai/erdos/tree/3a9c2e48d1d96fb54e1bc157b6ad85f916a11cf1/wiki/research/erdos_644) and the [complete-family example](https://github.com/f3rnandomoreno/erdos-644-transversal-bounds/blob/f68ffe4219ac92bb4cdc1deabe90e2499305ba25/cores/cores.tex#L406).
+
+Version 5.2 replaces the appeal to criterion (15) in Proposition 16(c) by a direct count using [Fano rigidity, Lemma 2](../fano/fano.pdf). The hypotheses and conclusions are unchanged. See [the formal supplement and its assumptions](../second-reading/README.md) and [version 5.1](https://github.com/f3rnandomoreno/erdos-644-transversal-bounds/blob/019c676cd447314f26b15fbf5e8e4e6da3166a5c/cosets/cosets.pdf).
 
 Version 5.1 clarifies that the constant-label observation about (B) and the minimum representative concerns the nonempty case. Theorem 1 already assumes this. See the [Lean load bounds and proof guide](../review-2026-12-26/cosets/README.md) and [original version 5](https://github.com/f3rnandomoreno/erdos-644-transversal-bounds/blob/8fe246f3ae9f563ec87a366e42da72de3b3115da/cosets/cosets.pdf).
 

@@ -14,6 +14,8 @@ These three bounds allow infinite families. If the test is only on exactly $r$ d
 
 ## Review supplements · 26 December 2026
 
+[Further checks](second-reading/README.md) cover the even-rank examples in [version 5.2 of the coset paper](cosets/cosets.pdf), the final two sections of the 157/187 proof and the reading order for selection and exchange. The [Fano paper](fano/fano.pdf) expands the proof of Lemma 2.
+
 [Four proof guides and replay instructions](review-2026-12-26/README.md) cover selection and exchange, local-score rounding, the 157/187 proof and pencil-and-line certificates. The guides record which steps remain written arguments. The revised coset paper clarifies the nonempty case in Remark 15.
 
 ## Amplification along ordered chains · 26 December 2026
