@@ -12,6 +12,12 @@ Let $P_r$ mean that every subfamily of at most $r$ edges of a $k$-uniform hyperg
 
 These three bounds allow infinite families. If the test is only on exactly $r$ distinct edges, take the maximum of the bound and $r-1$. The papers leave open the conjecture $f(k,7)=(3/4+o(1))k$ and the general existence of the limits for fixed $r$. See [problem 644](https://erdosproblemaday.com/problem/644) and [Thomas Bloom's entry](https://www.erdosproblems.com/644).
 
+## Prescribed edges at the Fano threshold · 26 December 2026
+
+[Paper](fano/fano.pdf) · [Sources and checks](fano/README.md)
+
+For $6n\le 11k$ we characterize the pairs and empty-intersection triples in the complete layer that extend to seven edges with no transversal pair. The boundary admits an additional family of triples.
+
 ## Rank four · 26 December 2026
 
 [Paper](f47/f47.pdf) · [Sources and checks](f47/README.md)

@@ -1,0 +1,176 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=23mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,microtype}
+\definecolor{ink}{HTML}{182D47}\definecolor{teal}{HTML}{006862}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,pdftitle={Prescribed edges at the Fano threshold},pdfauthor={Fernando Moreno Ruiz}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\makeatletter
+\def\@oddhead{\small\color{teal}\bfseries ERD\H OS 644 \quad / \quad PARTIAL RESULTS\hfil\mdseries\color{ink}Omission patterns}
+\let\@evenhead\@oddhead
+\makeatother
+\setlength{\parindent}{1.2em}\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{2em}
+\begin{document}
+{\noindent\Large\bfseries\color{ink}Prescribed edges at the Fano threshold\par}
+\smallskip
+{\noindent\small Fernando Moreno Ruiz\hfill 26 December 2026\par}
+\begin{abstract}
+When can two or three prescribed $k$-sets be extended to a list of seven with no transversal of size two? For $6n\le11k$ we give exact criteria in the complete layer on $n$ points, assuming empty common intersection in the three-set problem. At equality an extra class of triples occurs. We prove the underlying rigidity statement by a short extremal argument on weighted sets. The ordinary triple construction also works inside arbitrary families with sufficiently high transversal number.
+\end{abstract}
+
+\section{Completion in the complete layer}
+Let $1\le k\le n$. A pair hits a list of sets if each entry contains at least one endpoint. Endpoints and entries may repeat. Call a list \emph{bad} if no pair hits it. A prefix of $k$-subsets of an $n$-set is \emph{completable} if further $k$-subsets of that same set extend it to a bad list of length seven. Put
+\[
+ c=n-k,\quad h=2n-3k,\quad D=4n-7k,\quad e=k\bmod 2.
+\]
+\begin{theorem}\label{main}
+Assume $6n\le11k$.
+\begin{enumerate}
+\item Two prescribed sets meeting in $x$ points are completable exactly when
+\[
+ D\ge3e,\qquad k-h\le x\le h-e.
+\]
+\item For three prescribed sets $A_1,A_2,A_3$ with empty common intersection let $p_i$ be the size of the intersection of the other two, and $\sigma=\sum p_i$. They are completable exactly when at least one of the following holds.
+\begin{align*}
+\text{Ordinary}\quad & D\ge3e,\quad \max_i p_i\le h-e,\quad \sigma\ge2k-h.\\
+\text{Exceptional}\quad & (k,n)=(6m,11m),\quad p_i=2m+b_i,\quad
+ b_i\in\mathbb Z_{\ge0},\quad \sum b_i=m .
+\end{align*}
+\end{enumerate}
+\end{theorem}
+For example, at $(k,n)=(6,11)$ the profile $(2,2,3)$ is attainable even though its sum is seven and the ordinary threshold is eight. At $(12,22)$ the additional profiles up to permutation are $(4,4,6)$ and $(4,5,5)$.
+
+\paragraph{Context.}
+The \href{https://github.com/cartiyoungercousin/erdos644/blob/17918477a813cf1ef76d862fb677d8a5fee18fc8/reports/PAPER.tex}{erdos644 project} gives a computer-assisted Fano rigidity result for $6n<11k$ and discusses the threshold. We give an independent proof including equality, then keep track of the prescribed positions. This is a local completion problem related to \href{https://www.erdosproblems.com/644}{Erd\H os 644}. Arbitrary $k$-uniform families need not contain the extra sets of a complete layer.
+
+\newpage
+\section{Rigidity up to and including equality}
+The omission set of a point consists of the positions missing it. Badness means that all omission sets meet pairwise, including with themselves. A Fano plane on the seven positions has seven triples called lines, with every pair in exactly one line. The lines meet pairwise and each position lies on three lines. One labelling is
+\[
+ 123,\quad145,\quad167,\quad246,\quad257,\quad347,\quad356.
+\]
+\begin{lemma}\label{rigid}
+For seven sets of size at least $k$ on $n$ points with $6n\le11k$, badness is equivalent to the existence of a single Fano plane such that every omission set contains a line.
+\end{lemma}
+\begin{proof}
+Sufficiency follows by line intersection. For necessity $n>k$, since otherwise a common point exists. On the distinct omission sets maximize total nonnegative weight $W$, subject to weight at each position at most one. Multiplicities divided by $n-k$ give a feasible solution of mass at least $11/5$. Take an optimal extreme point. If $p$ weights are positive, at least $p$ position constraints are tight, by perturbing within the support otherwise. In particular $p\le7$.
+
+Every original set meets all positive sets, so its size is at least $W$, hence at least three. The mass $H$ on sets larger than triples satisfies $H\le7-3W\le2/5$. A triple of weight $x$ has $W+2x\le3$ by summing loads on it. Thus each weight is at most $2/5$, at least six are positive and at least five positive sets are triples. Each tight position occurs in at least three positive sets.
+
+\paragraph{All positive sets are triples.}
+The tight positions consume all $3p$ incidences. Exactly $p$ positions have degree three and the others have degree zero. Hence $3W=p$, forcing $p=7$. The seven positions count $7\binom32=21$ intersections between triples, so every pair of triples meets once. Consequently their 21 internal pairs are distinct, giving a Fano plane.
+
+\paragraph{Exactly five positive triples.}
+They carry mass at least $9/5$. A double intersection would give $2x+y,x+2y\le4/5$ for the two weights. Then the five weigh at most $8/15+6/5<9/5$. Thus all intersections are simple. Each triple degree is at most three, since the remaining pairs at a position are disjoint. The sum of degrees is 15 and the sum of their binomial coefficients of order two is 10. This forces one degree one, four degrees two and two degrees three. The degree-one position cannot be tight, so $p=6$ and a single larger set remains. The two degree-three positions occur together in a triple since their two groups of three overlap. This triple already meets all four others at those positions, so its third position has degree one. The larger set must contain all four degree-two positions to make them tight and must meet that triple. Its size is at least five, so its weight is at most $1/5$ by the load sum. All five triples must now weigh $2/5$, overloading a degree-three position.
+\newpage
+\paragraph{Six positive triples and a larger set $B$ of weight $z$.}
+All positions are tight. Each has triple degree at least two since $H\le2/5$. The degrees sum to 18. Degree six is impossible by the triple mass. To see the remaining restrictions let
+\[
+ R=\sum_i\binom{d_i}2-15
+\]
+count pairs of triples meeting twice. At a position of degree $d$, the other $2d$ incidences in those triples occupy at most six positions. At least $2d-6$ repeated meetings therefore involve that position.
+\begin{center}
+\begin{tabular}{@{}lrl@{}}
+\toprule
+Degrees & $R$ & Required repetitions\\ \midrule
+$5,3,2,2,2,2,2$ & 3 & at least four at the first position\\
+$4,3,3,2,2,2,2$ & 1 & at least two at the first position\\
+$4,4,2,2,2,2,2$ & 2 & at least two at each of the first two\\
+$3,3,3,3,2,2,2$ & 0 & none\\ \bottomrule
+\end{tabular}
+\end{center}
+In the third row both repetitions would involve both positions. Their number would be $\binom t2=2$ for the number $t$ of triples through both, impossible. Only the last row survives. The three degree-two positions form a missing line $L_0$, since every pair involving a degree-three position is already used once. Adding $L_0$ completes the Fano plane. Tightness implies $L_0\subseteq B$. Summing loads there and then everywhere gives
+\[
+ 3=W+2z,\qquad 7=3W+(|B|-3)z.
+\]
+Thus $(9-|B|)z=2$ and $z\le2/5$ force $|B|=4$, $z=2/5$, $W=11/5$.
+
+\paragraph{Returning to the original support.}
+A set meeting every Fano line contains a line. Indeed, label the positions by the nonzero vectors of $\mathbb F_2^3$, with lines the zero-sum triples. Three noncollinear points form a basis, and a set containing them with no line can add only their sum. The three pairwise sums form a disjoint line. Smaller sets miss a line as well. This model follows by labelling three noncollinear points and completing the lines through their pairs.
+
+If all seven lines occur originally, the claim follows. Otherwise the six-line case holds and $L_0$ is absent. The original normalized weights have total $11/5$ by optimality. Every original triple is one of the six lines or lies outside $L_0$, since a nonlinear triple misses a line. Let $u$ be the mass of the latter triples and $H_0$ that of larger sets. Summing original loads outside $L_0$ yields
+\[
+ 4\ge 2(11/5-H_0)+u+H_0\ge4+u .
+\]
+Thus $u=0$, $H_0=2/5$, and every larger set uses just one outside position. Each contains $L_0$, as required.
+\end{proof}
+\newpage
+\section{Necessary conditions and the exceptional triples}
+From now on all sets have size $k$. Assign each of the $n$ points one of the lines contained in its omission set. Let $\alpha_i$ count omissions at position $i$ beyond the assigned lines, and write $\alpha(L)=\sum_{i\in L}\alpha_i$. The number $u(L)$ of points assigned to line $L$ satisfies
+\[
+ \sum_i\alpha_i=7c-3n=D,\qquad
+ n+2u(L)=3c-\alpha(L),\qquad 2u(L)=h-\alpha(L).
+\]
+Indeed each other line meets $L$ once. For odd $k$ every $\alpha(L)$ is odd, so the positive coordinates meet all lines and $D\ge3$. Thus $D\ge3e$ always.
+
+\paragraph{Two positions.}
+For positions 1 and 2, label their line $L=123$. The number $\lambda$ of common omissions is between $u(L)$ and $u(L)+\alpha_1+\alpha_2$. Hence
+\[
+ (h-D)/2\le\lambda\le(h+\alpha(L))/2-\alpha_3\le(h+D)/2-e.
+\]
+For the last inequality when $k$ is odd, either $\alpha(L)\le D-2$ by parity or all slack lies on $L$, forcing $\alpha_3\ge1$ by another line through 3. Adding $2k-n$ proves the bounds on $x$.
+
+\paragraph{Three positions.}
+If the prescribed positions form a line, every point in the union of the three sets is assigned a different line from this one and misses at least two of the other four positions. Hence $3k-\sigma\le2c$. Otherwise relabel the prescribed positions as $456$ with disjoint line $123$. A point assigned to $123$ must have an extra omission in $456$, because the triple intersection is empty. Consequently
+\[
+ 0\ge u(123)-(D-\alpha(123))=(11k-6n+\alpha(123))/2 .
+\]
+Only equality is possible. Write $k=6m$, $n=11m$. All $D=2m$ extra omissions are used once each by the $2m$ points assigned to $123$. Thus $\alpha$ vanishes outside $456$. Each $\alpha_i$ there is even by the line through $i$ and 7. Set $\alpha_i=2b_i$. For distinct $i,j,z$ in $456$, the common omissions of $j,z$ come only from the line through them. Their intersection as sets in the list has size
+\[
+ p_i=m+(4m-\alpha_j-\alpha_z)/2=2m+b_i .
+\]
+
+\paragraph{Realizing every exception.}
+Conversely place $2b_i$ points with omission set $123\cup\{i\}$ for $i$ in $456$. On each other line $L$ use $(4m-\alpha(L))/2$ points with exactly that omission set. All counts are nonnegative integers. Including the assignments to $123$, there are $(28m-3\cdot2m)/2=11m$ points. At position $r$ the assigned load is $(12m-2m-2\alpha_r)/2=5m-\alpha_r$, and the extras restore $5m$. All omission sets meet $456$ and contain lines. This gives the prescribed profile. The three intersection sizes determine all eight Venn region sizes for an empty triple intersection, so relabelling realizes the actual three sets.
+\newpage
+\section{Building the four replies}
+Assume the ordinary conditions of Theorem~\ref{main}. For the next three paragraphs $n$ is a numerical parameter. The actual ground set of the $k$-uniform family may be larger. We need only the prescribed triple and transversal number at least $c+1$. This extension does not cover the exceptional construction or the step from two sets to three. The complete layer on $n$ points qualifies since every $c$-set misses its complement.
+
+The six pairs of final positions form three perfect matchings $M_1,M_2,M_3$. Assign each point of the union a pair of positions where it must be omitted. For a point in the intersection opposite $i$ use $M_i$. For a point exclusive to $A_i$ use either of the other matchings. A pair hitting the first three sets must involve two different double classes, or a double class and the exclusive class opposite it. Its two assigned pairs are therefore in different matchings and meet. If each final position receives at most $c$ prohibitions, choose a real edge avoiding them there. Every pair hitting the first three then misses a final edge.
+
+\paragraph{Even capacities.}
+Seek integers $\alpha_i\equiv e\pmod2$ between $e$ and $h-p_i$ with sum $D$. Their upper bounds sum to $D+S$ where $S=2c-\sigma\ge D/2$ by $2\sigma\le3k$. Rounding down to parity $e$ loses $o$ units, where $o$ counts odd $p_i$. If $S\ge o$ we can start at $e$ and increase by twos to the desired sum since $D\equiv3e\pmod2$.
+
+Put $t_i=h-\alpha_i$. These even capacities sum to $2c$, each is at least $p_i$, and any two sum to at least $2h-D=k$. Apply Hall's theorem with $t_i$ copies of group $i$. Points confined to one group number $p_i$. Points whose options lie in a given pair of groups form the remaining original set, of size $k$. The union has size at most $2c$. These are all the Hall inequalities. Split group $i$ between the two pairs of $M_i$ with at most $t_i/2$ on each. Each position receives at most $\sum_i t_i/2=c$ prohibitions.
+
+\paragraph{The rounding exception.}
+If $S<o$, parity gives $(S,o)=(0,2)$ or $(1,3)$. Then $D\le2$, so $k$ is even and $D=0$ or 2. At $D=0$, $h=k/2$ is even and $S=\sum(h-p_i)\ge o$. Thus $D=2$, $S=1$, $o=3$. Here $2\sigma=3k$, all three double classes have size $k/2$ odd and no exclusive points occur. Split each class as evenly as possible across its matching, placing the three larger halves on the edges of a triangle. Each final position receives at most $3(k/2-1)/2+2=c$ prohibitions.
+
+\paragraph{From two prescribed sets to three.}
+Back in the complete layer, given $x$ in the stated interval, take $p_3=x$ and split $s=2k-h-x$ as evenly as possible between $p_1,p_2$. We have $0\le s\le k$ and $\lceil s/2\rceil\le\lceil k/2\rceil\le h-e$ by $D\ge3e$. Also $x+\lceil s/2\rceil\le k$ since $x\le h$. Choose $p_1,p_2$ points from the respective differences and $k-s$ outside both sets. The available exterior has size $n-2k+x$, leaving $2k-n$ points unused there. This realizes an ordinary triple with the prescribed pair and completes the proof of Theorem~\ref{main}.
+\newpage
+\section{One point beyond rigidity}
+\begin{proposition}
+For every $k\ge3$ there is a bad list of seven distinct $k$-sets on $\lfloor11k/6\rfloor+1$ points whose omission sets admit no common Fano plane as in Lemma~\ref{rigid}.
+\end{proposition}
+\begin{proof}
+Write $k=j+6a$, $3\le j\le8$, $a\ge0$. Use the following multiplicities of omission sets, first in the row for $j$, then adding $a$ copies of the last row. The last column counts points.
+\begin{center}
+\small
+\begin{tabular}{@{}c*{10}{r}r@{}}
+\toprule
+$j$&145&246&347&167&257&356&1234&1235&1236&456&$n$\\\midrule
+3&1&0&1&1&1&0&0&0&1&1&6\\
+4&1&1&0&2&2&0&1&0&0&1&8\\
+5&2&1&1&2&2&0&0&0&1&1&10\\
+6&2&2&0&3&3&0&1&0&0&1&12\\
+7&1&1&2&2&2&1&1&1&1&1&13\\
+8&1&1&3&2&2&0&0&2&2&2&15\\\midrule
+$+6$&1&1&1&2&2&2&2&0&0&0&11\\\bottomrule
+\end{tabular}
+\end{center}
+All ten types meet pairwise. In the base rows the only deficits from $n-j$ omissions per position are at positions 2 and 3. In row order these deficits are
+\[
+ (1,1),\ (0,3),\ (1,3),\ (0,5),\ (0,0),\ (0,0).
+\]
+In the base row add position 2 to one copy of 167 when required. Add position 3 to as many other copies of 167 as needed or available, then to copies of 257 for the remainder. These additions preserve intersection. The seven positions have distinct incidence columns in each corrected base, by direct inspection. The last row contributes five omissions per position, so it increases the set size by six and preserves distinctness. The point count is as claimed. Both 145 and 456 remain exact omission sets. They would have to be lines in the same plane but meet twice.
+\end{proof}
+
+\paragraph{Checks and scope.}
+The \href{https://github.com/f3rnandomoreno/erdos-644-transversal-bounds/tree/master/fano}{accompanying scripts} check the table, small incidence counts and the completion formulas. For $k\le12$ and $7k\le4n$, $6n\le11k$, a separate enumeration fixes one Fano plane, lists all multisets of larger omission sets containing lines and solves for the remaining line multiplicities from the seven loads. It extracts the overlaps directly. These checks supplement the proofs and do not assume any bound on $k$ in the theorems.
+
+Fernando Moreno Ruiz directed the project. OpenAI Codex agents developed and reviewed the proofs, performed the finite checks and prepared the paper. We claim neither priority nor human peer review. The unrestricted asymptotic questions remain open in this work.
+\end{document}
