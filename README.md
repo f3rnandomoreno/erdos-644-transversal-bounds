@@ -12,6 +12,12 @@ Let $P_r$ mean that every subfamily of at most $r$ edges of a $k$-uniform hyperg
 
 These three bounds allow infinite families. If the test is only on exactly $r$ distinct edges, take the maximum of the bound and $r-1$. The papers leave open the conjecture $f(k,7)=(3/4+o(1))k$ and the general existence of the limits for fixed $r$. See [problem 644](https://erdosproblemaday.com/problem/644) and [Thomas Bloom's entry](https://www.erdosproblems.com/644).
 
+## Seven-edge transversals for paired binary labels · 26 December 2026
+
+[Paper](paired/paired.pdf) · [Sources and checks](paired/README.md)
+
+For the complete layer of k-sets with a prescribed binary sum and paired equal labels, $P_7$ and $8n≤17k$ imply $4τ≤3k+34$. The label dimension is unrestricted.
+
 ## Integral bounds for block profiles · 26 December 2026
 
 [Paper](profiles/profiles.pdf) · [Sources and checks](profiles/README.md)

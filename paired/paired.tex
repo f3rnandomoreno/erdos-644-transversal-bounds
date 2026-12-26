@@ -1,0 +1,106 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=23mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,microtype}
+\definecolor{ink}{HTML}{182D47}\definecolor{teal}{HTML}{006862}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,pdftitle={Seven-edge transversals for paired binary labels},pdfauthor={Fernando Moreno Ruiz}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\makeatletter
+\def\@oddhead{\small\color{teal}\bfseries ERD\H OS 644 \quad / \quad PARTIAL RESULTS\hfil\mdseries\color{ink}Paired binary labels}
+\let\@evenhead\@oddhead
+\makeatother
+\setlength{\parindent}{1.2em}\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{2em}
+\begin{document}
+{\noindent\Large\bfseries\color{ink}Seven-edge transversals for paired binary labels\par}
+\smallskip
+{\noindent\small Fernando Moreno Ruiz\hfill 26 December 2026\par}
+\begin{abstract}
+Let the vertices of a finite set be paired, with the two members of each pair carrying the same vector over the binary field. Take all $k$-subsets having a prescribed vector sum. If there are at most $17k/8$ vertices and any seven or fewer edges can be hit by two points, the whole family can be hit by at most $\lfloor(3k+34)/4\rfloor$ points. The dimension of the label space is unrestricted. The proof uses two disjoint sets of pair indices and explicit seven-row incidence patterns.
+\end{abstract}
+
+\section{Two disjoint representations of the sum}
+Let $V$ be partitioned into $n/2$ pairs $P_i$, where $n=|V|$. Both vertices of $P_i$ have label $g_i$ in a vector space over $\mathbb F_2$. Write $g(v)$ for the label of $v$. For $k\ge1$ and a fixed vector $s$, set
+\[
+ H=\left\{E\subseteq V: |E|=k,\quad \sum_{v\in E}g(v)=s\right\}.
+\]
+Write $\tau$ for the least size of a set meeting every edge of $H$, with $\tau=0$ for the empty family. Property $P_7$ means that every subfamily of at most seven edges has a transversal of at most two points. Lists of edges may therefore contain repetitions.
+
+\begin{theorem}\label{main}
+If $8n\le17k$ and $H$ satisfies $P_7$, then $4\tau\le3k+34$.
+\end{theorem}
+
+Suppose to the contrary that $4\tau>3k+34$. Put $f=\lfloor(\tau-1)/2\rfloor$ and $p=k\bmod2$. For any $f$ forbidden indices, the corresponding $2f$ vertices fail to meet some edge $E$. Define $I(E)$ to be the indices with exactly one vertex in $E$. The two labels of a full pair cancel, giving
+\[
+ \sum_{i\in I(E)}g_i=s,\qquad w=|I(E)|\equiv p\pmod2 .
+\]
+Each index in $I(E)$ also uses one unchosen vertex outside the forbidden pairs. Thus
+\begin{equation}\label{room}
+ w\le n-2f-k\le n-\tau-k+2<n-\tfrac74k-\tfrac{13}2
+ \le\tfrac38k-\tfrac{13}2.
+\end{equation}
+In particular $w\le f$, since $f\ge\tau/2-1$. Choose one such edge and then choose a second forbidden set of $f$ indices containing its entire $I(E)$. This is possible since $\tau\le n$. The second edge gives a disjoint index set. Call the two sets $I_1,I_2$, their sizes $w_1,w_2$, and their maximum size $W$.
+
+We will make seven edges simultaneously. Row 1 will split precisely the pairs in $I_1$, while each other row will split precisely the pairs in $I_2$. A split pair contributes its label once. It remains to attain size $k$ in every row while ensuring no two vertices hit all rows.
+\newpage
+\section{Patterns of omissions}
+Represent each vertex by a seven-bit integer. Bit $j-1$ is one when the vertex is \emph{absent} from row $j$. For example, 7 means absence in rows 1, 2 and 3. Every mask below contains one of the Fano lines
+\[
+ 7,\quad25,\quad97,\quad42,\quad82,\quad76,\quad52 .
+\]
+These seven masks intersect pairwise. Consequently any two vertices are absent together in some row, including when the two vertices coincide.
+
+Each slot takes one actual pair of vertices. A neutral slot $u$ assigns mask $u$ to both. An active slot $(u,v)$ assigns one mask to each vertex. Its bitwise exclusive-or $u\mathbin{\mathrm{xor}}v$ gives precisely the rows splitting the pair. Type 1 has exclusive-or 1, and type 2 has exclusive-or 126. A pattern of rank $d$ contributes $d$ vertices to each row. Concatenating patterns adds their ranks.
+
+\paragraph{Rank eight.}
+Use one neutral slot for each Fano line. This uses fourteen vertices, and every position is absent on three lines.
+
+\paragraph{Rank sixteen.}
+Use two copies of each of the type 1 slots
+$(43,42),(53,52),(77,76)$, six copies of the type 2 slot $(121,7)$, and five neutral slots $46,82,82,82,124$. The resulting 34 masks each contain a line and each bit is zero sixteen times, by direct count. For either type, replace two copies of $(u,v)$ by the neutral slots $u,v$. This preserves the multiset of masks. Thus independently for each type we may prescribe any of $0,2,4,6$ active slots.
+
+\paragraph{The residual rank.}
+Use the following table for $r=k\bmod8$. For odd $r$, add one active slot of each type to the listed neutral slots. Use $(43,42)$ and $(121,7)$, except that at $r=1$ the first is $(126,127)$. For even $r$ use only the neutral slots. Counts include the active slots.
+\begin{center}
+\begin{tabular}{@{}crl@{}}
+\toprule
+$r$ & Vertices $N_r$ & Neutral slots\\ \midrule
+0&0&none\\
+1&4&none\\
+2&6&$7,121,126$\\
+3&8&$86,125$\\
+4&8&$7,25,106,116$\\
+5&10&$52,76,83$\\
+6&12&$7,25,42,76,113,118$\\
+7&14&$7,25,76,114,116$\\ \bottomrule
+\end{tabular}
+\end{center}
+Reading each row of the table bit by bit gives $r$ zeros at each position among its masks. Every mask contains a line. The vertex cost satisfies
+\[
+ N_r\le 7r/4+p+5/2.
+\]
+\newpage
+\section{Fitting the patterns on the actual vertices}
+Set $a=\lceil(W-p)/6\rceil$. Since $W-p$ is even and nonnegative, rounding to a multiple of six costs at most four. By \eqref{room},
+\[
+ 6a\le W-p+4<3k/8-5/2-p .
+\]
+It follows that $k-16a>20/3+8p/3\ge r$, as $r\le6+p$. Thus $b=(k-16a-r)/8$ is a nonnegative integer. Use $a$ rank-sixteen patterns, $b$ rank-eight patterns and the residual pattern of rank $r$.
+
+For $j=1,2$ the residual pattern supplies $p$ active slots of type $j$. The remaining $w_j-p$ slots required of that type form an even number between zero and $6a$. Distribute them among the $a$ rank-sixteen patterns, filling groups of six followed by a possible remainder of two or four. The choices for the two types are independent. The total number of vertices required is
+\begin{align*}
+ 34a+14b+N_r
+ &\le 7k/4+6a+p+5/2\\
+ &\le 7k/4+W+13/2<n ,
+\end{align*}
+where the strict inequality uses the bound in \eqref{room} before replacing $n$ by $17k/8$.
+
+Assign the actual pairs indexed by $I_j$ bijectively to the active slots of type $j$. Disjointness guarantees that no pair is used twice. Fill all neutral slots with arbitrary remaining pairs and give every unused pair the neutral mask 127. There is enough room since all costs count whole pairs. The label sum in row 1 is precisely $\sum_{i\in I_1}g_i=s$, and in every other row it is $\sum_{i\in I_2}g_i=s$. All seven rows have size $k$. By the definition of $H$, all seven are edges. Every pair of vertices misses a common row, contradicting $P_7$ and proving Theorem~\ref{main}.
+
+\section{Scope and checks}
+A label of any even multiplicity can be split into pairs. The proof uses the entire prescribed-sum layer at its last step. It gives no assertion for arbitrary subfamilies or for larger $n$. The earlier \href{https://github.com/f3rnandomoreno/erdos-644-transversal-bounds/blob/82b460bfc9d7062f6653d759c2e5b7661b129e73/cosets/cosets.pdf}{pencil-and-line result for coset families} uses a different combination of rank and richness assumptions. Here the control comes from the pairing and the bound on $n$. The general questions of \href{https://erdosproblemaday.com/problem/644}{Erd\H os 644} remain open in this work.
+
+The accompanying Python checks verify the finite patterns. A separate Lean file checks the arithmetic budget under explicit numerical hypotheses. The combinatorial construction is a written proof. Fernando Moreno Ruiz directed this investigation. Claude Code explored binary families. OpenAI Codex agents developed and checked this construction and prepared the text. No priority or human peer review is claimed.
+\end{document}
