@@ -1,0 +1,125 @@
+teorema_l_checks_v4.py — Python 3.14.7
+Fano plane, admissibility and free-load table: ok
+
+[1] Explicit certificates of Proposition 7 (placement Z), point by point
+  family               n     k  rho    d  (S)     Q ceil(S/3) max load   m1  nu
+  gap witness       1750  1000   76   76  yes   776       776      776   76   0
+  unit+0            1790  1000   10   10  yes   740       740      740   10   0
+  unit+0            1790  1000   40   40  yes   750       750      750   40   0
+  unit+0            1790  1000   46   46  yes   752       752      752   46   0
+  unit+0, k odd     1790  1001   40   41  yes   752       752      752   41   0
+  unit              1790  1000   39   40  yes   750       750      750   40   0
+  unit, k odd       1799  1001   40   41  yes   749       749      749   41   0
+  unit+0, n=2.2k    2200  1000   76   76  yes   626       626      626   76   0
+  random             179   100    6    2  yes    75        75       75    2   0
+  random             179   100    8    2  yes    75        75       75    2   0
+  random, k odd      181   101    6    1  yes    75        75       75    1   0
+  random, k odd      181   101    8    3  yes    76        76       76    3   0
+  random             358   200   12    2  yes   148       148      148    2   0
+  random, k odd      359   201   10    3  yes   150       150      150    3   0
+  random            1750  1000   12    2  yes   751       751      751    2   0
+  random, n=2.2k    2200  1000   10    2  yes   601       601      601    2   0
+  random, k odd     2000   999    9    1  yes   666       666      666    1   0
+
+[2] Gap observation (Remark 9): n=1750, k=1000, rho=d=76
+  placement Z: Q = 776 = ceil((4k-n+d)/3); |Z\D| = 262 >= 3rho = 228
+  placement X: max |X\D| with all loads <= 776 is 225 < 3rho = 228; least Q with room is 782 = formula + 6
+
+[3] Size bookkeeping
+  (a) Lemma 8: clean range k in [70,260], 7k/4<=n<=11k/5, rho<=k/13, d<=rho+1: 975410 tuples, (S0)-(S3) and all size constraints hold (1.0s)
+  (b) random tuples satisfying (S0)-(S3), k <= 5000: 200000, all feasible
+  (c) control: (n,k,d,rho)=(91,52,0,4) lies in 7k/4<=n<=11k/5, rho<=k/13 but violates (S3)
+  (d) 4q >= 3k+2 and d' <= e+[w odd] imply Q <= q: 933870 tuples
+  (e) control: with 4q = 3k+1 the inequality fails in 1990 tuples
+
+[4] Lemmas 4-6 on small instances (exhaustive over w-sets)
+  462 instances; covering cosets: 7197; Lemma 5 applicable: 3327, all d(s) <= e
+  Lemma 6 tested: 1153 (w even 528, w odd 625), all d'(s) <= e+[w odd]; equality in 90
+  controls: non-covering cosets with d' > e+[w odd]: 2850; covering cosets without a difference basis: 104 (of which d' > e+[w odd]: 0)
+  Lemma 4: 3000 random configurations; least total free load = 4k-n+m1+nu and m1 >= d'(s), m1 = k (mod 2) in all
+  Lemma 4, maximum load (exact DP over labellings): >= ceil((4k-n+m1+nu)/3) >= ceil((4k-n+d')/3) in all 3000; strictly above the first in 502
+
+[5] Complete families binom([n],k) (Remark 15; rho = 0)
+  k= 3: n*= 5, P7 holds (degree argument, 4n < 7k); tau(n*)=3, ceil((3k+2)/4)=3; least shape load at n*: 3
+        n*+1=6: seven edges from the classes of (2), no 2-point transversal (brute force); T-certificate closes at 3 <= n-k = 3
+  k= 4: n*= 6, P7 holds (degree argument, 4n < 7k); tau(n*)=3, ceil((3k+2)/4)=4; least shape load at n*: 4
+        n*+1=7: seven edges from the classes of (2), no 2-point transversal (brute force); T-certificate closes at 3 <= n-k = 3 (d=0 parity refinement)
+  k= 5: n*= 9, P7 holds (exhaustive search, 5619 nodes); tau(n*)=5, ceil((3k+2)/4)=5; least shape load at n*: 5
+        n*+1=10: seven edges from the classes of (2), no 2-point transversal (brute force); T-certificate closes at 4 <= n-k = 5
+  k= 6: n*=10, P7 holds (degree argument, 4n < 7k); tau(n*)=5, ceil((3k+2)/4)=5; least shape load at n*: 6
+        n*+1=11: seven edges from the classes of (2), no 2-point transversal (brute force); T-certificate closes at 5 <= n-k = 5
+  k= 7: n*=12, P7 holds (degree argument, 4n < 7k); tau(n*)=6, ceil((3k+2)/4)=6; least shape load at n*: 6
+        n*+1=13: seven edges from the classes of (2), no 2-point transversal (brute force); T-certificate closes at 6 <= n-k = 6
+  k= 8: n*=13, P7 holds (degree argument, 4n < 7k); tau(n*)=6, ceil((3k+2)/4)=7; least shape load at n*: 7
+        n*+1=14: seven edges from the classes of (2), no 2-point transversal (brute force); T-certificate closes at 6 <= n-k = 6 (d=0 parity refinement)
+  k= 9: n*=16, P7 holds (exhaustive search, 205880 nodes); tau(n*)=8, ceil((3k+2)/4)=8; least shape load at n*: 8
+        n*+1=17: seven edges from the classes of (2), no 2-point transversal (brute force); T-certificate closes at 7 <= n-k = 8
+  k=10: n*=17, P7 holds (degree argument, 4n < 7k); tau(n*)=8, ceil((3k+2)/4)=8; least shape load at n*: 9
+        n*+1=18: seven edges from the classes of (2), no 2-point transversal (brute force); T-certificate closes at 8 <= n-k = 8
+  k=11: n*=19, P7 holds (degree argument, 4n < 7k); tau(n*)=9, ceil((3k+2)/4)=9; least shape load at n*: 9
+        n*+1=20: seven edges from the classes of (2), no 2-point transversal (brute force); T-certificate closes at 9 <= n-k = 9
+  k=12: n*=20, P7 holds (degree argument, 4n < 7k); tau(n*)=9, ceil((3k+2)/4)=10; least shape load at n*: 10
+        n*+1=21: seven edges from the classes of (2), no 2-point transversal (brute force); T-certificate closes at 9 <= n-k = 9 (d=0 parity refinement)
+  k=13: n*=23, P7 holds (exhaustive search, 2459286 nodes); tau(n*)=11, ceil((3k+2)/4)=11; least shape load at n*: 11
+        n*+1=24: seven edges from the classes of (2), no 2-point transversal (brute force); T-certificate closes at 10 <= n-k = 11
+  4 | k, 8 <= k <= 400, n = 7k/4: (S0)-(S3) hold with rho = 0 and the d=0 refinement closes at 3k/4 = n-k (the unrefined value is larger)
+  control: the exhaustive search finds a bad seven-tuple in binom([11],6) (111 nodes), verified
+
+[6] Drop plus junk (Remark 11): condition (B) fails and the level rises
+  n=179, k=100, z=6: rho=6; bound (ii) = 74, value (i) = 75, every certificate needs >= 76; construction on the drop closes at 77
+  n=1790, k=1000, z=20: rho=20; bound (ii) = 737, value (i) = 738, every certificate needs >= 744; construction on the drop closes at 744
+
+[7] Parity families of Proposition 16 (rho = 1)
+  FdF, q=18      n=127 k=72 |X|=72: rho=1, d'=2, (B) and (S0)-(S3) hold, Lemma 8 range, (15): 17n<30k and 2 > 3(4n-7k)/7; tau = 55 = ceil((3k+2)/4); certificate closes at 55
+  FdF, q=20      n=141 k=80 |X|=80: rho=1, d'=2, (B) and (S0)-(S3) hold, Lemma 8 range, (15): 17n<30k and 2 > 3(4n-7k)/7; tau = 61 = ceil((3k+2)/4); certificate closes at 61
+  FdF, q=25      n=176 k=100 |X|=100: rho=1, d'=2, (B) and (S0)-(S3) hold, Lemma 8 range, (15): 17n<30k and 2 > 3(4n-7k)/7; tau = 76 = ceil((3k+2)/4); certificate closes at 76
+  k=4m+2, m=17   n=123 k=70 |X|=61: rho=1, d'=2, (B) and (S0)-(S3) hold, Lemma 8 range, (15): 17n<30k and 2 > 3(4n-7k)/7; tau = 53 = ceil((3k+2)/4); certificate closes at 53
+  k=4m+2, m=20   n=144 k=82 |X|=72: rho=1, d'=2, (B) and (S0)-(S3) hold, Lemma 8 range, (15): 17n<30k and 2 > 3(4n-7k)/7; tau = 62 = ceil((3k+2)/4); certificate closes at 62
+  along the families: (S0)-(S3) exactly for q,m >= 4; (15) exactly for q >= 18, m >= 9; Lemma 8 range exactly for q >= 18, m >= 17 (q, m <= 400); tau = n-k = ceil((3k+2)/4) for q, m <= 40
+  Proposition 16(b) and its odd-k variant: tau = n-k on 2728 triples (n, k, |X|) with k <= 22; k=4m+3, n=7m+6: tau = 3m+3, d'=1, (15) silent
+  table of Section 7: n - 7k/4, tau = n-k = ceil((3k+2)/4) = (2) checked for 1 <= m < 300; binom([7m+5],4m+3) satisfies (S0)-(S3) for m >= 1
+
+[8] Corollary 10 and the comparison of Sections 1 and 8
+  max_d min(T2,T1) <= ceil((3k+2)/4) on 90597 pairs (2<=k<=300, k<=n<=3k); strictly smaller in 5039 pairs with 7k/4<=n<=11k/5; k=72, n=128 gives 54
+  k = 0 mod 4: (iii) beats (2) and n-k+1 exactly from n = 7k/4 + c, c in [2.00, 2.00] (70 <= k <= 2000)
+  k = 1 mod 4: (iii) beats (2) and n-k+1 exactly from n = 7k/4 + c, c in [3.25, 3.25] (70 <= k <= 2000)
+  k = 2 mod 4: (iii) beats (2) and n-k+1 exactly from n = 7k/4 + c, c in [1.50, 1.50] (70 <= k <= 2000)
+  k = 3 mod 4: (iii) beats (2) and n-k+1 exactly from n = 7k/4 + c, c in [2.75, 2.75] (70 <= k <= 2000)
+  at the families attaining (iii) (n = 7k/4 + O(1)) the bound (2) gives the same value
+  ceil(3k/4) of certificates_and_obstructions (5) is one below (iii) iff k = 0, 1 mod 4 (k <= 5000)
+
+[9] Theorem 1: the three ranges of n (all n)
+  CB(n) <= 3n/7 + 8/7; n - CB(n) nondecreasing (n <= 10^5)
+  (a) n < 7k/4: n-k+1 <= ceil((3k+2)/4)   (70 <= k <= 5000)
+  (b) 7k/4 <= n <= floor(7(k+rho)/4+1/4) <= 11k/5 and (S0)-(S3): 3846936 corner checks (k <= 5000, rho <= k/13, d <= rho+1); exhaustive in n and d for k <= 300
+  (c) above: CB(n) <= n-k-rho and floor(n/7) >= 2 rho; 1874757 exhaustive checks with k <= 300
+  the threshold is met with n2-k-CB(n2) = rho-1 in 29101 pairs (k <= 1000)
+
+[10] Remark 14: gain of Theorem 2(iii) over the class bound; rho = 1 in the new region
+  max over 70 <= k <= 3000 of CB(n) - ceil((3k+2)/4), 7k/4 <= n <= 7(k+rho)/4+1/4: rho=0: 0, rho=1: 1, rho=2: 2, rho=3: 3, rho=4: 3, rho=5: 4, rho=6: 5
+  rho = 1, n in the new region with n-k-CB(n) <= 0 (4n-7k by k mod 4): k=0 mod 4: [8], k=1 mod 4: [], k=2 mod 4: [6], k=3 mod 4: []
+
+[11] Proposition 12 (referee): seven edges beyond 7(k+rho)/4+1/4, checked by brute force
+  138 families (rho in 0..5, chain and random columns, n from n2+1 to 2k+3): seven edges of H_s inside the W_L, loads <= CB(n), no two-point transversal
+
+[12] Proposition 17: the family H^X with k = 4m+3, n = 7m+6, |X| = n-k fails P7
+  m = 1..40: seven edges of H^X inside the W_L, no two-point transversal (brute force)
+
+[13] Independent P7 check for Proposition 16 by the Fano classification (n < 30k/17)
+  slack-and-parity search = direct enumeration of labellings on 34 cases (n <= 15), 20 with a witness
+  no Fano witness for FdF q = 18..30 and for k = 4m+2, m = 9..25 with three values of |X| (64 families; P7 by the classification of coding_refinement, n < 30k/17)
+  positive control: the family of Proposition 17 has a witness for m = 13..40, 28 rebuilt as seven edges and verified by brute force
+
+[14] Lemma 3 with an arbitrary set K of known lines, on P7 families with known tau
+  1740 random labellings on 29 P7 families (complete with n <= n*, parity with (n,k) = (14,8), (21,12)): K = lines whose W_L holds an edge is never all seven, and tau <= max load off K (1364 with K nonempty)
+
+[15] Proposition 13: rho = 1 with 3 <= |X| <= n-3 fails P7 at n = 7k/4+2 (k = 0 mod 4) and n = 7k/4+3/2 (k = 2 mod 4)
+  k <= 600: 314100 pairs (|X|, s), all 3 <= |X| <= n-3, s = 0, 1; 2198700 lines with an edge in W_L; 7020 seven-edge tuples (all |X| for k <= 80, seven values up to k = 300) without a two-point transversal (mask test), 164 also pairwise
+
+[16] Remark 14: rho <= 1 from the class bound and Propositions 12-13; the example with rho = 4
+  k = 4q+r, n = k+p+t: CB(n) > p and Proposition 12 silent only for rho = 1, t = 1, r = 0, 2; direct check on 5128 triples (n, k, rho), 70 <= k <= 3000, 7k/4 <= n <= 2k+20
+  example k=200, n=352, rho=4: (B) with d'=4, Proposition 12 silent, p=151 < CB=152 < n-k+1=153, (15) applies; tau <= |Y1| = 85 (351 sampled edges meet Y1 oddly)
+  Corollary 10 with d > 3(4n-7k)/7: the bound reaches p only when 4n-7k <= 4 (70 <= k <= 3000, n < 30k/17)
+
+17652116 checks, 0 failures, 78.6s
+ALL CHECKS PASSED

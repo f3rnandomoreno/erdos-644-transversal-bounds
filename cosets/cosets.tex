@@ -1,0 +1,1363 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=24mm,bottom=25mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,xcolor,microtype,booktabs}
+\definecolor{ink}{HTML}{182D47}
+\definecolor{accent}{HTML}{006862}
+\definecolor{paper}{HTML}{EDF5F4}
+\usepackage[colorlinks=true,urlcolor=accent,linkcolor=ink,citecolor=accent,
+pdftitle={Pencil-and-line certificates for coset families under P7},pdfauthor={Fernando Moreno Ruiz}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\theoremstyle{plain}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\newcommand{\step}[1]{\par\medskip\noindent\textcolor{accent}{\bfseries #1}\enspace}
+\newcommand{\plasma}[2]{\href{https://github.com/plasma-ai/erdos/blob/3a9c2e48d1d96fb54e1bc157b6ad85f916a11cf1/wiki/research/erdos_644/#1.md}{#2}}
+\newcommand{\problem}{\href{https://erdosproblemaday.com/problem/644}{Erd\H{o}s problem 644}}
+\newcommand{\Iv}[1]{[\,#1\,]}
+\setlength{\parskip}{3pt plus 1pt}
+\setlength{\parindent}{1.1em}
+\setlength{\emergencystretch}{1.6em}
+\clubpenalty=10000 \widowpenalty=10000
+\pagestyle{myheadings}
+\markright{\small\textcolor{ink}{Erd\H{o}s 644 \quad / \quad Fano certificates for coset families}}
+\linespread{1.115}\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\small\bfseries\color{accent} ERD\H OS PROBLEM 644 \quad / \quad TRANSVERSALS}\\[11pt]
+{\LARGE\bfseries\color{ink} Pencil-and-line certificates\\[3pt]for coset families under $P_7$}\\[9pt]
+{\large Fernando Moreno Ruiz}\\[3pt]
+{\small 26 December 2026 (version 5) \quad $\cdot$ \quad
+\hyperref[credit]{Contributions and AI use}}
+\end{center}
+\begin{abstract}
+Suppose every seven or fewer edges of a $k$-uniform family on $n$ points
+can be met by two points. Four edges placed on three concurrent lines and
+one further line of the Fano plane, together with a labelling of the
+points by the plane, show that the transversal number is at most $q$ as
+soon as each of the three remaining lines labels at most $q$ points. We
+study this certificate on coset families, which consist of all $k$-sets
+with a prescribed syndrome under a fixed linear map to $\F^r$. Let
+$\rho$ be the rank of the differences $g(x)+g(y)$, and $d'$ the least
+size of a set with that syndrome and the parity of $k$. Assume a
+richness condition, three disjoint difference bases, and room conditions
+on $n,k,d'$ and $\rho$. Then we construct a certificate with largest
+free load at most $\lceil(4k-n+d'+\varepsilon)/3\rceil$, where
+$\varepsilon\in\{0,1,2\}$ depends only on $d'$. No certificate of this
+shape does better than $\lceil(4k-n+d')/3\rceil$. If no $q$ points form a
+transversal, $q\ge\rho$, $n-q\ge\rho+1$ and the points contain one
+difference basis, then $d'\le n-k-q+1$. An independent referee observed that,
+under the richness condition and for $\rho\le(k-3)/8$, the seven-edge
+property fails as soon as $n>7(k+\rho)/4+1/4$. Combining the three facts gives the following. For
+$k\ge70$, every such coset family with $\rho\le k/13$ and the seven-edge
+property, on any number of points, has
+$\tau\le\lceil(3k+2)/4\rceil$. For every $k\ge70$ this is the largest
+value of $\tau$ in the class. For $k\equiv0,2\pmod4$ it is attained by
+parity families with $\rho=1$ at $n=k+\lceil(3k+2)/4\rceil$. For
+$k\equiv1,3\pmod4$ our examples attaining it are complete families,
+at the point where $\tau\le n-k+1$ already gives it. Part of this was
+known up to the additive constant. A coset family is invariant under
+permutations inside the fibres of $g$. Plasma's block-profile theorems
+therefore give $\tau\le3k/4+16$ when $\rho\le1$, and
+$\tau\le\max\{n/3,3k/4\}+8m$ for a family with $m$ non-empty fibres.
+For $\rho=o(k)$, the referee's observation together with Plasma's class
+bound gives $(3/4+o(1))k$. Our contribution is the exact additive
+constant throughout the class, and the coefficient $3/4$ when $\rho$
+grows linearly in $k$ (up to $k/13$), with any number of fibres. There
+the block-profile error term $8m\ge8(\rho+1)$ is of order $k$. For
+$\rho\le1$ the exact constant also follows from the class bound and two
+propositions of the referee, so the certificate is needed only when
+$\rho\ge2$. Proper subfamilies of affine spaces, nonlinear families and
+the general problem are not treated.
+\end{abstract}
+
+\section{Setting and result}
+Let $U$ be a set of $n$ points and $\HH$ a family of $k$-subsets of $U$,
+the edges. A transversal meets every edge, and $\tau(\HH)$ is the least
+size of a transversal. We write $P_7$ if each subfamily of at most seven
+edges has a transversal of size at most two. For an integer $0\le q\le n$
+put
+\[
+ w=n-q,\qquad e=w-k .
+\]
+We say that $\HH$ \emph{covers at $q$} if every $w$-subset of $U$ contains
+an edge. This holds exactly when no $q$-set is a transversal, that is,
+when $\tau(\HH)>q$. If $\HH$ covers at $q$, then $w\ge k$ and $e\ge0$. We write
+$\Iv{P}$ for $1$ if $P$ holds and $0$ otherwise.
+
+\step{Coset families.} Fix a map $g\colon U\to\F^r$ and write
+$g(S)=\sum_{x\in S}g(x)$ for $S\subseteq U$. For $s\in\F^r$ the
+\emph{coset family} is
+\[
+ \HH_s=\{E\subseteq U:\ |E|=k,\ g(E)=s\}.
+\]
+Its incidence vectors are exactly the vectors of weight $k$ in the affine
+space $\{x\in\F^U:\sum_u x_ug(u)=s\}$, and every affine subspace of
+$\F^U$ arises in this way. Let
+\[
+ \Delta=\operatorname{span}\{g(x)+g(y):x,y\in U\},\qquad \rho=\dim\Delta .
+\]
+For any $x_0\in U$ and $S\subseteq U$,
+\begin{equation}\label{parity}
+ g(S)+|S|\,g(x_0)=\sum_{x\in S}\bigl(g(x)+g(x_0)\bigr)\in\Delta .
+\end{equation}
+In particular $g(S)+g(S')\in\Delta$ whenever $|S|\equiv|S'|\pmod2$. Put
+\[
+ d(s)=\min\{|T|:g(T)=s\},\qquad
+ d'(s)=\min\{|T|:g(T)=s,\ |T|\equiv k\!\!\pmod 2\},
+\]
+both finite when $\HH_s\ne\varnothing$, and for an integer $d\ge0$
+\[
+ \varepsilon(d)=\begin{cases}0&\text{if $d$ is even and positive,}\\
+ 1&\text{if $d$ is odd,}\\ 2&\text{if $d=0$.}\end{cases}
+\]
+A \emph{difference basis} is a family of $\rho$ pairwise disjoint pairs
+$\{p_i,p_i'\}\subseteq U$ such that the vectors $g(p_i)+g(p_i')$ form a
+basis of $\Delta$; for $\rho=0$ it is empty. Disjoint bases always use disjoint vertices, so three bases use $6\rho$ distinct points. We use the following
+richness condition.
+\begin{itemize}
+\item[(B)] There is $T_0\subseteq U$ with $g(T_0)=s$ and $|T_0|=d'(s)$
+such that $U\setminus T_0$ contains three pairwise disjoint difference
+bases.
+\end{itemize}
+For example, if $\HH_s\ne\varnothing$, (B) holds when there are values $v_0,\dots,v_\rho$ such that the
+vectors $v_i+v_0$ $(1\le i\le\rho)$ form a basis of $\Delta$ and $g$ takes
+each value $v_i$ at least $\rho+7$ times. Indeed, the chain of pairs with
+values $(v_0,v_1),(v_1,v_2),\dots,(v_{\rho-1},v_\rho)$ is a difference
+basis, because the partial sums of its differences are the vectors
+$v_0+v_i$. Three such chains use at most six points of each value, and
+$|T_0|\le\rho+1$ by Lemma~\ref{short}(i).
+
+\step{Fano certificates.} Let $\Pi$ be the Fano plane with points
+$o,a,a',b,b',c,c'$ and lines
+\[
+\begin{array}{llll}
+ L_A=\{o,a,a'\},& L_B=\{o,b,b'\},& L_C=\{o,c,c'\},& L_D=\{a,b,c\},\\
+ F_a=\{a,b',c'\},& F_b=\{a',b,c'\},& F_c=\{a',b',c\}.&
+\end{array}
+\]
+A \emph{labelling} is a map $\lambda\colon U\to\Pi$. For a line $L$ put
+$W_L=\{x:\lambda(x)\notin L\}$ and call $\ell(L)=n-|W_L|$, the number of
+points with label on $L$, the \emph{load} of $L$. A \emph{T-certificate in
+$\HH$ closing at $q$} consists of edges $A,B,C,D\in\HH$ and a labelling
+$\lambda$ with
+\[
+ A\subseteq W_{L_A},\quad B\subseteq W_{L_B},\quad C\subseteq W_{L_C},\quad
+ D\subseteq W_{L_D},\qquad \ell(F_a),\ell(F_b),\ell(F_c)\le q .
+\]
+The three known lines $L_A,L_B,L_C$ form the pencil through $o$, and the
+free lines $F_a,F_b,F_c$ form the triangle with vertices $a',b',c'$. For a
+T-certificate let $m_1$ be the number of points in exactly one of
+$A,B,C$, let $R=U\setminus(A\cup B\cup C)$ and let $\nu=|R\setminus D|$.
+
+The headline result holds for every number of points.
+
+\begin{theorem}\label{allN}
+Let $k\ge70$, and let $\HH_s\ne\varnothing$ be a coset family on any
+number $n$ of points that satisfies {\rm(B)} and $\rho\le k/13$. If
+$\HH_s$ has $P_7$, then
+\[
+ n\le\frac74(k+\rho)+\frac14
+ \qquad\text{and}\qquad
+ \boxed{\ \tau(\HH_s)\le\ceil{\frac{3k+2}{4}}\ }.
+\]
+For every $k\ge70$ the second bound is the largest value of $\tau$ in
+this class:
+\begin{itemize}
+\item for $k\equiv0,2\pmod4$ it is attained at $n=k+\ceil{(3k+2)/4}$ by
+the parity families of Proposition~\ref{parityfam}, which have $\rho=1$;
+\item for $k\equiv1,3\pmod4$ it is attained by the
+complete family $\binom{[n]}k$ with $n=k+\ceil{(3k+2)/4}-1$
+(Remark~\ref{complete}), where it coincides with $n-k+1$.
+\end{itemize}
+\end{theorem}
+
+The proof is in Section~\ref{sec:alln}. It splits $n$ into three ranges.
+Below $7k/4$ the bound is trivial. Above $7(k+\rho)/4+1/4$,
+Proposition~\ref{referee} shows that $P_7$ fails. In between, the room
+conditions hold and the following certificate theorem applies.
+
+\begin{theorem}\label{main}
+Let $\HH_s\ne\varnothing$ satisfy {\rm(B)}, put $d=d'(s)$, and assume
+the room conditions {\rm(S0)--(S3)} of Section~\ref{sec:construction}.
+They hold whenever $k\ge70$, $\rho\le k/13$ and
+$7k/4\le n\le 11k/5$ (Lemma~\ref{clean}).
+\begin{enumerate}
+\item[(i)] $\HH_s$ contains a T-certificate closing at
+$\ceil{(4k-n+d+\varepsilon(d))/3}$, with $m_1=d$ and $\nu=0$.
+\item[(ii)] No subfamily of $\HH_s$ contains a T-certificate closing at
+any $q<\ceil{(4k-n+d)/3}$. This part needs neither {\rm(B)} nor the
+room conditions.
+\item[(iii)] If $\HH_s$ covers at $q$ and $4q\ge3k+2$, then $\HH_s$
+contains a T-certificate closing at $q$. Consequently, if $\HH_s$
+satisfies $P_7$, then
+\[
+ \boxed{\ \tau(\HH_s)\le\ceil{\frac{3k+2}{4}}\le\ceil{\frac{3k}{4}}+1.\ }
+\]
+\end{enumerate}
+The constant $2$ in {\rm(iii)} cannot be replaced by $1$
+(Remark~\ref{complete}).
+\end{theorem}
+
+Part (ii) shows that the parameter $d'(s)$ governs T-certificates in
+coset families. Part (iii) rests on the fact that covering forces
+$d'(s)$ down to $e+1$ (Lemma~\ref{short}). Corollary~\ref{finer}
+combines the two sides into a bound that is sometimes smaller.
+
+\step{How much is new.} Since $\tau\le n-k+1$ for every $k$-uniform
+family, a bound of the form $\ceil{(3k+2)/4}$ says something only when
+$n\ge k+\ceil{(3k+2)/4}$, which is at least $7k/4+1/2$. Two earlier
+bounds of Plasma apply to the families of Theorem~\ref{allN}.
+\begin{itemize}
+\item \emph{The class bound.} The bound (2) of
+\plasma{complete_families}{Complete families},
+$\tau\le3\lfloor n/7\rfloor+w(n\bmod7)$ with $w=(0,1,2,2,2,3,3)$, holds
+for every family with $P_7$. We write it $\mathrm{CB}(n)$; it is at most
+$3n/7+8/7$.
+\item \emph{Block profiles.} $\HH_s$ is invariant under all permutations
+inside each fibre $g^{-1}(v)$. So it is a block-profile family with
+$m=|g(U)|$ blocks, where $\rho+1\le m\le\min(n,2^\rho)$. Theorem (2) of
+\plasma{block_profile_families}{Block profile families} gives
+$\tau\le3k/4+16$ for every family $\{A:|A|=k,\ |A\cap X|\in S\}$ with
+$P_7$, for any $n$. This covers $\rho\le1$: the complete family, and
+$\HH^X_s$ with $S$ a parity class. Theorem (1) there gives
+$\tau\le\max\{n/3,3k/4\}+8m$ for families with $P_7$ that are invariant
+within $m$ blocks.
+\end{itemize}
+Proposition~\ref{referee} gives $n\le7(k+\rho)/4+1/4$ for the families of
+Theorem~\ref{allN}. This is at most $9k/4$, so (1) reads
+$\tau\le3k/4+8m$, and the class bound gives $\tau\le3(k+\rho)/4+5/4$.
+So $3k/4+O(1)$ follows from (2) when $\rho\le1$, and from (1) when
+$m=O(1)$. Also $(3/4+o(1))k$ follows from (1) when $m=o(k)$, and from
+the class bound with Proposition~\ref{referee} when $\rho=o(k)$. What is
+new here is the following.
+\begin{itemize}
+\item The exact constant $\ceil{(3k+2)/4}$ throughout the class.
+\item The coefficient $3/4$ when $\rho$ is of order $k$, up to $k/13$,
+with any number of fibres. There, (1) gives nothing better than
+$3k/4+8(\rho+1)$, and the class bound gives $3(k+\rho)/4+5/4$.
+\end{itemize}
+For $\rho\le1$ the exact constant also follows from the class bound,
+Proposition~\ref{referee} and Proposition~\ref{rhoone}
+(Remark~\ref{content}). So Theorem~\ref{main} is needed only when
+$\rho\ge2$, for $7k/4+c\le n\le7(k+\rho)/4+1/4$, with
+$c=2,\ 13/4,\ 3/2,\ 11/4$ for $k\equiv0,1,2,3\pmod4$. On that range it
+improves on the class bound by at most $3(\rho+1)/4$. The range contains
+members of the class from $\rho=3$ on. We know none that attains (iii).
+
+Section~\ref{sec:known} compares the statements with earlier results,
+and Section~\ref{sec:scope} lists what is not claimed.
+
+\section{Fano certificates and the lower bound}
+\begin{lemma}\label{fano}
+Let $\HH$ satisfy $P_7$, let $\lambda$ be a labelling, and let $K$ be a
+set of lines of $\Pi$. Suppose that for each $L\in K$ there is an edge
+$E_L\in\HH$ with $E_L\subseteq W_L$, and that $\ell(L)\le q$ for each line
+$L\notin K$. Then $\tau(\HH)\le q$. In particular, if $\HH$ contains a
+T-certificate closing at $q$, then $\tau(\HH)\le q$.
+\end{lemma}
+\begin{proof}
+Otherwise $\HH$ covers at $q$. For each line $L\notin K$ the set $W_L$
+has at least $n-q=w$ points, so it contains an edge $E_L$. By $P_7$ the
+seven edges $E_L$ have a transversal $\{x,y\}$; repeated edges cause no
+difficulty because $P_7$ applies to the at most seven distinct members.
+The labels $\lambda(x)$ and $\lambda(y)$ lie on a common line $L$ (any
+line through the point if they coincide). Then $x,y\notin W_L\supseteq
+E_L$, a contradiction. A T-certificate is the case
+$K=\{L_A,L_B,L_C,L_D\}$.
+\end{proof}
+
+The case $K=\varnothing$ is the class bound (2) of
+\plasma{complete_families}{Complete families}: label the points by seven
+classes of sizes $\lfloor n/7\rfloor$ and $\lceil n/7\rceil$, placing the
+$n\bmod7$ larger classes so that each line carries at most
+$w(n\bmod7)$ of them, with $w=(0,1,2,2,2,3,3)$. The certificate (9) of
+\plasma{forbidden_distances}{Forbidden distances}, recalled in
+Section~\ref{sec:known}, is of the same kind with the three lines
+through a point as known lines. Lemma~\ref{fano} covers both and allows
+any set of known lines; we use the pencil and one further line.
+
+The admissible labels of a point depend only on which of $A,B,C,D$
+contain it. Each label has a \emph{free load}, the number of free lines
+through it: $0$ for $o$, $1$ for $a,b,c$ and $2$ for $a',b',c'$.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Point lies in & Admissible labels & Least free load\\
+\midrule
+$A$ only, $B$ only, $C$ only & $\{b,b',c,c'\}$, $\{a,a',c,c'\}$, $\{a,a',b,b'\}$ & $1$\\
+$A\cap B$, $A\cap C$, $B\cap C$ (not $D$) & $\{c,c'\}$, $\{b,b'\}$, $\{a,a'\}$ & $1$\\
+any of the above and $D$ & the primed labels among them & $2$\\
+$A\cap B\cap C$ & none & --\\
+$D$ only, none of the four & $\{o,a',b',c'\}$, all of $\Pi$ & $0$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The table is read off from the lines: $A$ excludes $o,a,a'$, $B$ excludes
+$o,b,b'$, $C$ excludes $o,c,c'$ and $D$ excludes $a,b,c$.
+
+\begin{lemma}\label{lower}
+Let $(A,B,C,D,\lambda)$ be a T-certificate in a $k$-uniform family. Then
+$A\cap B\cap C=\varnothing$ and
+\[
+ \ell(F_a)+\ell(F_b)+\ell(F_c)\ \ge\ 4k-n+m_1+\nu .
+\]
+If moreover $A,B,C\in\HH_s$, then $m_1\equiv k\pmod2$ and $m_1\ge d'(s)$.
+In particular a T-certificate in a subfamily of $\HH_s$ closes only at
+$q\ge\ceil{(4k-n+d'(s))/3}$.
+\end{lemma}
+\begin{proof}
+A point of $A\cap B\cap C$ has no admissible label. Every point of
+$A\cup B\cup C$ has free load at least $1$, and at least $2$ if it also
+lies in $D$. Let $m_2$ be the number of points in exactly two of
+$A,B,C$. Then $m_1+2m_2=3k$ and $|A\cup B\cup C|=m_1+m_2=(3k+m_1)/2$.
+Since $|D\cap R|=|R|-\nu$,
+\[
+ |D\cap(A\cup B\cup C)|=k-|R|+\nu=k-n+|A\cup B\cup C|+\nu .
+\]
+Summing the free loads gives
+\[
+ \ell(F_a)+\ell(F_b)+\ell(F_c)\ge|A\cup B\cup C|+|D\cap(A\cup B\cup C)|
+ =4k-n+m_1+\nu .
+\]
+Let $S_1$ be the set of points in exactly one of $A,B,C$. Points in two
+of them cancel in $g(A)+g(B)+g(C)$, so $g(S_1)=3s=s$. Also
+$|S_1|=m_1=3k-2m_2\equiv k$. Hence $m_1\ge d'(s)$, and the largest of the
+three loads is at least a third of their sum.
+\end{proof}
+
+The bound is the exact minimum of the total free load for given
+$A,B,C,D$, since every point can receive a label of least free load. In
+terms of the slack $n-4k+3q$, a T-certificate can close at $q$ only if
+$m_1+\nu\le n-4k+3q$.
+
+\section{Covering forces short syndromes}
+\begin{lemma}\label{zero}
+Let $\HH\subseteq\HH_s$ cover at $q$. If some $w$-set $W$ has $g(W)=0$,
+then $d(s)\le e$; if moreover $w$ is even, then $d'(s)\le e$.
+\end{lemma}
+\begin{proof}
+Choose an edge $E\subseteq W$ and put $T=W\setminus E$. Then $|T|=e$ and
+$g(T)=g(W)+g(E)=s$. If $w$ is even, then $e=w-k\equiv k$.
+\end{proof}
+
+\begin{lemma}\label{short}
+Suppose $\HH_s\neq\varnothing$.
+\begin{enumerate}
+\item[(i)] $d'(s)\le\rho+1$.
+\item[(ii)] Let $\HH\subseteq\HH_s$ cover at $q$, and suppose that $U$
+contains a difference basis, $q\ge\rho$ and $w\ge\rho+1$. Then
+$d'(s)\le e+\Iv{w\text{ odd}}$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(i) Fix $x_0\in U$ and choose $X'\subseteq U\setminus\{x_0\}$ with
+$|X'|=\rho$ such that the vectors $g(x)+g(x_0)$, $x\in X'$, form a basis
+of $\Delta$. For $E\in\HH_s$, (\ref{parity}) gives
+$s+k\,g(x_0)\in\Delta$, so $s+k\,g(x_0)=\sum_{x\in X''}(g(x)+g(x_0))$ for
+some $X''\subseteq X'$, that is, $g(X'')=s+(k+|X''|)\,g(x_0)$. Take
+$T=X''$ if $|X''|\equiv k$ and $T=X''\cup\{x_0\}$ otherwise. In both
+cases $g(T)=s$, $|T|\equiv k$ and $|T|\le\rho+1$.
+
+(ii) Let $\{p_i,p_i'\}$, $1\le i\le\rho$, be a difference basis and $P$
+the set of its $2\rho$ points. Since $|U\setminus P|=n-2\rho\ge w-\rho\ge1$,
+there is a $w$-set $W_0$ containing $p_1,\dots,p_\rho$, none of
+$p_1',\dots,p_\rho'$, and a point $x_0\notin P$. By (\ref{parity}),
+$g(W_0)+w\,g(x_0)\in\Delta$, so it equals
+$\sum_{i\in I}(g(p_i)+g(p_i'))$ for some $I$. Replacing $p_i$ by $p_i'$
+for $i\in I$ yields a $w$-set $W\ni x_0$ with $g(W)=w\,g(x_0)$. Choose an
+edge $E\subseteq W$ and put $T_0=W\setminus E$, so $|T_0|=e$ and
+$g(T_0)=w\,g(x_0)+s$. If $w$ is even, $T=T_0$ has $g(T)=s$ and
+$|T|=e\equiv k$. If $w$ is odd, $T=T_0\triangle\{x_0\}$ has $g(T)=s$ and
+$|T|=e\pm1\equiv w+1-k\equiv k$.
+\end{proof}
+
+Without a difference basis the same argument still applies to any
+$w$-set of syndrome $0$ (Lemma~\ref{zero}); we do not use this.
+
+\section{The construction}\label{sec:construction}
+Throughout this section $d=d'(s)$, so $d\equiv k\pmod2$ and $d\le\rho+1$
+by Lemma~\ref{short}(i). The room conditions are
+\begin{align*}
+ &\text{(S0)}\quad 2n\ge3k+d, &&\text{(S1)}\quad 4(n-k)\ge12\rho+7d+12,\\
+ &\text{(S2)}\quad 2n\le5k+2d-6\rho-6, &&\text{(S3)}\quad 2(n-k)+d\ge18\rho+8.
+\end{align*}
+
+\begin{proposition}\label{construction}
+Let $\HH_s\ne\varnothing$ satisfy {\rm(B)} and {\rm(S0)--(S3)}. Then
+$\HH_s$ contains a T-certificate closing at
+\[
+ Q=\ceil{\frac{4k-n+d+\varepsilon(d)}{3}},
+\]
+in which the points lying in exactly one of $A,B,C$ are those of $T_0$,
+so $m_1=d$, and $R\subseteq D$, so $\nu=0$.
+\end{proposition}
+\begin{proof}
+\step{Sizes.} Put
+\[
+ \kappa=\frac{k-d}2,\quad \zeta=\frac{k+d}2,\quad
+ r_0=n-\frac{3k+d}2,\quad \delta=k-r_0=\frac{5k+d}2-n,\quad
+ \sigma=4k-n+d ,
+\]
+all integers since $d\equiv k$. Split $d=t_b+t_c$ as follows: $t_b=0$ if
+$d=0$; $t_b=(d-1)/2$ if $d$ is odd; and if $d\ge2$ is even, $t_b\in\{d/2-1,d/2\}$
+is chosen so that $\beta$ below is even. In all cases
+$d/2-1\le t_b,t_c\le d/2+1$. Put
+\[
+ \alpha=\zeta+\delta-Q,\qquad \beta=\kappa+\delta+t_b-Q,\qquad
+ \gamma=\kappa+\delta+t_c-Q,
+\]
+\[
+ x_2=\ceil{\gamma/2},\qquad y_2=\ceil{\beta/2},\qquad z_2=\delta-x_2-y_2 .
+\]
+Since $\zeta+2\kappa+d=(3k+d)/2$ and $(3k+d)/2+\delta=\sigma$,
+\begin{equation}\label{sum}
+ \alpha+\beta+\gamma=\sigma+2\delta-3Q,\qquad \beta+\gamma=2(\kappa+\delta-Q)+d .
+\end{equation}
+Let $\pi=\Iv{\beta\text{ odd}}+\Iv{\gamma\text{ odd}}$. By the second
+identity, $\pi=1$ if $d$ is odd, and $\pi=0$ if $d\ge2$ is even (then
+$\beta$ is even by the choice of $t_b$, and $\gamma\equiv\beta$). In all
+cases $\pi\le\varepsilon(d)$. We also use
+$\sigma/3\le Q\le(\sigma+\varepsilon(d)+2)/3\le(\sigma+4)/3$ and
+$\kappa+\delta=3k-n$.
+
+\step{Inequalities.} We show
+\begin{gather*}
+ 2x_2\ge\gamma,\quad 2y_2\ge\beta,\quad 2z_2\ge\alpha,\quad x_2,y_2\ge0,\\
+ \kappa-x_2\ge\rho,\quad \kappa-y_2\ge\rho,\quad z_2\ge\rho,\quad
+ \zeta-z_2\ge3\rho,\quad r_0\ge0,\quad \delta\ge0 .
+\end{gather*}
+The first two are immediate. For the third,
+$2z_2=2\delta-\beta-\gamma-\pi\ge2\delta-\beta-\gamma-\varepsilon(d)
+=\alpha+3Q-\sigma-\varepsilon(d)\ge\alpha$ by (\ref{sum}).
+
+Next, $\beta\ge 3k-n+d/2-1-(\sigma+4)/3=(5k-2n+d/2-7)/3$. By (S2),
+$5k-2n\ge6\rho+6-2d$, so $\beta\ge(6\rho-1-3d/2)/3\ge-1$ because
+$d\le\rho+1$; the same holds for $\gamma$. Hence $x_2,y_2\ge0$.
+
+Using $\lceil\gamma/2\rceil\le(\gamma+1)/2$, $\kappa-\delta=n-2k-d$,
+$t_c\le d/2+1$ and $Q\ge\sigma/3$,
+\[
+ \kappa-x_2\ \ge\ \frac{\kappa-\delta-t_c+Q-1}2\ \ge\
+ \frac{n-k-d}3-\frac d4-1\ \ge\ \rho
+\]
+by (S1); the same bound holds for $\kappa-y_2$. Further
+\[
+ z_2\ \ge\ \delta-\frac{\beta+\gamma}2-1=Q-\frac k2-1\ \ge\
+ \frac{5k-2n+2d-6}6\ \ge\ \rho
+\]
+by (S2), and, since $z_2\le\delta-(\beta+\gamma)/2=Q-k/2$,
+\[
+ \zeta-z_2\ \ge\ k+\frac d2-Q\ \ge\ k+\frac d2-\frac{\sigma+4}3
+ =\frac{2(n-k)+d-8}6\ \ge\ 3\rho
+\]
+by (S3). Finally $r_0\ge0$ is (S0), and by (S2)
+$2\delta=5k+d-2n\ge6\rho+6-d\ge0$.
+
+\step{Placement.} Take $T_0$ and three pairwise disjoint difference bases
+$P^1,P^2,P^3$ in $U\setminus T_0$ as in (B); write
+$P^j=\{\{p^j_i,q^j_i\}:1\le i\le\rho\}$. Partition $T_0$ into $T_b,T_c$
+of sizes $t_b,t_c$, and partition $U\setminus T_0$ into sets
+\[
+ X_1,\ X_2,\ Y_1,\ Y_2,\ Z_1,\ Z_2,\ R
+ \quad\text{of sizes}\quad
+ \kappa-x_2,\ x_2,\ \kappa-y_2,\ y_2,\ \zeta-z_2,\ z_2,\ r_0
+\]
+(they add up to $n-d$) so that
+\[
+ p^1_i\in Y_1,\qquad p^2_i\in X_1,\qquad p^3_i\in Z_2,\qquad
+ q^1_i,q^2_i,q^3_i\in Z_1\qquad(1\le i\le\rho).
+\]
+This is possible by the room inequalities. Put
+\[
+ A=X_1\cup X_2\cup Y_1\cup Y_2\cup T_0,\quad B=X_1\cup X_2\cup Z_1\cup Z_2,\quad
+ C=Y_1\cup Y_2\cup Z_1\cup Z_2,\quad D=R\cup X_2\cup Y_2\cup Z_2 .
+\]
+Then $|A|=2\kappa+d=k$, $|B|=|C|=\kappa+\zeta=k$ and $|D|=r_0+\delta=k$.
+Label
+\[
+ X_1\mapsto c,\ X_2\mapsto c',\ Y_1\mapsto b,\ Y_2\mapsto b',\
+ Z_1\mapsto a,\ Z_2\mapsto a',\ R\mapsto o,\ T_b\mapsto b,\ T_c\mapsto c .
+\]
+By the table in Section~2 these labels are admissible. The loads are
+\begin{align*}
+ \ell(F_a)&=|Z_1|+|Y_2|+|X_2|=\zeta+\delta-2z_2\le Q,\\
+ \ell(F_b)&=|Z_2|+|Y_1|+|T_b|+|X_2|=\kappa+\delta-2y_2+t_b\le Q,\\
+ \ell(F_c)&=|Z_2|+|Y_2|+|X_1|+|T_c|=\kappa+\delta-2x_2+t_c\le Q,
+\end{align*}
+by $2z_2\ge\alpha$, $2y_2\ge\beta$ and $2x_2\ge\gamma$.
+
+\step{Repair of the syndromes.} For $E\in\{A,B,C,D\}$ let
+$\theta_E=g(E)+s$. Since $|E|=k\equiv|T_0|$ and $g(T_0)=s$, (\ref{parity})
+gives $\theta_E\in\Delta$. The points in exactly one of $A,B,C$ are those
+of $T_0$, so $\theta_A+\theta_B+\theta_C=g(T_0)+s=0$; this identity holds
+for every placement of the above shape.
+
+Exchanging two points between two of the sets $X_1,Y_1,Z_1,Z_2$, each point
+taking the label of its new set, preserves all set sizes and hence all loads and the
+admissibility. It changes $g(E)$ by the sum of the two columns for those
+$E\in\{A,B,C,D\}$ that contain exactly one of the two sets, and leaves the
+other edges unchanged. Thus an exchange between $Y_1$ and $Z_1$ changes
+$A$ and $B$; one between $X_1$ and $Z_1$ changes $A$ and $C$; one between
+$Z_2$ and $Z_1$ changes only $D$.
+
+First choose $I_1$ with $\sum_{i\in I_1}(g(p^1_i)+g(q^1_i))=\theta_B$ and
+exchange $p^1_i$ and $q^1_i$ for $i\in I_1$; now $\theta_B=0$. Next, with
+the current value of $\theta_A$, choose $I_2$ for $P^2$ in the same way
+and exchange: now $\theta_A=0$, while $B$ is untouched, so
+$\theta_C=\theta_A+\theta_B=0$. Finally choose $I_3$ for $P^3$ with sum
+$\theta_D$ and exchange: now $\theta_D=0$ and $A,B,C$ are untouched. The
+three bases are disjoint, so each pair is exchanged at most once. All
+four edges now lie in $\HH_s$.
+\end{proof}
+
+For $d=0$ the term $\varepsilon(0)=2$ enters the proof only through
+$\pi\le\varepsilon(d)$ in the bound $2z_2\ge\alpha$, and the other
+inequalities hold for every $Q$ with $\sigma/3\le Q\le(\sigma+4)/3$. Here
+$\beta=\gamma=3k-n-Q$. Hence, if $d=0$ and $3k-n-\ceil{\sigma/3}$ is
+even, then $\pi=0$ and the same proof gives a certificate closing at
+$\ceil{(4k-n)/3}$. For instance, if $4\mid k$, $k\ge8$ and $n=7k/4$,
+conditions (S0)--(S3) hold with $\rho=0$, and the refinement gives a
+certificate in $\binom{[n]}k$ closing at $3k/4=n-k$. Since this family has
+$\tau=3k/4+1$, Lemma~\ref{fano} shows again that it fails $P_7$
+(Remark~\ref{complete}).
+
+\begin{lemma}\label{clean}
+If $k\ge70$, $\rho\le k/13$, $d\le\rho+1$ and $7k/4\le n\le11k/5$, then
+{\rm(S0)--(S3)} hold.
+\end{lemma}
+\begin{proof}
+(S0): $2n-3k\ge k/2\ge k/13+1\ge d$. (S1): $4(n-k)\ge3k$ and
+$12\rho+7d+12\le19\rho+19\le19k/13+19\le3k$ because $k\ge13$.
+(S2): $5k-6\rho-6-2n\ge5k-6k/13-6-22k/5=9k/65-6\ge0$ because $k\ge44$.
+(S3): $2(n-k)+d-18\rho\ge3k/2-18k/13=3k/26\ge8$ because $k\ge70$.
+\end{proof}
+
+\begin{remark}\label{gap}
+Where the bases sit matters. Suppose all three bases are placed with one
+end in $X_1$ and the other ends in $Z_1$, $Y_1$ and $X_2$, repairing $A$ and
+$C$, $B$ and $C$, and $D$. Then one needs $|X_1|\ge3\rho$. With all loads
+at most $Q$ we have $2x_2\ge\gamma$, hence
+$|X_1|\le\kappa-\gamma/2\le(n-2k-d+Q)/2$, and this can be too small. Take
+$n=1750$, $k=1000$, $g$ taking the values
+$0,e_1,\dots,e_{76}\in\F^{76}$ in turn, and $s=(1,\dots,1)$. Then
+$\rho=d'(s)=76$ and $Q=776$, so $|X_1|\le225<228=3\rho$. The least $Q$
+that leaves room for that placement is $782$; this minimises over the
+split $d=t_b+t_c$ as well, which in that placement may be chosen freely.
+The placement of
+Proposition~\ref{construction} has $|Z_1|=262\ge228$ and closes at $776$;
+the program of Section~\ref{sec:repro} verifies this certificate point by
+point.
+\end{remark}
+
+\section{Proof of Theorem~\ref{main}}
+\begin{proof}[Proof of Theorem~\ref{main}]
+Part (i) is Proposition~\ref{construction} and part (ii) is
+Lemma~\ref{lower}. For (iii), suppose $\HH_s$ covers at $q$ with
+$4q\ge3k+2$. Then $w\ge k$. By (S0) and (S2),
+$6\rho\le5k+2d-2n-6\le2k+d-6\le2k+\rho-5$, so $\rho<2k/5$, which is less
+than both $q$ and $w$. Condition (B) provides a difference basis, and
+Lemma~\ref{short}(ii) gives $d\le e+\Iv{w\text{ odd}}$. Hence
+$d+\varepsilon(d)\le e+2$: if $d=0$ this reads $2\le e+2$, and otherwise
+$\varepsilon(d)\le1$ and $d\le e+1$. Since $4k-n+e=3k-q$,
+\[
+ 4k-n+d+\varepsilon(d)\le3k-q+2\le3q ,
+\]
+so the certificate of Proposition~\ref{construction} closes at $q$.
+
+For the last claim put $q=\ceil{(3k+2)/4}$. If $\tau(\HH_s)>q$, then
+$\HH_s$ covers at $q$ and contains a T-certificate closing at $q$,
+contrary to Lemma~\ref{fano}. Finally,
+$\ceil{(3k+2)/4}\le\ceil{3k/4}+1$.
+\end{proof}
+
+The two halves of the argument can also be used separately. The
+following bound was noted by an independent referee.
+
+\begin{corollary}\label{finer}
+Under the hypotheses of Theorem~\ref{main}, if $\HH_s$ satisfies $P_7$
+and $d=d'(s)$, then
+\[
+ \tau(\HH_s)\ \le\ \min\Bigl(\ceil{\frac{4k-n+d+\varepsilon(d)}3},\
+ n-k-d+2,\ n-k+1\Bigr).
+\]
+Consequently $\tau(\HH_s)\le M(n,k)$, where $M(n,k)$ is the maximum of
+the right-hand side over all integers $d\ge0$ with $d\equiv k\pmod2$,
+and $M(n,k)\le\ceil{(3k+2)/4}$.
+\end{corollary}
+\begin{proof}
+The first term is Theorem~\ref{main}(i) with Lemma~\ref{fano}, and the
+third holds for every $k$-uniform family. For the second, put
+$t=\tau(\HH_s)$. We first note that $\rho$ is smaller than all three
+terms. By (S2), $\sigma=4k-n+d\ge3k/2+3\rho+3>3\rho$, so the first term
+exceeds $\rho$. By (S3) and $d\le\rho+1$,
+$n-k-d+2\ge9\rho+6-3d/2>\rho$. So we may assume $t-1\ge\rho$. Then
+$\HH_s$ covers at $q=t-1$, and $w=n-t+1\ge k>\rho$ because $\rho<2k/5$
+(proof of Theorem~\ref{main}). Condition (B) provides a difference basis,
+so Lemma~\ref{short}(ii) gives $d\le e+1=n-t+1-k+1$, that is,
+$t\le n-k-d+2$.
+
+For the last claim let $p=\ceil{(3k+2)/4}$ and suppose the right-hand
+side exceeds $p$ for some $d$. Put $e'=n-p-k$. From $n-k+1>p$ we get
+$e'\ge0$, and if $d\ge1$, then $n-k-d+2>p$ gives $d\le e'+1$. In both cases
+$d+\varepsilon(d)\le e'+2$, so
+$4k-n+d+\varepsilon(d)\le3k-p+2\le3p$ and the first term is at most $p$, a
+contradiction.
+\end{proof}
+
+The maximum $M(n,k)$ can be smaller than $\ceil{(3k+2)/4}$: for $k=72$
+and $n=128$ it equals $54$, while $\ceil{(3k+2)/4}=55$. For $k=72$ and
+$127\le n\le137$, $M$ equals $55$ for odd $n$ and $54$ for even $n$.
+
+Corollary~\ref{finer} also limits the families whose $P_7$ comes from
+the criterion (15) of \plasma{forbidden_distances}{Forbidden distances}:
+if $n<30k/17$ and $d_3(\HH)>3(4n-7k)/7$, where
+$d_3(\HH)=\min|A\triangle B\triangle C|$ over members, then $\HH$ has
+$P_7$. Under the hypotheses of Theorem~\ref{main}, $d_3(\HH_s)=d'(s)$:
+every $A\triangle B\triangle C$ with $A,B,C\in\HH_s$ has syndrome $s$ and
+size $\equiv k$, and the edges $A,B,C$ of
+Proposition~\ref{construction} have $A\triangle B\triangle C=T_0$. Writing
+$n=7k/4+x$ with $x\ge0$, a family certified by (15) has $d>12x/7$, so
+Corollary~\ref{finer} gives $\tau(\HH_s)<3k/4-5x/7+2$. Such a family can
+attain $\ceil{(3k+2)/4}\ge3k/4+1/2$ only if $x<21/10$. This is the
+computation in the proof of (16) of
+\plasma{forbidden_distances}{Forbidden distances} (there
+$d_3>12\delta/7$, $n-k-t=\delta-(t-3k/4)$ and an excess of $5\delta/7$),
+written with exact constants. The only new input is the term $n-k-d+2$
+of Corollary~\ref{finer}, which replaces the distance lemma for coset
+families with (B).
+
+\begin{remark}\label{junk}
+Part (i) fails without some hypothesis of the type (B). Let
+$U=U_0\cup J$ with $|J|=z$, let $g$ vanish on $U_0$ and map $J$ bijectively
+onto the unit vectors $e_1,\dots,e_z$, and let $s=0$ with $k$ even. Every
+edge of $\HH_s$ avoids $J$, so $\HH_s$ is the complete $k$-uniform family on
+$U_0$, and $d'(0)=0$. The four edges of a T-certificate lie in $U_0$, and
+the proof of Lemma~\ref{lower} with $U_0$ in place of $U$ shows that it
+closes only at $q\ge\ceil{(4k-n+z)/3}$. For $z\ge5$ this exceeds the
+value $\ceil{(4k-n+2)/3}$ given by (i); for $(n,k,z)=(179,100,6)$ the
+values are $76$ and $75$, and the lower bound of (ii) is $74$. Here (B) fails: each direction $e_j$ occurs at a single
+point, so every difference basis contains all of $J$.
+\end{remark}
+
+\section{All numbers of points}\label{sec:alln}
+The following proposition and its consequence were pointed out by the
+independent referee in its second report.
+
+\begin{proposition}\label{referee}
+Let $\HH_s\ne\varnothing$ and $\rho\le k$. Suppose that $U$ contains three pairwise
+disjoint difference bases, that $\lfloor n/7\rfloor\ge2\rho$, and that
+$\mathrm{CB}(n)\le n-k-\rho$. Then $\HH_s$ does not have $P_7$.
+Consequently, if $\HH_s$ satisfies {\rm(B)} and $P_7$, $n\ge7k/4$ and
+$\rho\le(k-3)/8$, then $n-k-\mathrm{CB}(n)\le\rho-1$ and
+$n\le7(k+\rho)/4+1/4$.
+\end{proposition}
+\begin{proof}
+Label the points by seven classes $V_P$ ($P\in\Pi$) of sizes
+$\lfloor n/7\rfloor$ and $\lceil n/7\rceil$, placed as in the class
+bound, so that every line has load at most $\mathrm{CB}(n)$. Fix three
+non-collinear points $P_1,P_2,P_3$ of $\Pi$. Each class has at least
+$2\rho$ points. Permuting points between classes keeps the class sizes
+and the loads, so we may assume that the $j$-th basis lies in
+$V_{P_j}$.
+
+Let $L$ be a line. It contains at most two of $P_1,P_2,P_3$, so
+$W_L\supseteq V_{P_j}$ for some $j$. Moreover
+$|W_L|=n-\ell(L)\ge n-\mathrm{CB}(n)\ge k+\rho$. Let
+$\{p_i,q_i\}$ ($1\le i\le\rho$) be the basis in $V_{P_j}$. Since
+$|W_L\setminus\{q_1,\dots,q_\rho\}|\ge k\ge\rho$, there is a $k$-set
+$E_0\subseteq W_L$ that contains every $p_i$ and no $q_i$. By
+(\ref{parity}) and $\HH_s\ne\varnothing$, $g(E_0)+s\in\Delta$, so
+$g(E_0)+s=\sum_{i\in I}(g(p_i)+g(q_i))$ for some $I$. Exchanging $p_i$
+for $q_i$ ($i\in I$) gives a $k$-set $E_L\subseteq W_L$ with $g(E_L)=s$,
+that is, an edge.
+
+If two points $x,y$ met all seven edges $E_L$, their labels would lie on
+a common line $L$, and then $x,y\notin W_L\supseteq E_L$. So the edges
+$E_L$ have no transversal of size two, and $P_7$ fails. This is
+Lemma~\ref{fano} with all seven lines known.
+
+For the consequence, (B) provides the three bases. From $n\ge7k/4$ we get
+$\lfloor n/7\rfloor\ge\lfloor k/4\rfloor\ge(k-3)/4\ge2\rho$, so the first
+part gives $n-k-\mathrm{CB}(n)\le\rho-1$. Writing $n=7a+r$, we have
+$\mathrm{CB}(n)=3n/7+(7w(r)-3r)/7$. Since $7w(r)-3r$ equals
+$0,4,8,5,2,6,3$ for $r=0,\dots,6$, we get $\mathrm{CB}(n)\le3n/7+8/7$.
+Hence $4n/7-k-8/7\le\rho-1$, that is, $n\le7(k+\rho)/4+1/4$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{allN}]
+Put $p=\ceil{(3k+2)/4}$ and $n_2=\lfloor7(k+\rho)/4+1/4\rfloor$. There
+are three cases.
+\begin{itemize}
+\item \emph{$n<7k/4$.} Every $n-k+1$ points form a transversal, so
+$\tau\le n-k+1\le\ceil{7k/4}-k=\ceil{3k/4}\le p$.
+\item \emph{$7k/4\le n\le n_2$.} Since $\rho\le k/13$,
+$n_2\le7k/4+7k/52+1/4\le11k/5$, because $7/52+1/(4k)<9/20$.
+Lemma~\ref{clean} gives (S0)--(S3), and Theorem~\ref{main}(iii) gives
+$\tau\le p$.
+\item \emph{$n\ge7k/4$ and $n>n_2$.} Here $\rho\le k/13\le(k-3)/8$
+because $k\ge8$, so Proposition~\ref{referee} shows that $P_7$ fails.
+\end{itemize}
+The same proposition gives $n\le7(k+\rho)/4+1/4$ when $n\ge7k/4$, and
+the inequality is trivial otherwise.
+
+The attaining families are in the class.
+\begin{itemize}
+\item For $k\equiv0,2\pmod4$, the families of Proposition~\ref{parityfam}
+satisfy (B), have $\rho=1\le k/13$, have $P_7$ once $k\ge72$ or $k\ge38$
+respectively, and have $\tau=p$.
+\item For $k\equiv1,3\pmod4$, the complete family $\binom{[n^*]}k$ has
+$\rho=0$, satisfies (B) and $P_7$, and has $\tau=n^*-k+1=p$
+(Remark~\ref{complete}).
+\end{itemize}
+\end{proof}
+
+The next proposition removes $\rho=1$ from the region where
+Theorem~\ref{main} is needed. The labelling is the one proposed by the
+referee in its third report. The choice of $X$ below simplifies its
+proportional distribution.
+
+\begin{proposition}\label{rhoone}
+Let $s\in\{0,1\}$, and suppose that either $k=4q$ and $n=7q+2$ with
+$q\ge1$, or $k=4m+2$ and $n=7m+5$ with $m\ge1$. Let $X\subseteq U$ with
+$3\le|X|\le n-3$. Then the family
+$\HH^X_s=\{E\subseteq U:|E|=k,\ |E\cap X|\equiv s\pmod2\}$ does not
+have $P_7$.
+\end{proposition}
+\begin{proof}
+Label $U$ by classes $V_P$ of sizes $c_P$, and write $x_P=|X\cap V_P|$
+and $u_L=n-k-\ell(L)$. We use two facts.
+\begin{itemize}
+\item[(a)] If $u_L=0$, then $|W_L|=k$, and $W_L$ is an edge if and only
+if $\sum_{P\notin L}x_P\equiv s$.
+\item[(b)] If $u_L\ge1$ and $W_L$ meets both $X$ and $U\setminus X$,
+then $W_L$ contains an edge. Indeed, put $a=|W_L\cap X|$ and
+$b=|W_L\setminus X|$, so $a+b=k+u_L$. The $k$-subsets of $W_L$ meet $X$
+in every number $j$ with $\max(0,k-b)\le j\le\min(k,a)$. This range has
+$\min(k,a,b,u_L)+1\ge2$ elements, so it contains both parities.
+\end{itemize}
+The set $W_L$ meets $X$ if and only if $\{P:x_P\ge1\}\not\subseteq L$, and
+it meets $U\setminus X$ if and only if $\{P:x_P<c_P\}\not\subseteq L$. A
+set of points of $\Pi$ that contains two points of a line $M$ lies on no
+other line.
+
+\emph{Case $k=4q$, $n=7q+2$.} Fix a line $L_0=\{P_1,P_2,P_3\}$ and put
+$c_{P_1}=c_{P_2}=q+1$ and $c_P=q$ for the other five points.
+\begin{itemize}
+\item $\ell(L_0)=3q+2=n-k$.
+\item The four lines through exactly one of $P_1,P_2$ have load $3q+1$.
+\item The other two lines through $P_3$ have load $3q$.
+\end{itemize}
+So $L_0$ is the only line with $u_L=0$.
+
+Choose $1\le x_{P_1},x_{P_2}\le q$ and $0\le x_P\le q$ for the other
+points, with $\sum_{P\notin L_0}x_P\equiv s$. This is possible: the sum
+over $L_0$ takes every value in $[2,3q]$, and the sum off $L_0$ takes
+every value of parity $s$ in $[s,4q-s]$. Their total therefore takes
+every value in $[2+s,7q-s]\supseteq[3,n-3]$.
+
+Both $\{P:x_P\ge1\}$ and $\{P:x_P<c_P\}$ contain $P_1$ and $P_2$. Hence
+(b) applies to every line other than $L_0$, and (a) applies to $L_0$.
+
+\emph{Case $k=4m+2$, $n=7m+5$.} Fix a point $P_3$ and the three lines
+through it: $L_0=\{P_1,P_2,P_3\}$, $M_1=\{P_3,P_4,P_5\}$ and
+$M_2=\{P_3,P_6,P_7\}$. Put $c_{P_1}=c_{P_2}=m$ and $c_P=m+1$ for the
+other five points.
+\begin{itemize}
+\item $\ell(L_0)=3m+1$.
+\item The four lines through exactly one of $P_1,P_2$ have load $3m+2$.
+\item $\ell(M_1)=\ell(M_2)=3m+3=n-k$.
+\end{itemize}
+
+Choose $1\le x_{P_4},x_{P_5}\le m$, and put $A=x_{P_1}+x_{P_2}$,
+$B=x_{P_4}+x_{P_5}$, $C=x_{P_6}+x_{P_7}$ and $D=x_{P_3}$. We require
+$A\equiv s$ and $B,C$ even, so that
+$|W_{M_1}\cap X|=A+C\equiv s$ and $|W_{M_2}\cap X|=A+B\equiv s$.
+\begin{itemize}
+\item $A$ takes the values of parity $s$ in $[s,2m-s]$.
+\item $B$ takes the even values in $[2,2m]$.
+\item $C$ takes the even values in $[0,2m+2]$.
+\end{itemize}
+So $A+B+C$ takes every value of parity $s$ in $[2+s,6m+2-s]$. Adding
+$D\in[0,m+1]$ gives every value in $[2+s,7m+3-s]\supseteq[3,n-3]$.
+
+Both $\{P:x_P\ge1\}$ and $\{P:x_P<c_P\}$ contain $P_4$ and $P_5$, so they
+lie on no line other than $M_1$. Hence (b) applies to the five lines
+other than $M_1,M_2$, and (a) applies to $M_1$ and $M_2$.
+
+In both cases every $W_L$ contains an edge, and Lemma~\ref{fano} with
+all seven lines known shows that $P_7$ fails.
+\end{proof}
+
+A coset family with $\rho=1$ is either empty or of the form $\HH^X_s$ for
+a fibre $X$ of $g$. Indeed, if $g$ takes the values $v_0\ne v_1$ and
+$X=g^{-1}(v_1)$, then $g(E)=kv_0+|E\cap X|(v_0+v_1)$. A difference basis
+is then a pair $\{x,y\}$ with $x\in X$ and $y\notin X$. So (B) gives
+$3\le|X|\le n-3$, and Proposition~\ref{rhoone} applies.
+
+\begin{remark}\label{content}
+The proof of Theorem~\ref{allN} shows where Theorem~\ref{main} is
+actually used.
+\begin{itemize}
+\item[(a)] Only $7k/4\le n\le7(k+\rho)/4+1/4$ matters. There,
+$\mathrm{CB}(n)\le3(k+\rho)/4+5/4$, so the class bound alone gives
+$\tau\le p+3(\rho+1)/4$. Part (iii) improves on it by at most
+$3(\rho+1)/4$. The largest improvement for $70\le k\le3000$ is
+$0,1,2,3,3,4,5$ for $\rho=0,\dots,6$.
+\item[(b)] Let $\rho\le1$. Then Theorem~\ref{allN} follows from the class
+bound and Propositions~\ref{referee} and~\ref{rhoone} alone. Write
+$k=4q+r$ and $n=k+p+t$. If $t<0$, then $\tau\le n-k+1\le p$.
+Otherwise, because $\mathrm{CB}(n+7)=\mathrm{CB}(n)+3$, both
+$\mathrm{CB}(n)-p$ and the condition $n-k-\mathrm{CB}(n)\ge\rho$ of
+Proposition~\ref{referee} depend only on $r$, $t$ and $\rho$. For
+$t\ge4$, the bound $\mathrm{CB}(n)\le3n/7+8/7$ already gives
+$n-k-\mathrm{CB}(n)\ge1\ge\rho$. For $0\le t\le3$, write $n=7q+x$ with
+$x=r+p_r+t$, where $p_r=1,2,2,3$ for $r=0,1,2,3$. Then
+$\mathrm{CB}(n)-p=\mathrm{CB}(x)-p_r$ and
+$n-k-\mathrm{CB}(n)=p_r+t-\mathrm{CB}(x)$. Hence
+$\mathrm{CB}(n)\le p$, except at
+\[(r,t)=(0,1),(0,2),(0,3),(1,2),(1,3),(2,1),(2,2),(2,3),(3,2),(3,3),\]
+where $p_r+t-\mathrm{CB}(x)$ equals $0,1,2,1,2,0,1,2,1,1$. So
+Proposition~\ref{referee} excludes $P_7$ in all these cases except when
+$\rho=1$ and $(r,t)\in\{(0,1),(2,1)\}$. These are exactly the values
+$n=7k/4+2$ and $n=7k/4+3/2$ of Proposition~\ref{rhoone}. The program
+repeats the check.
+\item[(c)] Hence Theorem~\ref{main} is needed only for $\rho\ge2$ and
+$7k/4+c\le n\le7(k+\rho)/4+1/4$. Here $c=2,\ 13/4,\ 3/2,\ 11/4$ for
+$k\equiv0,1,2,3\pmod4$, as in Section~\ref{sec:known}.
+\item[(d)] This region contains members of the class. The referee's
+example (third report) has:
+\begin{itemize}
+\item $k=200$, $n=352=7k/4+2$ and $\rho=4$;
+\item $g=0$ on $12$ points and $g=e_i$ on $85$ points for each
+$i\le4$, with $s=e_1+\dots+e_4$.
+\end{itemize}
+It satisfies (B), with $d'=4$. Criterion (15) gives $P_7$, since
+$d_3=d'=4>24/7=3(4n-7k)/7$ and $n<30k/17$. Proposition~\ref{referee}
+does not exclude it, and $p=151<\mathrm{CB}(n)=152<n-k+1$. But every edge
+meets $g^{-1}(e_1)$, so $\tau\le85$.
+
+The referee's sweep for $k\le3000$ found families of this kind inside the
+region for $335\,392$ of the $341\,799$ pairs $(k,\rho)$ for which it is
+non-empty. The least $\rho$ was $3$ for $k\equiv0,2$, $4$ for
+$k\equiv3$ and $6$ for $k\equiv1\pmod4$. For $k\le3000$, families certified by (15)
+cannot attain $p$ there: with $d>3(4n-7k)/7$, the bound of
+Corollary~\ref{finer} reaches $p$ only if $n\le7k/4+1$ (checked for
+$k\le3000$).
+
+For $\rho=2$ the referee's heuristic search found a Fano witness against
+$P_7$ for each of $55\,356$ families with (B) in the region, for eight
+values of $k$. This proves nothing about other families.
+\end{itemize}
+We know no family in the region that attains (iii).
+\end{remark}
+
+\section{Sharpness}\label{sec:sharp}
+\begin{remark}\label{complete}
+If $g$ is constant, then $\Delta=0$, $\rho=0$, (B) holds trivially, and
+$\HH_s$ is either empty or the complete family $\binom Uk$, with
+$d'=\Iv{k\text{ odd}}$. For $k\ge2$ put
+\[
+ n^*(k)=\ceil{7k/4}-1+\Iv{k\equiv1\!\!\pmod 4}.
+\]
+Then $\binom{[n]}k$ has $P_7$ if and only if $n\le n^*(k)$. Since
+$\binom{[n]}k\subseteq\binom{[n+1]}k$, the property is monotone in $n$,
+and it suffices to treat $n^*$ and $n^*+1$.
+
+\emph{$P_7$ at $n^*$.} If $n<7k/4$, every $k$-uniform family on $n$
+points has $P_7$: seven edges have total degree $7k>4n$, so some point
+lies in five of them, and since $n<2k$ the remaining two edges meet.
+This is the degree argument behind (4) of
+\plasma{certificates_and_obstructions}{Certificates and obstructions}
+and the direct proof in \plasma{complete_families}{Complete families}.
+If $k\not\equiv1\pmod4$, then $n^*<7k/4$. If $k=4m+1$ with $m\ge1$, then
+$n^*=7m+2$, and $\binom{[7m+2]}{4m+1}$ has $P_7$ by Proposition (equality) of the
+\href{https://github.com/f3rnandomoreno/erdos-644-transversal-bounds/blob/f68ffe4219ac92bb4cdc1deabe90e2499305ba25/cores/cores.tex\#L406}{companion note on anchored almost-cores}.
+
+\emph{Failure at $n^*+1$.} The family $\binom{[n]}k$ has $\tau=n-k+1$.
+At $n=n^*+1$ this is one more than the class bound, the case
+$K=\varnothing$ of Lemma~\ref{fano}:
+\begin{center}
+\begin{tabular}{@{}lllll@{}}
+\toprule
+$k$ & $4m$ & $4m+1$ & $4m+2$ & $4m+3$\\
+\midrule
+$n^*+1$ & $7m$ & $7m+3$ & $7m+4$ & $7m+6$\\
+$\tau=n^*-k+2$ & $3m+1$ & $3m+3$ & $3m+3$ & $3m+4$\\
+class bound & $3m$ & $3m+2$ & $3m+2$ & $3m+3$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Explicitly, every line of the labelling behind the class bound carries at most
+$n-k$ points, so each $W_L$ contains a $k$-set $E_L$, and no two points
+meet the seven sets $E_L$. For $4\mid k$ this is the blow-up of the Fano
+plane used by Fon-Der-Flaass et al.\ at $n=7k/4$.
+
+Hence $\tau(\binom{[n^*]}k)=n^*-k+1$. This equals
+$p=\ceil{(3k+2)/4}$ if $4\nmid k$, and $3k/4$ if $4\mid k$. For
+$4\nmid k$ we have $n^*=k+p-1$, so the bound of (iii) and of
+Theorem~\ref{allN} is attained, but only at the point where it coincides
+with the trivial bound $n-k+1$.
+
+The constant $2$ in (iii) cannot be replaced by $1$. For $k=4m+1$, the
+family $\binom{[7m+2]}{4m+1}$ covers at $q=3m+1$ and $4q=3k+1$, and it
+has $P_7$. So it contains no T-certificate closing at $q$. For $m\ge18$
+it lies in the range of Lemma~\ref{clean}. The two constants give
+different bounds only for $k\equiv1\pmod4$, since
+$\ceil{(3k+1)/4}=\ceil{(3k+2)/4}$ otherwise. The parity term is also
+necessary in (i): here $d=1$ and $\ceil{(4k-n+d)/3}=3m+1<\tau$, so a
+T-certificate closing at that value would contradict Lemma~\ref{fano}.
+
+For $k\not\equiv1\pmod4$ no complete family with $n\ge7k/4$ has $P_7$,
+and for $4\mid k$ no complete family attains (iii) at all. For
+$k\equiv3\pmod4$ and $k\ge7$ the family $\binom{[n^*]}k$ satisfies
+(S0)--(S3) and attains (iii), but $n^*<7k/4$, where (iii) is trivial.
+\end{remark}
+
+\begin{proposition}\label{parityfam}
+Let $k\ge2$ be even, $k<n\le2k$, and let $X\subseteq U$ satisfy
+$4\le|X|\le k$ and $4\le|U\setminus X|\le k$. Put
+\[
+ \HH^X=\Bigl\{E\subseteq U:\ |E|=k,\ |E\cap X|\text{ odd}\Bigr\}.
+\]
+\begin{enumerate}
+\item[(a)] $\HH^X$ is the coset family $\HH_1$ for $g=\mathbf 1_X\colon
+U\to\F$. It has $\rho=1$ and $d'(1)=2$, and it satisfies {\rm(B)}.
+\item[(b)] $\tau(\HH^X)=n-k$.
+\item[(c)] If $4n-7k\le4$ and $n<30k/17$, then $\HH^X$ satisfies $P_7$.
+\end{enumerate}
+In particular, the family of Fon-Der-Flaass et al.\ ($n=7q+1$,
+$k=|X|=4q$) and the family with $n=7m+4$, $k=4m+2$, $|X|=\lfloor n/2\rfloor$ have
+$\tau=\ceil{(3k+2)/4}$. They satisfy $P_7$ for $q\ge18$ and $m\ge9$
+respectively, and then (S0)--(S3). So the bound in (iii) and in Theorem~\ref{allN} is
+attained with $\rho=1$ for $k\equiv0$ and $k\equiv2\pmod4$, at
+$n=k+\ceil{(3k+2)/4}$, where it is not the trivial bound. These
+families lie inside the range of Lemma~\ref{clean} when $q\ge18$ and
+$m\ge17$.
+\end{proposition}
+\begin{proof}
+(a) Here $g(E)=|E\cap X|\bmod2$. Both $X$ and $U\setminus X$ are nonempty,
+so $\Delta=\F$ and $\rho=1$. A set $T$ with $g(T)=1$ and $|T|$ even meets
+$X$ and $U\setminus X$ in odd numbers of points, so $|T|\ge2$, and every
+pair $\{x,y\}$ with $x\in X$, $y\notin X$ attains this. Such a pair is
+also a difference basis, so four disjoint pairs of this kind give $T_0$
+and three disjoint difference bases.
+
+(b) Every $k$-set $W$ with $|W\cap X|$ even is not an edge, so $U\setminus W$
+is a transversal of size $n-k$. Such a $W$ exists: the admissible values
+of $|W\cap X|$ form an interval of at least $n-k+1\ge2$ consecutive
+integers. Conversely, let $W$ be a $(k+1)$-set and $a=|W\cap X|$. Then
+$1\le a\le k$, since $|U\setminus X|\le k$ and $|X|\le k$. If $a$ is odd,
+removing a point of $W\setminus X$ leaves an edge; if $a$ is even,
+removing a point of $W\cap X$ does. So every $(k+1)$-set contains an
+edge, and no $n-k-1$ points form a transversal.
+
+(c) For $A,B,C\in\HH^X$ the set $A\triangle B\triangle C$ meets $X$ in an
+odd number of points and has even size, so it has at least two points.
+Thus $d_3(\HH^X)\ge2>12/7\ge3(4n-7k)/7$, and (15) of
+\plasma{forbidden_distances}{Forbidden distances} gives $P_7$.
+
+For the two families, $|X|\le k$ and $|U\setminus X|\le k$ hold, $4n-7k$
+equals $4$ and $2$, and $n<30k/17$ means $q>17$ and $m>8$. Then
+$n-k=3q+1=\ceil{(3k+2)/4}$ and $n-k=3m+2=\ceil{(3k+2)/4}$. With $d=2$ and
+$\rho=1$, conditions (S0)--(S3) read $14q+2\ge12q+2$, $12q+4\ge38$,
+$14q+2\le20q-8$ and $6q+4\ge26$, and similarly with $m$; they hold for
+$q,m\ge4$.
+\end{proof}
+
+For $q\ge10$, $P_7$ for the first family is Theorem~1 of Fon-Der-Flaass et
+al.\ (1999), which we know through Plasma's source note; the proof above
+uses only (15). The criterion (8) of
+\plasma{coding_refinement}{Coding refinement}, read literally with the
+minimum weight $d(1)=1$ of the affine space, fails its strict inequality
+for the first family ($1\le12/7$), but applies to the second
+($1>6/7$) in the stated range of $n$. Intersecting that affine space
+with the even-weight subspace preserves both even-$k$ layers and gives
+minimum weight two, so (8) then applies to both in that range. With
+$q=18$, $k=72$, $n=127$, the program builds and verifies a T-certificate
+closing at $55=\tau$.
+
+$P_7$ for these families can also be checked without (15). For
+$n<30k/17$, a family fails $P_7$ if and only if some labelling by $\Pi$
+has an edge inside every $W_L$. The direction ``if'' is
+Lemma~\ref{fano}. The direction ``only if'' is the classification of bad
+seven-tuples in \plasma{coding_refinement}{Coding refinement},
+\S\S1--2: their degree-four points have the lines of a Fano plane as
+missing triples, with all seven lines represented. Every omission set
+meets every such line, as otherwise two points would cover the seven
+positions. It therefore contains a line. Indeed, any line-free set
+of three noncollinear points extends to a four-point arc by adding
+their sum in the binary vector model. The complement of that arc
+is a line. No further point can be added to the arc without a line.
+Smaller sets also extend to arcs. Choose a line contained in each
+omission set and use the dual plane to label the corresponding vertex.
+For $\HH^X$ with $n-k\le|X|\le k$, write $u_L=n-k-\ell(L)$
+for the slack of a line. Then $\sum_Lu_L=4n-7k$, and the labelling
+works exactly when every $u_L\ge0$ and $|W_L\cap X|$ is odd on the
+lines with $u_L=0$. This reduces to a finite search over slack vectors
+and parities. The program checks the search against direct enumeration
+of labellings for $n\le15$. The search finds no labelling for
+$q=18,\dots,30$, nor for $m=9,\dots,25$ with three values of $|X|$. As a
+positive control, it does find one for the family of the next
+proposition.
+
+For $k\equiv3\pmod4$ the parity family with the parameters below is not an example, as the referee observed.
+
+\begin{proposition}\label{kthree}
+Let $m\ge1$, $k=4m+3$, $n=7m+6$, and let $X\subseteq U$ with
+$|X|=n-k=3m+3$. The family
+$\HH^X=\{E:|E|=k,\ |E\cap X|\text{ odd}\}$ does not have $P_7$. (It has
+$\rho=1$, $d'=1$ and $\tau=n-k=\ceil{(3k+2)/4}$, and (15) does not
+decide $P_7$ for it.)
+\end{proposition}
+\begin{proof}
+Fix a point $r\in\Pi$ and a line $\{u,v,r\}$. Take classes $V_P$ with
+$|V_r|=m$ and $|V_P|=m+1$ for $P\ne r$. Lines through $r$ then have
+load $3m+2$, so $|W_L|=k+1$. The other lines have load $3m+3$, so
+$|W_L|=k$. Choose $X$ as follows.
+\begin{itemize}
+\item If $m$ is even: one point of $X$ in $V_r$, and an even number in
+each other class. This is possible because $3m+2$ is even and at most
+$6m$.
+\item If $m$ is odd: one point of $X$ in each of $V_u$ and $V_v$, and an
+even number in each of the other five classes. This is possible because
+$3m+1$ is even and at most $(m-1)+4(m+1)$.
+\end{itemize}
+
+\emph{Lines $L\not\ni r$.} If $m$ is even, $W_L\supseteq V_r$. If $m$ is
+odd, $L$ contains exactly one of $u,v$, because the four lines that
+avoid $r$ are the two other lines through $u$ and the two other lines
+through $v$. In both cases $|W_L\cap X|$ is odd, so the $k$-set $W_L$ is
+an edge.
+
+\emph{Lines $L\ni r$.} Here $|W_L\cap X|\ge|X|-\ell(L)=1$ and
+$|W_L\cap X|\le|X|\le k$. Remove from $W_L$ one point of $X$ if
+$|W_L\cap X|$ is even, and one point outside $X$ otherwise. This leaves
+an edge inside $W_L$.
+
+So every $W_L$ contains an edge, and Lemma~\ref{fano} with all seven
+lines known shows that $P_7$ fails.
+\end{proof}
+
+The known families in the class of Theorem~\ref{allN} that attain
+$p=\ceil{(3k+2)/4}$ are the following. A bound equal to $p$ is trivial at
+$n=k+p-1$, because $\tau\le n-k+1$.
+\begin{center}
+\begin{tabular}{@{}llllll@{}}
+\toprule
+$k\bmod4$ & family & $n-7k/4$ & $n-(k+p)$ & $\tau$ & $P_7$ from\\
+\midrule
+$0$ & $\HH^X$, $|X|=k$ & $1$ & $0$ & $(3k+4)/4$ & (15), $k\ge72$\\
+$1$ & $\binom{[n]}k$ & $1/4$ & $-1$ & $(3k+5)/4$ & companion note\\
+$2$ & $\HH^X$, $|X|=\lfloor n/2\rfloor$ & $1/2$ & $0$ & $(3k+2)/4$ & (15), $k\ge38$\\
+$2$ & $\binom{[n]}k$ & $-1/2$ & $-1$ & $(3k+2)/4$ & degree argument\\
+$3$ & $\binom{[n]}k$ & $-1/4$ & $-1$ & $(3k+3)/4$ & degree argument\\
+\bottomrule
+\end{tabular}
+\end{center}
+All of them have $n=7k/4+O(1)$, and there the class bound gives the same
+value. Among these examples the non-trivial equality cases occur only for
+$k\equiv0,2\pmod4$. For odd $k$, the referee's search at $n=k+p$ and
+$n=k+p+1$ found no family with $\rho=1$, $P_7$, $\tau=p$ and both sides
+of size at least four. It covered $7862$ families with $k\equiv1$ and
+$9216$ with $k\equiv3\pmod4$, all with $k\le199$ and $n<30k/17$.
+
+\section{Relation to known results}\label{sec:known}
+\step{Exact bounds for all families.} The class bound (2) of
+\plasma{complete_families}{Complete families} states that every
+$k$-uniform family with $P_7$ on $n=7q+r$ points ($0\le r\le6$) has
+$\tau\le3q+w(r)$ with $w=(0,1,2,2,2,3,3)$; it is the case
+$K=\varnothing$ of Lemma~\ref{fano}. Since $3n/7=3k/4+O(1)$ when
+$n=7k/4+O(1)$, it gives the three-quarter bound with an absolute constant
+for $n\le7k/4+O(1)$. At the families of Section~\ref{sec:sharp} it gives
+exactly $\ceil{(3k+2)/4}$, the value of (iii). Theorem~\ref{main}(iii) is
+smaller than both the class bound and $n-k+1$ exactly from $n=7k/4+c$ on,
+with $c=2,\ 13/4,\ 3/2,\ 11/4$ for $k\equiv0,1,2,3\pmod4$. This was
+checked for $70\le k\le2000$ and agrees with the independent referee's
+table. For coset families with (B), Proposition~\ref{referee} shows that
+$P_7$ fails beyond $7(k+\rho)/4+1/4$. The comparison therefore only
+concerns $7k/4\le n\le7(k+\rho)/4+1/4$, where (iii) improves on the
+class bound by at most $3(\rho+1)/4$ (Remark~\ref{content}).
+
+The page \plasma{certificates_and_obstructions}{Certificates and
+obstructions} proves, in (4)--(5), that a $k$-uniform family on $n<2k$
+points whose incidence vectors lie in an affine space of minimum weight
+$d>4n-7k$ has $P_7$ and $\tau\le\ceil{3k/4}$. This bound has no $o(k)$
+term, is one smaller than (iii) when $k\equiv0,1\pmod4$ and equal to it
+otherwise, and it applies to subfamilies. Its hypothesis forces $P_7$ through the distance alone.
+Theorems~\ref{allN} and~\ref{main} assume $P_7$ instead, and need the
+full coset family and (B).
+
+\step{Certificates and distances.} The certificate (9) of
+\plasma{forbidden_distances}{Forbidden distances} states: if $\HH$ has
+$P_7$ and $A_1,A_2,A_3\in\HH$ have empty common intersection, then
+$\tau(\HH)\le\lceil|A_1\cup A_2\cup A_3|/2\rceil+1$. In the language used
+here it has three known lines through a point and four free lines. With
+$|A\cup B\cup C|=(3k+m_1)/2$ it gives $\lceil(3k+m_1)/4\rceil+1$. For the
+specific balanced construction of Proposition~\ref{construction},
+$m_1=d'$ and $\nu=0$. The three remaining loads are at most
+$\lceil(4k-n+d'+\varepsilon(d'))/3\rceil$. Ignoring rounding and the
+bounded correction, this improves the preceding expression when
+$n>7k/4+m_1/4$. An arbitrary fourth edge need not balance the loads.
+
+Theorem (11) of the same page states that, uniformly over $k$-uniform
+$P_7$ families with $7k/4\le n\le30k/17$,
+$\tau\le(2k+n)/5+o(k)$. Its proof combines a distance lemma with (9).
+The consequences (13)--(14) there say that if $t<\tau(\HH)$ and $w=n-t$,
+then no two members have distance in $[w,k+d_3(\HH)-1]$, where
+$d_3(\HH)=\min|A\triangle B\triangle C|$ over members with repetitions
+allowed. Moreover $d_3(\HH)\le n-k-t+o(k)$ when $7k/4\le n\le30k/17$ and
+$3k/4\le t<\tau(\HH)$. For $\HH\subseteq\HH_s$ every $A\triangle B\triangle C$ has
+syndrome $s$ and size $\equiv k$, so $d'(s)\le d_3(\HH)$. Thus (14) gives
+$d'(s)\le e+o(k)$ without a difference basis, but only for
+$n\le30k/17$ and with an error $o(k)$. Lemma~\ref{short}(ii) is exact and
+holds for all $n$, at the price of one difference basis. The criterion
+(15) there, $n<30k/17$ and $d_3(\HH)>3(4n-7k)/7$, implies $P_7$ for
+arbitrary families, and (16) gives $\tau\le3k/4+o(k)$ under it. We use
+(15) in Proposition~\ref{parityfam}, and Corollary~\ref{finer} sharpens
+(16) for coset families with (B).
+
+\plasma{coding_refinement}{Coding refinement} treats families contained
+in an affine space $C=c+L\subseteq\F^n$ of minimum weight $d$. Its (9)
+states that if $\tau(\HH)>t$, then $L$ has no word with weight in
+$[w,k+d-1]$; Lemma~\ref{zero} is the same observation written for
+syndromes. Its (12) gives $d\le n-k-t+o(k)$ for $7k/4\le n\le30k/17$ and
+$t\ge3k/4$. Its (8) is a sufficient condition for $P_7$ when
+$n<30k/17$ and $d>3(4n-7k)/7$; families satisfying (8) have
+$\tau\le3k/4+o(k)$. The page records its scope as follows: ``These are
+obstructions to particular sufficient conditions. They do not prove the
+conjectured upper bound for arbitrary affine-code families satisfying
+the local property, or for arbitrary set families.''
+Theorem~\ref{allN} treats part of the case left open there. It applies
+to full coset families, that is, all $k$-sets of an affine space, with
+(B) and $\rho\le k/13$, whatever the reason for $P_7$ and for every $n$.
+Its additive constant is absolute. It says nothing about proper
+subfamilies of an affine space.
+
+\step{Block-profile families.} Theorems (1) and (2) of
+\plasma{block_profile_families}{Block profile families} are the closest
+earlier results. They are stated, with the comparison, under ``How much
+is new'' in Section~1. (1) gives $\tau\le\max\{n/3,3k/4\}+8m$ for $P_7$
+families invariant within $m$ blocks. (2) gives $\tau\le3k/4+16$ for every
+two-block profile family, for any $n$. Both apply to coset families,
+with the fibres of $g$ as blocks, and (2) covers $\rho\le1$ without (B).
+Theorem~\ref{allN} gives the exact constant in the whole class, and the
+coefficient $3/4$ for $\rho$ of order $k$, where $m\ge\rho+1$ makes the
+error term of (1) of order $k$. Three related pages do not reach the case
+of many small fibres:
+\begin{itemize}
+\item \plasma{large_block_profiles}{Large block profiles} and
+\plasma{equal_blocks}{Equal blocks} need every block of size at least
+$k$, which at most two fibres can have when $n<9k/4$;
+\item \plasma{block_profile_convergence}{Block profile convergence}
+proves convergence of the normalised extremal value for a fixed or
+sublinear number of blocks, without determining the coefficient.
+\end{itemize}
+
+The other pages we know of concern different hypotheses.
+\begin{itemize}
+\item The bounds (4)--(5) of
+\plasma{certificates_and_obstructions}{Certificates and obstructions},
+(15)--(16) of \plasma{forbidden_distances}{Forbidden distances}, and
+(8) and (12) of \plasma{coding_refinement}{Coding refinement} concern
+families whose $P_7$ is guaranteed by a distance condition.
+\item \plasma{fano_classification_extension}{Fano classification
+extension} classifies bad seven-tuples for $n<9k/5$. It states that it
+does not improve the unrestricted bound.
+\item \plasma{linear_relation_tests}{Linear relation tests} treats
+linear seven-row tests. It states that it proves no upper bound for
+$P_7$.
+\end{itemize}
+None of these gives a bound for complete coset families assumed only to
+have $P_7$.
+
+\step{Fon-Der-Flaass et al.} Theorem~1 of their 1999 paper (Discrete
+Math.\ 207, 277--284), as summarised in Plasma's source note, shows that
+the family $\HH^X$ with $n=7q+1$, $k=|X|=4q$ has $P_7$ for $q\ge10$ and
+$\tau=3q+1$. Proposition~\ref{parityfam} recovers $P_7$ for $q\ge18$
+from (15), and independently from the classification of Coding
+refinement (Section~\ref{sec:sharp}). It places the family inside
+Theorems~\ref{allN} and~\ref{main}.
+
+\step{Companion notes.} The note \emph{Anchored almost-cores and
+fractional covers under $P_7$} (22 December 2026) proves that
+$\binom{[7m+2]}{4m+1}$ satisfies $P_7$ for every $m\ge1$ (its
+Proposition (equality)); Remark~\ref{complete} uses this and nothing else
+from it. The note \emph{Two adaptive queries for seven-edge transversals}
+proves $\tau(\HH)\le\lceil787k/1000\rceil+3$ for every $P_7$ family with
+$n\le15k/8$. That bound holds for all families. Theorem~\ref{allN} is sharper, but
+holds only for coset families with (B) and $\rho\le k/13$.
+
+\section{Scope}\label{sec:scope}
+The following are \emph{not} claimed.
+\begin{itemize}
+\item No bound for arbitrary $P_7$ families. Neither asymptotic question
+of \problem{} is resolved, and the three-quarter question remains open
+for $n$ slightly above $7k/4$.
+\item No new exact value for all families. The bound of
+Theorem~\ref{allN} has non-trivial equality examples here for
+$k\equiv0,2\pmod4$, at $n=7k/4+1$ and $n=7k/4+1/2$, where the class
+bound already gives the same value for every family. For
+$k\equiv1,3\pmod4$ our examples attain it at $n=k+\ceil{(3k+2)/4}-1$, by
+the trivial bound. We do not classify equality cases.
+\item Where (iii) improves on the class bound, that is for
+$7k/4+c\le n\le7(k+\rho)/4+1/4$, we do not know whether it is attained.
+A family there needs $\rho\ge2$ (Proposition~\ref{rhoone}). The region
+does contain members of the class with $P_7$ from $\rho=3$ on, for
+instance $k=200$, $n=352$, $\rho=4$ (Remark~\ref{content}). But the
+known ones have $\tau$ far below $p$, and for $k\le3000$ families certified by (15)
+cannot attain $p$ there. For $\rho=2$ we know no member at all.
+\item Nothing about proper subfamilies of $\HH_s$: the construction uses
+that every $k$-set of syndrome $s$ is an edge. Nonlinear families are not
+covered, and neither are families that approach $3k/4$ near $n=7k/4$
+without being coset families.
+\item Nothing without (B) or with $\rho>k/13$. Remark~\ref{junk} shows
+that part (i) fails without a condition of the type (B). The constants
+$70$, $13$ and $11/5$ of Lemma~\ref{clean} are chosen for convenience and
+are not tight. Condition (S2) bounds $n$ from above only because the
+construction places all of $R$ inside $D$. For larger $\rho$, (iii) can
+be far from the truth, as the referee observed. If $g$ takes only the
+value $0$ and the unit vectors, and $s_i=1$, then every edge meets
+$g^{-1}(e_i)$. So $\tau\le|g^{-1}(e_i)|$, which is about $n/(\rho+1)$
+when the values are balanced.
+\item Part (ii) concerns T-certificates only. Other Fano
+configurations, for instance four known lines no three of which are
+concurrent, are not analysed. We also do not claim that every family
+covering at $q$ contains a T-certificate with $m_1+\nu\le e+O(1)$. For
+general families this is open.
+\item No formal verification. The computations of
+Section~\ref{sec:repro} are checks; the proofs do not depend on them.
+The independent check of $P_7$ in Section~\ref{sec:sharp} relies on the
+classification of Coding refinement, which we cite and do not re-prove.
+\end{itemize}
+
+\section{Reproduction}\label{sec:repro}
+The program \texttt{teorema\_l\_checks\_v4.py} uses only the standard
+library and exits with an error on failure. It does the following.
+\begin{itemize}
+\item It checks the Fano plane and the admissibility table.
+\item It builds the certificate of Proposition~\ref{construction} for
+seventeen coset families with $n$ from $179$ to $2200$, including odd
+$k$, unit-vector columns with $\rho$ up to $76$, the instance of
+Remark~\ref{gap}, and random columns with $d'(s)$ computed by
+breadth-first search. It verifies each certificate point by point (sizes,
+syndromes, admissibility, loads) and checks that every free load is at most
+the parameter $Q=\lceil(4k-n+d'+\varepsilon)/3\rceil$, with $m_1=d'$ and $\nu=0$.
+\item It confirms the bound $225$ and the value $782$ of
+Remark~\ref{gap}.
+\item It checks the size bookkeeping. Lemma~\ref{clean} and the
+feasibility of all sizes are checked on every integer tuple with
+$70\le k\le260$, and feasibility under (S0)--(S3) on $200\,000$ random
+tuples with $k\le5000$. The closing inequality of the proof of
+Theorem~\ref{main}(iii) is checked on all tuples with $k\le120$ and
+$e\le40$.
+\item It checks Lemmas~\ref{zero} and~\ref{short} exhaustively over all
+$w$-sets of small coset families, including covering cosets without a
+difference basis ($104$ cases), where Lemma~\ref{short}(ii) is not
+claimed. It checks
+Lemma~\ref{lower} on $3000$ random configurations, both the least total
+free load and, by an exact dynamic programme over labellings, the least
+maximum load.
+\item For $3\le k\le13$ it checks the threshold of Remark~\ref{complete}:
+$P_7$ at $n^*$ by the degree argument or, for $k=5,9,13$, by an
+exhaustive search over absence multisets that follows the strategy of
+the referee's verifier ($5\,619$, $205\,880$ and $2\,459\,286$ nodes; $k=13$
+only with \texttt{--full}); and failure at $n^*+1$ by the seven edges
+from the labelling behind the class bound, verified by brute force. When the room allows, it also
+builds a T-certificate closing at $n-k$, for $4\mid k$ through the
+refinement after Proposition~\ref{construction}. A positive control
+requires the search to find a bad seven-tuple in $\binom{[11]}6$.
+\item It checks the example of Remark~\ref{junk}.
+\item For the families of Proposition~\ref{parityfam} it computes $\tau$
+exactly by counting class profiles, checks $\rho$, $d'$, (B), (S0)--(S3),
+the range of Lemma~\ref{clean} and the arithmetic of (15) for
+$q=18,20,25$ and $m=17,20$, builds and verifies the certificate closing
+at $\tau$, and checks (S0)--(S3) and the value of $\tau$ along the whole
+families.
+\item It checks $M(n,k)\le\ceil{(3k+2)/4}$ of Corollary~\ref{finer} on
+all pairs with $2\le k\le300$ and $k\le n\le3k$, the referee's values for
+$k=72$, and the comparison with the class bound stated in Section~\ref{sec:known}.
+\item For Theorem~\ref{allN} it checks the three ranges of $n$. It checks
+$\mathrm{CB}(n)\le3n/7+8/7$, and that $n-\mathrm{CB}(n)$ is
+nondecreasing up to $n=10^5$. For $70\le k\le5000$ and $\rho\le k/13$ it
+checks (S0)--(S3) at the corners of the middle range. The conditions are
+linear in $n$ and $d$, so the corners suffice. It checks the hypotheses
+of Proposition~\ref{referee} just above that range. For $k\le300$ all
+of this is checked exhaustively in $n$ and $d$.
+\item For Remark~\ref{content} it checks the gain $3(\rho+1)/4$ and the
+two exceptional values of $n$ for $\rho=1$ ($k\le3000$).
+\item For Proposition~\ref{referee} it builds the seven edges on $138$
+coset families with $\rho\le5$ and $n$ from just above
+$7(k+\rho)/4+1/4$ to $2k+3$. It checks that they lie in $\HH_s$ and
+inside the sets $W_L$, and, by brute force over all pairs, that they
+have no transversal of size two.
+\item For Proposition~\ref{kthree} it builds the seven edges for
+$m=1,\dots,40$ and checks them in the same way.
+\item It runs the independent check of $P_7$ for
+Proposition~\ref{parityfam} described in Section~\ref{sec:sharp}. The
+reduction is checked against direct enumeration of labellings on $34$
+cases with $n\le15$. As a positive control, the witnesses found for
+Proposition~\ref{kthree} with $m=13,\dots,40$ are rebuilt as seven edges
+and checked by brute force.
+\item It tests Lemma~\ref{fano} with an arbitrary set $K$ of known lines on
+$1740$ random labellings of $29$ families with $P_7$ and known $\tau$.
+\item For Proposition~\ref{rhoone} it builds the labelling of the proof for
+every $k\le600$ with $k\equiv0,2\pmod4$, every $3\le|X|\le n-3$ and both
+$s$. That is $314\,100$ cases. It checks line by line that every $W_L$
+contains an edge. For $7020$ of them (all $|X|$ when $k\le80$, seven
+values of $|X|$ up to $k=300$) it builds the seven edges and checks that
+they have no transversal of size two.
+\item For Remark~\ref{content} it does the finite check of (b), and
+checks it again directly for $70\le k\le3000$. It verifies the example of
+(d), and checks that the bound of Corollary~\ref{finer} with
+$d>3(4n-7k)/7$ reaches $p$ only when $4n-7k\le4$.
+\end{itemize}
+Every block also runs deliberate alterations that must be rejected: a
+load cap one below the maximum, an altered syndrome, an altered fourth
+edge, an inadmissible label, a tuple outside (S3) and the constant $3k+1$
+in place of $3k+2$. The command
+\begin{center}\texttt{python3 -I -B teorema\_l\_checks\_v4.py}\end{center}
+runs in about twenty-five seconds with Python 3.14.7 and ends with
+\texttt{ALL CHECKS PASSED}. With \texttt{--full} it takes about a
+minute and a half. The full run is archived in\par\noindent 
+\texttt{teorema\_l\_checks\_v4\_full.out}. The numerical checks from
+version 4 are unchanged. They supplement the proofs.
+
+\section*{Contributions and AI use}\label{credit}
+Fernando Moreno Ruiz directed the project. Claude Code agents (Claude
+Opus 5.5) worked in separate roles. One proposed the construction of
+Proposition~\ref{construction}, refined its rounding to the parity term
+$\varepsilon$, and wrote this note and its checks. Another proved
+Lemmas~\ref{lower}--\ref{short}, re-implemented the construction
+without reading the first implementation, found the room problem of
+Remark~\ref{gap} together with the placement used here, and found the
+example of Remark~\ref{junk}. A third agent framed the question and
+proposed this write-up. An independent referee, a further agent that had
+not taken part, checked the first version line by line. It pointed out
+the parity families of Proposition~\ref{parityfam} and their role, the
+comparison with the class bound and with (4)--(5) of Certificates and
+obstructions, the bound of Corollary~\ref{finer} and its consequence for
+(15), and gaps in the checks. Its second report contributed
+Proposition~\ref{referee} and the facts collected in
+Remark~\ref{content}, the construction proving
+Proposition~\ref{kthree}, and the observations that the complete
+family separates the constants $1$ and $2$ in (iii) and that the
+computation after Corollary~\ref{finer} is that of Plasma's (16). It
+also asked for the independent checks added in version 3. Its third
+report pointed out the block-profile theorems of Plasma and their
+consequences for the novelty claim. It also gave the labelling behind
+Proposition~\ref{rhoone} and the example and sweep of
+Remark~\ref{content}(d). The reframing as Theorem~\ref{allN} was proposed
+by the coordinating agent. In preparing version 5, OpenAI Codex (GPT-6 family)
+and its agents rechecked the work, added the assumption $\rho\le k$
+in Proposition~\ref{referee}, clarified the scope of the load and equality
+statements, corrected the comparison with (8) and reran the checks.
+The hypothesis of Theorem~\ref{allN} already implies $\rho\le k$.
+No priority, human peer review or formal verification is claimed.
+\end{document}
