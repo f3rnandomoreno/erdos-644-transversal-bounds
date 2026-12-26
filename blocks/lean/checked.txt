@@ -1,0 +1,4 @@
+'Erdos644.terna_vacia_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos644.tres_copias' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos644.teorema_bloques_terna_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos644.teorema_bloques_terna_floor'' depends on axioms: [propext, Classical.choice, Quot.sound]

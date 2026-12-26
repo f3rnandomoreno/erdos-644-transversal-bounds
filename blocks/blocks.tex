@@ -1,0 +1,79 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=23mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,microtype}
+\definecolor{ink}{HTML}{182D47}\definecolor{teal}{HTML}{006862}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,pdftitle={Transversals from one permitted block profile},pdfauthor={Fernando Moreno Ruiz}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\makeatletter
+\def\@oddhead{\small\color{teal}\bfseries ERD\H OS 644 \quad / \quad PARTIAL RESULTS\hfil\mdseries\color{ink}Block profiles}
+\let\@evenhead\@oddhead
+\makeatother
+\setlength{\parindent}{1.2em}\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{2em}
+\begin{document}
+{\noindent\Large\bfseries\color{ink}Transversals from one permitted block profile\par}
+\smallskip
+{\noindent\small Fernando Moreno Ruiz\hfill 26 December 2026\par}
+\begin{abstract}
+Let membership in a $k$-uniform family depend only on the intersection sizes with $M$ blocks of sizes $c_j$. Suppose every seven or fewer edges admit a transversal of at most two points. We bound the transversal number by the larger of $\sum_j\lceil c_j/3\rceil$ and $\lfloor(3k+M)/4\rfloor+1$. The argument uses just one permitted profile. It gives the limiting extremal coefficient $3/4$ on at most $9k/4+o(k)$ vertices with a sublinear number of blocks, when the class includes the complete examples. The restriction on the ground set matters in the proof.
+\end{abstract}
+
+\section{Four replies to an empty triple}
+
+For a finite family $H$ of nonempty subsets of a finite set $V$, write $t=\tau(H)$ for its minimum transversal size. Assume $P_7$, meaning that any subfamily of at most seven edges has a transversal of at most two points. An edge may be used more than once in a list. Any set of fewer than $t$ vertices admits a reply, an edge of $H$ disjoint from it.
+
+\begin{lemma}\label{triple}
+If $A,B,C\in H$ have empty common intersection and $u=|A\cup B\cup C|$, then $t\le\lfloor u/2\rfloor+1$.
+\end{lemma}
+\begin{proof}
+Partition the union into $A\setminus C$, $C\setminus B$, $B\setminus A$ in that order. Indeed, any vertex in the union belongs to one or two of the edges, and each of the six patterns lies in exactly one part. Split part $j$ into $P_j,Q_j$ of sizes rounded up and down from half its size. Use four forbidden sets, each given by the union of a row in the table.
+\[
+\begin{array}{c|ccc}
+ &1&2&3\\\hline
+ 1&P_1&P_2&Q_3\\
+ 2&Q_1&P_2&P_3\\
+ 3&P_1&Q_2&P_3\\
+ 4&Q_1&Q_2&Q_3
+\end{array}
+\]
+Every row uses at most two upward roundings. Its integer size is therefore at most $\lfloor u/2\rfloor+1$. If $t$ exceeded this number we could take four replies. A pair meeting $A,B,C$ must have both points in the union, in different parts, since an entire part misses one edge. Any two columns display all four choices of halves. Thus both points lie in a common forbidden set and miss the corresponding reply. This contradicts $P_7$.
+\end{proof}
+
+\section{A single profile suffices}
+
+Partition $V$ into $M$ blocks $V_j$ of sizes $c_j$. The profile of $E$ has coordinates $|E\cap V_j|$. Assume $k\ge1$ and $H$ is $k$-uniform and contains every realization of every profile it admits. The collection of permitted profiles can have arbitrary gaps.
+
+\begin{theorem}\label{blocks}
+Under these assumptions,
+\[
+ t\le \max\left\{D,\left\lfloor\frac{3k+M}{4}\right\rfloor+1\right\},
+ \qquad D=\sum_{j=1}^M\left\lceil c_j/3\right\rceil .
+\]
+More precisely, if $t>D$, there is a permitted profile $q$ with $3q_j\le2c_j$ for every $j$. For any such profile the second term alone bounds $t$, with $M$ replaced by the number of odd coordinates of $q$.
+\end{theorem}
+\begin{proof}
+If $t>D$, forbid $\lceil c_j/3\rceil$ points in each block. A reply has a permitted profile satisfying $q_j\le\lfloor2c_j/3\rfloor$.
+
+Fix any permitted profile satisfying these inequalities. In block $j$ form three copies of a $q_j$-set with empty common intersection and union size $\lceil3q_j/2\rceil\le c_j$. For $q_j=2s$, use three disjoint groups of size $s$, one per pair of copies. Put each group into exactly its assigned pair. For $q_j=2s+1$, add one new point to copies one and two, and a different new point to copy three. The construction also works for $s=0$.
+
+Combine the copies by index across all blocks. The three resulting sets are edges because each realizes the chosen profile. They have empty common intersection and union size $(3k+o)/2$, where $o$ is the number of odd coordinates. Apply Lemma~\ref{triple} and use $o\le M$.
+\end{proof}
+
+\begin{corollary}
+Writing $n=|V|$, either $3t\le n+2M$ or $4t\le3k+M+4$. In particular, if $n\le9k/4+o(k)$ and $M=o(k)$, then $t\le3k/4+o(k)$.
+\end{corollary}
+\begin{proof}
+Use $3\lceil c_j/3\rceil\le c_j+2$ and Theorem~\ref{blocks}.
+\end{proof}
+
+For an extremal statement the two $o(k)$ bounds are taken uniformly over the class at each $k$. The coefficient is attained asymptotically even with one block. Take all $k$-sets on $n=\lceil7k/4\rceil-1$ vertices. Their transversal number is $n-k+1$. If seven edges had no covering pair, the sets of positions missed by individual vertices would be nonempty and pairwise intersecting. Any such set of size at most two would imply that some subfamily of at most two edges has empty intersection, impossible since $n<2k$. Hence $7(n-k)\ge3n$, contrary to $n<7k/4$.
+
+\section{What the hypotheses buy}
+The \href{https://github.com/plasma-ai/erdos/blob/3a9c2e48d1d96fb54e1bc157b6ad85f916a11cf1/wiki/research/erdos_644/block_profile_convergence.md}{profile convergence results of Plasma AI} treat a broader range of ground sizes. Here we obtain an explicit coefficient with a ground-size hypothesis. Our \href{https://github.com/f3rnandomoreno/erdos-644-transversal-bounds/tree/0cc39b34cff9faa2c625db486f8ab2245c98e39b/scores}{local-score bound} instead charges the size of the largest blocks used in rounding. The present argument allows large blocks and only counts their number in the second term. If $D$ is too large, the initial reply is no longer guaranteed. Without full profiles the three constructed sets need not be edges. Neither general question of \href{https://erdosproblemaday.com/problem/644}{Erd\H os 644} is settled.
+
+The accompanying Lean proofs cover Lemma~\ref{triple}, the three-copy construction with its union upper bound, the displayed maximum in Theorem~\ref{blocks} and the integer alternative. The odd-coordinate refinement and limiting argument are written deductions. Fernando Moreno Ruiz directed the project. Claude Code and OpenAI Codex agents developed the proofs and formalization. Codex prepared this article. We claim neither priority nor human peer review.
+\end{document}
+
