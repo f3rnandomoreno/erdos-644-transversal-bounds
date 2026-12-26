@@ -1,0 +1,242 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=27mm,bottom=28mm]{geometry}
+\usepackage{amsmath,amssymb,xcolor,hyperref}
+\definecolor{ink}{HTML}{15334B}
+\definecolor{teal}{HTML}{006862}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,pdfauthor={Fernando Moreno Ruiz},pdftitle={Local scores and linear tests for two-point transversals}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt}
+\setlength{\emergencystretch}{3em}
+\pagestyle{myheadings}
+\markright{\small\textcolor{ink}{Erdős 644\quad / \quad Partial results on local transversals}}
+\begin{document}
+\thispagestyle{plain}
+{\color{teal}\bfseries ERDŐS 644\quad / \quad PARTIAL RESULTS\hfill 26 DECEMBER 2026}
+\par\medskip
+{\LARGE\bfseries\color{ink}Local scores and linear tests for two-point transversals\par}
+\medskip
+{\large Fernando Moreno Ruiz}\par
+\smallskip
+\textcolor{teal}{\rule{\linewidth}{1pt}}\par
+We determine the leading coefficient for local score families for every fixed sample size, with a rounding cost controlled by the largest blocks. Random thinning obstructs a universal extraction argument. For linear tests on single vertices we also give a probability bound and a characterization using fractional covers. Neither the three-quarters conjecture for unrestricted families nor the general limit question is settled here.
+
+{\small\textbf{Contributions.} Fernando Moreno Ruiz directed the project. OpenAI Codex (GPT-6 family) and its agents developed and wrote the arguments and carried out independent AI checks. We make no claim of priority or human peer review.}
+
+\section{\textcolor{ink}{A fixed-sample limit for local-score families}}
+
+
+\subsection*{\textcolor{teal}{Statement}}
+
+For a fixed integer $r\ge3$, let $L=L(r)$ be the minimum of $\max_{a\in[r]}\Pr(a\in S)$ over probability laws on nonempty subsets of $[r]$ with pairwise intersecting support. Compactness gives a minimum. The uniform law on the three pairs of a three-element set shows that $0<L\le2/3$. This is the parameter studied by \href{https://arxiv.org/abs/2309.00213}{Hall, Horsley and Stinson}. Set $C=L/(1-L)$.
+
+Let $k$ be a positive integer and let $H$ be a finite family of nonempty sets of size at most $k$ on a finite ground set $V$. Write $P_r$ for the property that any subfamily of at most $r$ edges has a transversal of size at most two, and write $\tau(H)$ for the minimum size of a transversal of $H$. Suppose $H$ has $P_r$. Partition $V$ into blocks $V_i$. Each $X\subseteq V_i$ has a score $f_i(X)\in\mathbb R^d_{\ge0}$ with $f_i(\varnothing)=0$ and $d\ge1$. Suppose that there is a threshold vector $b$ such that, for every $U\subseteq V$,
+
+\[
+U\text{ contains an edge of }H\iff
+\exists X_i\subseteq U\cap V_i\quad \sum_i f_i(X_i)\ge b.
+\]
+
+All vector inequalities are coordinatewise. Let $B(t)$ be the sum of the sizes of the $t$ largest blocks, or of all blocks if there are fewer than $t$. If $V$ is nonempty, then
+
+\[
+\boxed{\tau(H)\le \lceil Ck\rceil+B(rd)-1.} \tag{1}
+\]
+
+The result also permits a finite menu of scores for each subset, with a single score chosen from the menu and with zero as the sole option for the empty subset. A nonempty subset may have an empty menu. Such a subset is excluded from all choices and maxima. Choices are separate for each block and position.
+
+If the complete families are allowed and $B(rd)=o(k)$ uniformly over the model, the normalized extremal value tends to $C$. Indeed, take all $k$-subsets of a set of size $n=\lceil k/(1-L)\rceil-1$. If $r$ edges, with repetitions allowed, have no transversal of size at most two, the omission sets of the vertices form a nonempty pairwise intersecting support. A uniformly random vertex gives each position omission probability $(n-k)/n<L$, contrary to the definition of $L$. The transversal number is $n-k+1=\lceil Ck\rceil$. Singleton blocks and one cardinality score represent this family. For $r=7$, the Fano plane gives $L(7)=3/7$ together with the lower bound of Hall, Kelly and Tian as stated in \href{https://arxiv.org/pdf/2309.00213\#page=2}{Hall, Horsley and Stinson, Theorem 1.1}, so $C=3/4$. Alternatively, a mask of size at most two forces some point to have probability at least $1/2$ by intersection. Otherwise the expected mask size is at least three, giving $L\ge 3/7$. The seven masks $123,145,167,246,257,347,356$ attain equality.
+
+\subsection*{\textcolor{teal}{Rounding after block deletions}}
+
+Let $A_i\subset\mathbb R^q_{\ge0}$ be finite and nonempty for $1\le i\le n$, and let $z\in\mathbb R^q$. Suppose that, for every weight vector $\lambda$ in the probability simplex $\Delta^{q-1}$ and every $J\subseteq[n]$ with $|J|\le q-1$,
+
+\[
+\sum_{i\notin J}\max_{x\in A_i}\lambda\cdot x\ge\lambda\cdot z. \tag{2}
+\]
+
+Then there are choices $x_i\in A_i$ with $\sum_i x_i\ge z$.
+
+\textbf{Proof.} Perturb the scalar values $\lambda\cdot x$ by independent constants $c_{ix}\in(-\epsilon,\epsilon)$ chosen generically. No point of the simplex can now give ties in $q$ different blocks. Indeed, for any fixed selection of one pair in each of $q$ blocks, the vector of their $q$ constant differences would have to belong to an affine image of a space of dimension at most $q-1$. There are finitely many selections and the map from the constants to these differences is surjective.
+
+Let $g_i$ be the gap between the largest and second-largest perturbed values in block $i$, and put $g_i=1$ for a singleton. By compactness, choose $0<\eta<1$ so that at most $q-1$ blocks have $g_i<\eta$ at any $\lambda$. Writing $x_i$ for a perturbed maximizer, the map
+
+\[
+y(\lambda)=\sum_i\min\{1,g_i(\lambda)/\eta\}\,x_i(\lambda)
+\]
+
+is continuous, since the contribution of a tied block vanishes at a tie. Use (2) outside the at most $q-1$ blocks with small gap, and nonnegativity in those blocks, to obtain $\lambda\cdot y\ge\lambda\cdot z-2n\epsilon$.
+
+There is a $\lambda$ with $y(\lambda)\ge z-2n\epsilon\mathbf1$. Otherwise the positive part of $z-2n\epsilon\mathbf1-y(\lambda)$, normalized to sum to one, is a continuous self-map of the simplex. At a Brouwer fixed point, every positive coordinate of $\lambda$ has a strict deficit, contradicting the preceding scalar inequality. The selected maximizers dominate $y$ coordinatewise. Letting $\epsilon$ tend to zero and taking a subsequence with the same choices completes the proof.
+
+The allowance of $q-1$ deletions is necessary in this general rounding lemma. For $q\ge2$, take $q-1$ blocks with options $0,e_1,\ldots,e_q$ and target $z=\mathbf1/q$. After at most $q-2$ deletions at least one block survives and (2) holds. Every integral selection nevertheless leaves a coordinate at zero.
+
+\subsection*{\textcolor{teal}{Proof of (1)}}
+
+Equalize all omission probabilities to $L$. If $p_a=\Pr(a\in S)$, add $a$ when it is absent with probability $(L-p_a)/(1-p_a)$. Enlargement preserves pairwise intersection of the support. Use this same law in every block.
+
+In block $i$ allow successively chosen disjoint sets $E_h\subseteq V_i$ and omission masks $S_h$ from the support. Position $a$ receives the first $E_h$ for which $a\notin S_h$. A position with no such choice receives the empty set. It suffices to use finite sequences of nonempty choices, with empty choices possibly interspersed. Let $A_i$ be the finite set of resulting arrays of $r$ score vectors, of dimension $q=rd$. Each used vertex is absent at least in the positions indicated by its own mask. Any two used vertices, even in different blocks, are jointly absent in some position. Unused vertices are always absent. Thus choices with sum dominating $z=(b,\ldots,b)$ give $r$ edges with no transversal of size at most two, contradicting $P_r$.
+
+Suppose $\tau\ge\lceil Ck\rceil+B(q)$. To prove (2), delete any $q-1$ or fewer blocks and take any nonnegative weights $\lambda=(\lambda_1,\ldots,\lambda_r)$, where $\lambda_a\in\mathbb R^d_{\ge0}$. Let $R$ be the number of deleted vertices, $m$ the largest remaining block size, $T=\tau-1-R$, and $w=\sum_a\lambda_a$. Some blocks remain since $\tau\le|V|$. We have $T-m+1\ge Ck$. Deleting at most $T$ additional points leaves an edge, hence a choice of sets with total size at most $k$ and total score at least $b$.
+
+Following \href{https://itsdavis.com/solved-conjectures/results/erdos-local-transversals/fixed-seven/\#choosing-a-common-price}{Davis and Codex's common-price argument}, write $A_i(X)$ for the menu of a subset $X$ (a singleton in the original model). In the remaining blocks put $u_i(X)=\max_{v\in A_i(X)}w\cdot v$ for available subsets. Define
+
+\[
+D_i(p)=\min_{Y\subseteq V_i}
+ \left[p|Y|+\max_{X\subseteq V_i\setminus Y}
+ \big(u_i(X)-Cp|X|\big)\right],\qquad p\ge0.
+\]
+
+There is a common $p$ with $\sum_i D_i(p)\ge w\cdot b$. If at $p=0$ some minimizing tuple deletes at most $T$ points, use a surviving edge. Otherwise take the first price where such a tuple exists. The functions are continuous and piecewise linear, the option sets are finite, and at sufficiently large prices only the empty deletion minimizes. At the first price there is also a minimizing tuple that deletes more than $T$ points, by taking a limit from below. Change one block at a time between the two minimizing tuples. When the total crosses $T$ it attains some $s\in[T-m+1,T]$. A surviving edge gives $\sum_i D_i(p)\ge ps+w\cdot b-Cpk\ge w\cdot b$.
+
+In each remaining block choose $E_h$ that maximizes the inner term after deleting all earlier choices. If the empty set maximizes, use it thereafter. With $e_h=|E_h|$,
+
+\[
+u_i(E_h)\ge D_i(p)+Cp e_h-p\sum_{j<h}e_j.
+\]
+
+Draw masks independently from the equalized law. For each position $a$, its first choice has probabilities $\alpha_h=(1-L)L^{h-1}$. The expected weighted score in block $i$ is
+
+\[
+\sum_{h\ge1}\alpha_h u_i(E_h)
+\ge D_i(p)+p\sum_{j\ge1}e_j\left(C\alpha_j-\sum_{h>j}\alpha_h\right)=D_i(p),
+\]
+
+since $C\alpha_j=L^j$. The sequence of sizes has finite support. No independence between different positions is required. With menus, maximize $w\cdot x$ over the available vectors for each chosen set, fixing a maximizing vector before the masks are drawn. Summing the maxima over the remaining blocks establishes (2). The rounding lemma gives the contradiction.
+
+\subsection*{\textcolor{teal}{Scope}}
+
+At seven positions, the reserve in the earlier \href{https://itsdavis.com/solved-conjectures/results/erdos-local-transversals/fixed-seven/}{local-score theorem of Cinna Davis and OpenAI Codex} is $B(7d\lceil7d/4\rceil+1)$. The geometric omission law handles every fixed $r$, and the rounding above gives $B(rd)$ with the integer adjustment in (1). For example, bounded blocks and $d=\lfloor k^{2/3}\rfloor$ are allowed. Deleting $s$ vertices and restricting to edges avoiding them adds at most $s$ to the upper bound when the remaining family has the required representation.
+
+A representation with $B(rd)=o(k)$ cannot describe a family with fixed positive linear excess over $Ck$. The canonical description by singleton blocks uses one coordinate for each minimal transversal, testing that the chosen set meets it. This works because an edge-free set has a transversal as its complement. The number of coordinates in this description can be exponential. The result neither assumes nor establishes the existence of a low-cost representation for arbitrary extremal families. See also the \href{https://itsdavis.com/solved-conjectures/results/erdos-local-transversals/growing/}{large-sample theorem} and \href{https://erdosproblems.ai/wiki/research/erdos_644/block_profile_convergence}{block-profile convergence} for distinct restricted regimes.
+\clearpage
+\section{\textcolor{ink}{An obstruction to extracting local-score subfamilies}}
+
+
+\subsection*{\textcolor{teal}{Statement}}
+
+Fix $0<\varepsilon,\delta<1/4$. There is $c=c(\varepsilon,\delta)>0$ such that, for every sufficiently large integer $k$, there is a $k$-uniform family $H$ on $n=\lceil7k/4\rceil-1$ points with $P_7$ and $\tau(H)\ge(3/4-\varepsilon)k$ with the following property.
+
+Every subfamily $G\subseteq H$ with $\tau(G)\ge\delta k$ that admits the local-score representation in the local-score theorem has $B(d)>ck$. Here $B(d)$ is the total size of the $d$ largest nonempty blocks. Finite menus of arbitrary cardinality are permitted for each subset of each block, with nonnegative vectors of dimension $d$ and only the zero option for the empty set. An unused point may be included in a singleton block.
+
+The statement survives taking an edge-critical subfamily of $H$ that preserves $\tau(H)$. The construction establishes an obstruction to universal extraction. Its complete superfamily also has $P_7$ and a one-score representation. The construction approaches the coefficient $3/4$ from below.
+
+\subsection*{\textcolor{teal}{Random thinning}}
+
+Use base-two logarithms throughout. Any seven $k$-sets on $n$ points have a two-point transversal. Since $7k>4n$, a vertex meets at least five of the edges, and any remaining two edges intersect because $n<2k$. This gives $P_7$ for every subfamily.
+
+Set $g(x)=(1+x)\log(1+x)-x\log x$. For fixed $x>0$, Stirling's formula gives $2^{(g(x)+o(1))k}$ subsets of size $k$ in a set of size $\lfloor(1+x)k\rfloor$. Choose $0<b<g(\varepsilon/2)$ and retain each $k$-set independently with probability $2^{-bk}$. With probability tending to one, every $\lfloor(1+\varepsilon/2)k\rfloor$-set contains a retained edge. For a fixed set the probability of failure is at most $\exp(-2^{(g(\varepsilon/2)-b+o(1))k})$, and there are at most $2^n$ sets to test. Hence $\tau(H)\ge n-\lfloor(1+\varepsilon/2)k\rfloor+1\ge(3/4-\varepsilon)k$.
+
+Choose $0<\gamma<1/4$ so that $g(\gamma)<\min(b/2,\delta/32)$. With probability tending to one, a fixed $\lfloor(1+\gamma)k\rfloor$-set contains no retained edge, since the expected number is $2^{(g(\gamma)-b+o(1))k}$. Its complement gives the strict upper bound $\tau(H)<3k/4$ for large $k$. From a hypothetical $G$ with $B(d)\le ck$ we construct a collection $\mathcal F$ with a short description and these properties.
+
+\textbf{1.} Each member has between $k$ and $\lfloor(1+\gamma)k\rfloor$ points.
+\textbf{2.} Each member contains an edge of $H$.
+\textbf{3.} For each $D$ with $|D|\le\lfloor\delta k/4\rfloor$, some member is disjoint from $D$.
+
+\subsection*{\textcolor{teal}{Compressing the score menus}}
+
+Take $c\le\min(\delta/16,\gamma/4)$. Drop coordinates with nonpositive threshold, normalize the positive thresholds to one, and cap each normalized entry at one. Nonnegativity preserves the representation under these changes. The remaining dimension, still denoted by $d$, is positive since the empty set contains no edge. The new $B(d)$ and each individual block size are at most $ck$. Put $\rho=\delta/8$, $\theta=\gamma/4$ and $\eta=\theta\rho/8$.
+
+For a nonempty menu $A$, put $K=\operatorname{conv}(A\cup(-A))$. In its span, $K$ is the unit ball of a norm, unless $A=\{0\}$, which can be kept as is. There is an $\eta$-net of $A$ in this norm consisting of at most $(1+2/\eta)^d$ points of $A$. Take a maximal separated set and compare disjoint balls of radius $\eta/2$ with the ball of radius $1+\eta/2$. Round each retained coordinate down to a multiple of $\eta/n$. The rounded vector is dominated by the original it represents. Empty menus stay empty.
+
+For $z\ge0$ whose coordinates sum to one, the compressed maximum of $z\cdot x$ is at least
+
+\[
+(1-\eta)\max_{x\in A}z\cdot x-\eta/n.
+\]
+
+The dual norm of $z$ on the span is the original maximum by nonnegativity, and rounding costs at most $\eta/n$ after taking the scalar product. The same lower estimate applies to a maximum over the permitted subsets of a whole block, including the empty subset.
+
+Let $\mathcal F$ consist of all unions of local choices with total size at most $\lfloor(1+\gamma)k\rfloor$ and total compressed score at least one in every coordinate. Downward rounding and the representation of $G$ imply that each union contains an edge of $G$. This establishes properties 1 and 2.
+
+\subsection*{\textcolor{teal}{Preserving avoidance with the size bound}}
+
+Fix $D$ as in property 3 and prohibit its points. Add a nonnegative coordinate $|V_i|-|X|$ to each option on $X\subseteq V_i\setminus D$. Apply the rounding lemma in dimension $d+1$ to the target $(1,\ldots,1,n-(1+\gamma)k)$. Delete any at most $d$ blocks of total size $R\le ck$. If weights on the first $d$ coordinates all vanish, the empty choices meet the scalar requirement. Otherwise normalize those weights to a vector $z$ of sum one. We exhibit two choices on the remaining blocks.
+
+\textbf{First choice.} Since $|D|+R<\delta k$, an edge of $G$ avoids $D$ and the deleted blocks. Its representation provides total original scalar score at least one at point cost at most $k$. Keeping the chosen subsets and maximizing within their compressed menus gives scalar score at least $1-2\eta$. The additional coordinate has sum at least $n-R-k$.
+
+\textbf{Second choice.} In each remaining block let $h_i$ be the original maximum scalar score among choices avoiding $D$, and put $S=\sum_i h_i$. Order these blocks by decreasing $h_i/|V_i|$. The first prefix of total size at least $\delta k/4$ has size at most $\delta k/4+ck$. Its maxima sum to at least $\rho S$, from the weighted average and $n-R\le2k$. There is still an edge after prohibiting that prefix, since the total prohibited size is at most $\delta k/2+2ck<\delta k$. Thus $(1-\rho)S\ge1$. Maximizing over the compressed choices gives scalar score at least
+
+\[
+(1-\eta)S-\eta\ge(1-\eta)/(1-\rho)-\eta\ge1+\rho/2.
+\]
+
+Here $\eta\le\rho/8$ and $0<\rho<1/2$. The added coordinate is nonnegative.
+
+Mix the second choice with weight $\theta$ and the first with weight $1-\theta$. The scalar score is at least $1-2\eta+\theta\rho/2\ge1$. The size-saving coordinate is at least $(1-\theta)(n-R-k)\ge n-(1+\gamma)k$, using $R\le\gamma k/4$, $n\le2k$, and $\theta=\gamma/4$. For any nonnegative weight on the last coordinate the scalar maximum dominates the mixture. The rounding lemma gives actual simultaneous choices. Their union avoids $D$ and lies in $\mathcal F$, giving property 3.
+
+\subsection*{\textcolor{teal}{Counting the compressed descriptions}}
+
+Fix a collection satisfying properties 1 and 3. For $D$ uniformly random of size $\lfloor\delta k/4\rfloor$, a member avoids $D$ with probability at most $(1-k/n)^{\lfloor\delta k/4\rfloor}\le 2^{-\lfloor\delta k/4\rfloor}$. Hence $|\mathcal F|\ge 2^{\lfloor\delta k/4\rfloor}$.
+
+Each member contains at most $2^{(g(\gamma)+o(1))k}$ candidate $k$-sets. A fixed $k$-set also has at most
+
+\[
+\sum_{j\le\gamma k}\binom{n-k}{j}\le 2^{(g(\gamma)+o(1))k}
+\]
+
+supersets of the allowed sizes, using $n-k\le k$ and binary entropy $H_2(\gamma)\le g(\gamma)$. Greedily deleting all conflicts after each choice yields at least $2^{(\delta/4-2g(\gamma)-o(1))k}$ members with disjoint lists of candidate $k$-sets. In particular there are at least $2^{\delta k/8}$ such members for large $k$. Each meets property 2 with probability at most $2^{(g(\gamma)-b+o(1))k}$, independently over these members. Thus the probability that the fixed collection satisfies property 2 is at most $2^{-2^{\delta k/8}}$.
+
+A labeled partition takes $O(n\log n)$ bits. There are at most $n2^{ck}$ menus, each with at most $(1+2/\eta)^{ck}$ retained vectors with at most $ck$ entries of $O(\log(n/\eta))$ bits each. Use fixed-length lists with a presence indicator. The description determines $\mathcal F$. Choose $c$ small enough that $c(1+\log(1+2/\eta))<\delta/16$. For large $k$ the total description length is less than $2^{\delta k/16}$. The union bound over all descriptions shows that with probability tending to one none satisfies properties 1 through 3. Combining this with the initial thinning estimate proves the statement.
+
+\subsection*{\textcolor{teal}{Scope}}
+
+The result permits menus of arbitrarily many local scores. It fixes $\varepsilon$ before choosing $c$ and gives no uniform claim as $\varepsilon$ tends to zero. A reduction that enlarges a family while preserving $P_7$, or one that uses a fixed positive excess above $3k/4$, is outside the obstruction.
+\clearpage
+\section{\textcolor{ink}{Linear tests and fractional covers after deletions}}
+
+
+\subsection*{\textcolor{teal}{A bound for many linear tests}}
+
+Let $H$ be a nonempty finite $k$-uniform family, $k\ge1$, with transversal number $\ell+1$. Choose a random subset $U$ by retaining each vertex independently with probability $p\in(0,1)$. For nonnegative vertex weights $w$, let $b(w)=\min_{E\in H}w(E)$. A strict inequality $w(U)<b(w)$ certifies that $U$ contains no edge. Define $M_p(H)$ as the maximum probability of this event over $w$. Only finitely many events are possible.
+
+\textbf{Proposition.} If $\ell>k(1-p)/p$, then $M_p(H)\le e^{-I}$, where
+
+\[
+I=k\log\frac{k}{p(k+\ell)}+\ell\log\frac{\ell}{(1-p)(k+\ell)}.
+\]
+
+Here logarithms are natural. Suppose $b(w)>0$, since otherwise the event is empty. Sort weights in decreasing order. An edge avoids the first $\ell$ points, so there are at least $k+\ell$ points and the next $k$ weights sum to at least $b(w)$. Discard the tail beyond this list, cap the first $\ell$ at the next weight $a>0$ and divide by $a$. This gives $\ell$ ones followed by $k$ numbers in $[0,1]$ summing to $s\le k$. The event implies that the selected sum $Y$ after this operation is less than $s$.
+
+For $\lambda>0$ put $A=1-p+p e^{-\lambda}$. By convexity, $\log(1-p+p e^{-\lambda u})\le u\log A$ on $[0,1]$. Independence and Markov's inequality give
+
+\[
+\Pr(Y<s)\le e^{\lambda s}A^{\ell+s}\le e^{\lambda k}A^{\ell+k}.
+\]
+
+The last step uses $e^\lambda A\ge1$. Take $\lambda=\log(p\ell/((1-p)k))$ to obtain the proposition.
+
+For fixed $r\ge3$ use $p=1-L(r)$ from the local-score theorem. Assign an independent omission mask to every vertex using the equalized law. For each of the $r$ positions, vertices allowed there have the law of $U$. Every pair of vertices is jointly omitted somewhere. If $P_r$ holds, at least one position contains no edge. Thus $U$ is edge-free with probability at least $1/r$.
+
+Suppose containment of an edge is characterized by the conjunction of $d$ nonnegative linear threshold inequalities on vertex indicators. Each threshold is at most the corresponding $b(w)$. A union bound gives $1/r\le d M_p(H)$. Consequently $I\le\log(rd)$ in the range of the proposition. For $\ell/k\ge(1-p)/p+\varepsilon$ with fixed $\varepsilon>0$, $I/k$ is bounded away from zero. It vanishes at the boundary $(1-p)/p$ and its derivative at $x=\ell/k$ is $\log(x/((1-p)(1+x)))>0$ above that boundary. Hence $\log d=o(k)$ uniformly gives the sharp limiting coefficient $L(r)/(1-L(r))$ in this class when the complete examples are included. In particular at seven the coefficient is $3/4$.
+
+\subsection*{\textcolor{teal}{What detection by one test means}}
+
+For a sequence of finite nonempty families of nonempty edges of size \textbf{at most} $k$, as $k\to\infty$ and for fixed $0<p<1$, the following are equivalent.
+
+\textbf{1.} $M_p(H)\ge\exp(-o(k))$.
+\textbf{2.} There are sets $D$ of $o(k)$ vertices such that the edges avoiding $D$ have a fractional cover of total weight at most $1/p+o(1)$.
+
+A fractional cover is a nonnegative weighting giving each edge weight at least one. The empty family has cover weight zero. This equivalence does not need the local transversal hypothesis.
+
+\textbf{Necessity.} Otherwise along a subsequence some $\delta>0$ exists such that after deleting at most $\delta k$ vertices every residual family has fractional cover number greater than $z=1/p+\delta$. This follows by minimizing the maximum of $|D|/k$ and the positive part of the excess of the residual cover number over $1/p$.
+
+For any test of positive threshold, normalize its minimum edge weight to one. Cap each weight at $a=z/\lfloor\delta k\rfloor$. The capped total $W$ is at least $z$. Indeed, either at least $\lfloor\delta k\rfloor$ entries were cut or, after deleting the cut vertices, the remaining weights cover the residual edges. Detection implies a capped sum below one. Applying the same convexity bound after division by $a$ gives probability at most
+
+\[
+\exp\big((\lambda+W\log(1-p+p e^{-\lambda}))/a\big).
+\]
+
+Replace $W$ by $z$ to increase the bound weakly. The numerator is zero at $\lambda=0$ and its derivative there is $-p\delta$. A fixed positive $\lambda$ thus gives an exponentially small bound, a contradiction.
+
+\textbf{Sufficiency.} If the residual family is empty, the indicator of $D$ detects the event that $U$ misses $D$, of probability $(1-p)^{|D|}$. Otherwise take a residual cover of weight at most $1/p+\eta$, where $\eta\to0$ and $\eta\ge k^{-1/3}$. Off $D$ discard entries below $\eta/k$ and divide those retained by $1-\eta$. Each edge lost at most $\eta$ before division. The new cover has weight at most $1/p+C_0\eta$ for a fixed constant $C_0$ and support $S$ of size $O(k/\eta)$. Give each point of $D$ weight one, so the resulting threshold is at least one.
+
+Condition on $U$ missing $D$. On $S$, compare inclusion probability $p$ with $q=p-A_0\eta$, where $A_0$ is fixed large enough that $q(1/p+C_0\eta)\le1-\eta$ for large $k$. Under $q$, Markov's inequality gives probability at least $\eta$ of weight below one. The likelihood ratio $Z$ of the $q$-law to the $p$-law satisfies
+
+\[
+\mathbb E_p Z^2=\left(1+\frac{(p-q)^2}{p(1-p)}\right)^{|S|}\le \exp(O(k\eta)).
+\]
+
+Cauchy--Schwarz gives probability under $p$ at least $\eta^2\exp(-O(k\eta))$. Multiplication by $(1-p)^{|D|}$ proves the assertion.
+
+Without $P_r$, even a large mass of edge-free sets does not guarantee such a test. For $k$ disjoint edges of size $k$, the edge-free mass is $(1-p^k)^k\to1$, while deleting $o(k)$ vertices leaves at least $k-o(k)$ disjoint edges, ruling out condition 2. Neither result proves the conjecture for unrestricted families.
+\end{document}

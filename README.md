@@ -12,6 +12,12 @@ Let $P_r$ mean that every subfamily of at most $r$ edges of a $k$-uniform hyperg
 
 These three bounds allow infinite families. If the test is only on exactly $r$ distinct edges, take the maximum of the bound and $r-1$. The papers leave open the conjecture $f(k,7)=(3/4+o(1))k$ and the general existence of the limits for fixed $r$. See [problem 644](https://erdosproblemaday.com/problem/644) and [Thomas Bloom's entry](https://www.erdosproblems.com/644).
 
+## Local scores and linear tests · 26 December 2026
+
+[Paper](scores/scores.pdf) · [Proofs and sources](scores/README.md)
+
+For fixed sample size $r$, we obtain a sharp limiting coefficient for local score families under a uniform sublinear block cost. We also give an obstruction to extracting such subfamilies near the seven-edge threshold from below, and a separate bound for many linear tests. These are restricted results. Neither question is settled for arbitrary families.
+
 ## Review notes for the three original submissions
 
 **22 December 2026** · [Four-page supplement](review-2026-12-22/review.pdf) · [Sources and exact checks](review-2026-12-22/README.md) · [Guide to the remaining proof steps](review-2026-12-22/CHECKPOINTS.md)
