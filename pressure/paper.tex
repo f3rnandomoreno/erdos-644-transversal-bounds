@@ -1,0 +1,130 @@
+\input{style}
+\newcommand{\shorttitle}{Six positions and four rows}
+\begin{document}
+\titleblock{Six positions and pressure on four rows}{Let $\HH$ be $k$-uniform with $\tau(\HH)>T$ for an integer $T$ satisfying $3k\le4T\le4k$. Among six-row lists of maximum degree at most four, allowing repetitions, minimize the number $q$ of degree-four points. Together with the degree-two points in transversal pairs, they number at most $3(k-T)$. For $q>0$, set $\lambda=4T-3k$ and $\rho=3(k-T)-q$. Every minimum has at least $k+\lambda+\rho/3$ degree-three points. Keeping the degree-four set and active positions fixed, one can attain at least $k+\lambda+\rho/2$. We also bound the union of four rows sharing at most $q$ points. Only the reduction to live traces requires the seven-edge property.}
+
+\heading{1\quad The minimum and the estimates}
+Let $\HH$ be a family of $k$-element sets (rows), $k\ge1$, on any ground set. Assume for an integer $T$ that
+\[
+ 3k\le4T\le4k,\qquad \tau(\HH)>T,\qquad d=k-T,\quad\lambda=4T-3k .
+\]
+Thus every set of at most $T$ points, called a veto, has a disjoint row in $\HH$, called a reply. A transversal meets every row and $\tau$ is its minimum size, taken as infinite if no finite one exists. Lists allow repetitions. Degrees count positions.
+
+Call a list of six rows admissible if all degrees are at most four. In an admissible list $R$ let $Q,D$ be the sets of points of degrees four and three. Minimize $|Q|$ globally over admissible lists, writing $q$ for the minimum. A position meeting $Q$ is active. A point is live if it belongs to a pair meeting every position. We call points of degrees two, three and four doubles, triples and quadruples, respectively. Write $B$ for the live points of degree two and $V=Q\cup B$.
+
+\lead{Theorem 1.} A minimum exists and every minimum satisfies
+\[
+ |V|\le3d.\tag{1}
+\]
+Put $\rho=3d-q$ and $t=T-q=\lambda+\rho$. If $q>0$, then
+\[
+ |D|\ge k+\lambda+\rho/3,\qquad |D'|\ge k+\lambda+\rho/2 .\tag{2}
+\]
+The first bound holds for every minimum. In the second, $D'$ is the triple set of some minimum with the same $Q$ and active positions as the given one.
+
+\lead{Theorem 2.} Suppose $q>0$. For any four rows let $s,h,m$ count points of degrees four, three and two in those rows alone. Write $u$ for their union size. Then
+\[
+\begin{array}{lll}
+ s=q & 4h+2m\ge7T-3k-3q, & u\le k+T+3\rho/2,\\
+ s<q & & u\le k+T+\rho .
+\end{array}\tag{3}
+\]
+Round lower bounds up and upper bounds down. If a minimum has exactly four active positions, those four give $s=q$. No general existence of such a quartet is assumed.
+
+\next{2\quad Charging the active positions}
+Take any row and split it into parts of sizes differing by at most one. A reply to each part exists since $\lceil k/2\rceil\le T$. These three rows have empty common intersection. Duplicating the list gives an admissible six. Well-ordering gives the minimum even when $\HH$ is infinite.
+
+Fix a minimum $R$. Write $I$ for its active positions, $a=|I|$ and $S=Q\cup D$. For $i\in I$,
+\[
+ |S\sm R_i|\ge T .\tag{4}
+\]
+Otherwise veto this difference and one point of $Q\cap R_i$. Replace just position $i$ by a reply. Old points of degree at least three cannot increase in degree, all others reach at most three, and the marked point drops out of $Q$. This contradicts minimality.
+
+\lead{Joint cost.} If $q=0$, a double cannot have a partner and (1) follows. Otherwise $4\le a\le6$. For a point $x$ of the union let $r$ be its degree, $r_0$ its inactive degree and $j=a-r+r_0$ the number of active positions missing it. Then
+\[
+ 3j\,{\bf1}_{S}(x)+a\,{\bf1}_{V}(x)
+       \le (a-3)r+3r_0 .\tag{5}
+\]
+For $r=3,4$ this is equality. A live double needs a partner on exactly the four complementary positions. Thus the double occurs in every inactive position, so the right side is $2(a-3)+3(6-a)=12-a\ge a$. The remaining points have zero left side. Summing and using (4) gives
+\[
+ 3aT+a|V|\le (a-3)6k+3(6-a)k=3ak .
+\]
+In particular $\rho\ge0$ and $q\le3d\le T$.
+
+\lead{Missing triples.} Assume $q>0$ through Section 5. Put $P_j=D\sm R_j$, $p_j=|P_j|$ for each inactive $j$, and $\delta=\sum_{j\notin I}p_j$. Summing (4) directly gives
+\[
+ aT+\delta\le (a-4)q+3|D|,\qquad
+ \delta\ge(6-a)(|D|-k).\tag{6}
+\]
+Indeed each quadruple is missed by $a-4$ active positions, and each triple is missed three times in all. Substituting $T=3d+\lambda$, $k=4d+\lambda$ and $q=3d-\rho$ gives
+\[
+\begin{array}{c|ccc}
+ a &4&5&6\\ \hline
+ \text{lower bound on }|D|-k & \lambda & \lambda+\rho/2 & \lambda+2\rho/3 .
+\end{array}
+\]
+Only the first column needs improvement. It is also the only case in which the two assertions of (2) may require different lists.
+
+\next{3\quad Replacing an inactive row}
+Suppose $a=4$ and let $i,j$ be the inactive positions. Set $U=R_i$, $P=P_j$, $p=|P|$. We first prove
+\[
+ 2p\ge t+\lambda .\tag{7}
+\]
+If $p>t$ this follows from $t\ge\lambda$. Otherwise veto $Q\cup P$ and complete the veto to $T$ points using $U$, which has size $k\ge T$. A reply $F$ can replace $R_j$. All old quadruples remain, since $j$ was inactive. New quadruples could only come from $P$, which was vetoed. The new list is minimal with unchanged $Q$ and active positions.
+
+Let $D'$ be its triple set and $\delta'$ its sum of missing triples as in (6). Outside $F$ the new triples are exactly $P$. Indeed a point losing a position could become a triple only from a quadruple on $j$. Since $Q$ misses $U$, the veto uses $T-q-p+|P\cap U|$ points of $U$. Hence
+\[
+ |F\cap U|\le k+q+p-|P\cap U|-T,\qquad
+ D'\cap U\subseteq(P\cap U)\cup(F\cap U).
+\]
+Using $\delta'=p+|D'\sm U|$ and then (6) in this same list gives
+\[
+ |D'|+T\le k+q+\delta',\qquad 4T+\delta'\le3|D'|.
+\]
+Consequently $2|D'|\ge5T-k-q=2k+2\lambda+\rho$. Since $|D'|\le k+p$, this proves (7).
+
+Reverse $i,j$ to obtain the other instance of (7). The replies may differ. In the original list $\delta\ge t+\lambda$, so $3|D|\ge4T+t+\lambda=3k+3\lambda+\rho$. If $p\le t$ the replacement above already gives the second bound of (2). If $p>t$, then $\delta\ge t+(t+\lambda)/2$ by (7) for the other position, giving the second bound in the original list by (6). This proves Theorem 1. We do not claim that replacement preserves a secondary minimum of the number of transversal pairs.
+
+\heading{4\quad Four rows with exactly $q$ common points}
+Write $K,N,M$ for the degree-four, degree-three and degree-two classes on these four rows. Thus $|K|=q$. Here $h=|N|$ and $m=|M|$. We need $2h+m\ge(3t+\lambda)/2$. If $2h+m>2t$ this follows from $t\ge\lambda$. Otherwise $h\le t$. Veto $K\cup N$ and as many points of $M$ as fit. The reply $F$ has
+\[
+ |F\cap M|\le\max(0,m-t+h)\le t-h .
+\]
+Now veto $K\cup N$ and $t-h$ points of $F$ including $F\cap M$. A reply $G$ satisfies both $F\cap G\cap M=\varnothing$ and $|F\cap G|\le k-t+h$.
+
+\next{5\quad Counting in a single extension}
+The six rows just constructed have maximum degree four and quadruple set exactly $K$. Thus they form a minimum and only the last two positions are inactive. Let $D_*$ and $\delta_*$ refer to this extension. All points of $N$ are triples missing both replies. Any triple outside $N\cup M$ lies in both replies. With $z=|F\cap G|$ this gives
+\[
+ |D_*|\le h+m+z,\qquad \delta_*\ge |D_*|+h-z.
+\]
+By (6), $4T\le3|D_*|-\delta_*\le h+2m+3z$. Substitution of $z\le k-t+h$ proves the pressure inequality in (3). Counting incidences gives $u=4k-3q-2h-m$, hence $2u\le11k-7T-3q$ as asserted. Switching to a different minimum in (2) would lose control of $z$.
+
+\lead{Smaller intersection.} Let instead $K\subseteq Y\subseteq X$ be the cumulative levels of degrees at least four, three and two, of sizes $s,y,x$ with $s<q$. Then $u+s+y+x=4k$. Suppose $s+y+x<2T+q$. Veto in order $K$, $Y\sm K$, $X\sm Y$ until the budget or the sets run out. The reply $F$ misses $K$ and satisfies
+\[
+ |F\cap Y|\le(y-T)_+,\qquad |F\cap X|\le(x-T)_+,
+ \qquad b_+=\max(b,0).
+\]
+The new levels of degrees at least four and three are $J=K\cup(Y\cap F)$ and $S=Y\cup(X\cap F)$. Put $j=|J|$. If $y\le T$, $j=s<q$. Otherwise $2y+s\le x+y+s<2T+q$ implies $j\le s+y-T<(s+q)/2<q$.
+Also
+\[
+ j+|S|=s+y+|X\cap F|<T+q .
+\]
+For $x>T$ use the assumed strict inequality, and for $x\le T$ use $s<q$ and $y\le T$. Veto $J$ first, then as much of $S\sm J$ as possible. The sixth row gives maximum degree four and at most $j+(|S|-T)_+<q$ quadruples, a contradiction. This proves Theorem 2.
+
+\heading{6\quad Where the seven-edge property enters}
+We now allow $q=0$ again. Assume $P_7$, meaning every subfamily of at most seven rows has a transversal of at most two points. For a fixed minimum let $L_0$ consist of the live triples occurring in at least one row disjoint from $V$. Append any such row $F$ to the six positions. A covering pair has an endpoint in $F$. Its degree on the six is at least two, since the partner covers at most four positions. Degrees two and four would put the endpoint in $V$. Thus $F$ meets $L_0$.
+
+\next{7\quad Consequences and comparison}
+Since $V\cup L_0$ meets every row, $T<|V|+|L_0|$ and $|L_0|\ge\lambda+1$. For every $W$ with $|V\cup W|\le T$ a reply avoids the union and still meets $L_0$. To contradict resistance it would suffice to hit all traces $F\cap L_0$ for $F\cap V=\varnothing$ with a single $W\subseteq L_0$ of size at most $T-|V|$. A count of all triples gives no such set.
+
+The upper direction of Erd\H os 644(i) asks for $\tau\le\lfloor(3/4+\varepsilon)k\rfloor$ for every fixed $\varepsilon>0$ and all sufficiently large $k$ under $P_7$. Our results give necessary conditions only. No universal coefficient is improved.
+
+\lead{What changes.} The classical setting [1] uses seven edges. We use up to seven throughout. The marked-edge minimum in [2] counts surviving endpoints in one row. For finite families with $q=0$, the set of live triples already meets every row under $P_7$ as in \emph{Two replies} [2, \S1]. The balanced exclusion lemma in [3] with $(p,b)=(6,4)$ gives admissibility. Its six-row exchange minimizes the number of live points, then their total degree. Here the objective counts all quadruples, including those with no partner. This permits (4) and the joint charge (5). Target A in [4] asks for one set $S$ and one budget $L$ valid for every nine-tuple. Our proof is independent of that extraction, the adaptive covers of [5] and the query methods of [6].
+
+\lead{Quantitative comparison.} For comparison, take the increment from an earlier eight-omission calculation in this project,
+$g=\max(0,\min((q-2\lambda)/3,(\rho-\lambda)/4))$
+above $k+\lambda$ for triples and above $t+\lambda$ for $2h+m$ at $s=q$. Before rounding, $g\le\rho/4$ gives gains of at least $\rho/12$ for every minimum in (2) and $\rho/4$ for $2h+m$ in (3).
+
+\lead{Verification and credits.} The file \texttt{Pressure.lean} proves (1)--(3) and the residual assertions in integer form. Fernando Moreno Ruiz directed the project. OpenAI Codex (GPT-6.3 Astra) developed the arguments and formalization and prepared this edition. The project's AI role ``Ramiro Cid'' introduced the selection and inactive-row veto. We claim neither human verification nor priority.
+\input{references}
+\end{document}
