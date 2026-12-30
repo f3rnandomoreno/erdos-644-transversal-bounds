@@ -1,0 +1,131 @@
+\input{style}
+\newcommand{\shorttitle}{The four-anchor obstruction}
+\begin{document}
+\titleblock{A four-anchor obstruction for the seven-edge transversal problem}{For every positive multiple $k$ of $1120$ we construct a $k$-uniform family with transversal number $4k/5$ and a unique six-row list of maximum degree at most three, up to order. Any four distinct rows from this list, together with any three rows of the family, admit a two-point transversal. Yet every three distinct rows from the list extend to seven rows with no such transversal. Thus the family fails the global seven-edge property even though it passes every test retaining four anchors.}
+
+\heading{1\quad The distinction between local tests and $P_7$}
+A row is a $k$-element subset of a finite ground set. A pair of points covers a list if every row contains at least one endpoint. Endpoints may coincide. The property $P_7$ requires such a pair for every subfamily of at most seven rows, equivalently for lists allowing repetition in a nonempty family. Degrees count positions. A point is live for a list if it belongs to a covering pair. Write $\tau$ for the least size of a set meeting all rows. Resistance through $T$ means every veto of at most $T$ points has a disjoint row in the family, or equivalently $\tau>T$.
+
+\lead{Theorem.} For each positive multiple $k$ of $1120$ there is a $k$-uniform family $\HH$ on $2k$ points with $\tau(\HH)=4k/5$ and six designated rows $R_1,\ldots,R_6$, called anchors, such that
+\begin{enumerate}
+\item They form the unique list of six rows of maximum degree at most three, up to permutation. Every point belongs to a covering pair of this list.
+\item Every four distinct anchors together with any three rows of $\HH$ have a covering pair. The three rows can be chosen adaptively and may repeat.
+\item Every three distinct anchors extend by four additional rows to a list without a covering pair. Seven additional rows alone also witness failure of $P_7$.
+\end{enumerate}
+
+Erd\H os 644(i) asks whether the largest transversal number under $P_7$, divided by $k$, tends to $3/4$. Our family violates $P_7$. It separates this problem from a restricted test. Among six-row lists of maximum degree at most four, minimize the number of degree-four points. Test every seven-row list retaining four distinct positions of that minimum. Our family passes all these tests and resists vetoes through every integer $0\le T<4k/5$. Every point is live, so the traces on the live points are the rows themselves and no set of size $T$ meets them all.
+
+\next{2\quad Twenty blocks and forty-five requirements}
+Put $m=k/10$. Split the ground set into twenty blocks of size $m$, one for each three-element subset of $[6]=\{1,\ldots,6\}$. Row $R_i$ consists of the ten blocks whose labels contain $i$. Each point belongs to exactly three anchors.
+
+\lead{Marking the points.} Divide every block into eight equal cells indexed by $x\in\mathbb F_2^3$. Since $112\mid m$, each cell has even size $m/8\ge14$. Mark half of each cell. In the block labelled $123$ mark two further points in each of the seven nonzero cells. The marked count in an individual block is therefore
+\[
+ \begin{cases}
+ m/2+14 & \text{in block }123,\\
+ m/2 & \text{in every other block}.
+ \end{cases}
+\]
+Both counts are multiples of seven. In total $k+14$ points are marked and $k-14$ unmarked.
+
+\lead{The requirements.} Fix four anchor indices $A$. Within $A$ the support of a point is the intersection of its label with $A$. For $j\in A$ write $C_j$ for points with support $A\sm\{j\}$, $S_j$ for support $\{j\}$, and $D_p$ for support $p$ of size two. There are no other support sizes. Write $C=\bigcup C_j$ and form the three sets $B_\ell=D_p\cup D_{A\sm p}$ from the unordered complementary pairs.
+\[
+\begin{array}{lrrr}
+\toprule
+\text{Support class}&\text{Classes}&\text{Blocks per class}&\text{Total points}\\
+\midrule
+ C_j&4&1&4m\\
+ D_p&6&2&12m\\
+ S_j&4&1&4m\\
+\bottomrule
+\end{array}
+\]
+Require a row to meet $C\cup B_\ell$ for all fifteen choices of $A$ and all three choices of $\ell$. Each requirement is a union of eight blocks of total size $8m=4k/5$.
+
+\lead{The family.} Include the six anchors and every $k$-set satisfying the requirements whose number of marked points is $1$ modulo seven. Call the latter rows additional. The anchors have residue zero. They also meet every requirement. An anchor indexed in $A$ meets $C$, and an anchor outside $A$ meets each double class. Thus every requirement itself is a transversal.
+
+\lead{Filling rule.} Given $p$ marked and $b$ unmarked available points, the attainable marked counts for a selection of $n\le p+b$ points comprise the full integer interval
+\[
+ [\max(0,n-b),\ \min(n,p)].
+\]
+Its endpoint difference is $\min(n,p,b,p+b-n)$. If this is at least six, one can prescribe any residue modulo seven, taking account of points already chosen.
+
+\next{3\quad Resistance and uniqueness}
+Let $0\le T<4k/5$ be an integer. Given a veto of size at most $T$, fix one surviving point for each requirement and take their union, of size $h\le45$. Outside that union and the veto there are at least $k-14-T-45\ge7$ points of each color. We need $n=k-h$ more points and have at least $2k-T-h$ available. The filling rule applies since $n\ge7$ and the surplus is at least $k-T$. Choose the final residue to be one. This produces a disjoint additional row. Taking $T=4k/5-1$ and using the upper bound from Section 2 proves the exact transversal number of this family.
+
+\lead{The unique selection.} Six rows of maximum degree at most three have $6k$ incidences on $2k$ points, so every point has degree exactly three. Their total marked incidence count is $3(k+14)$, divisible by seven. The number of additional positions is between zero and six and congruent to zero, hence zero. If $n_i$ is the multiplicity of anchor $i$, every triple of indices has multiplicity sum three. Comparing two triples with two shared indices shows all $n_i$ equal, hence all are one.
+
+The covering pairs of this list join complementary blocks. There are $10m^2=k^2/10$ unordered pairs and each point has a partner. In particular, among six-row lists of maximum degree at most four, the minimum number of degree-four points is zero and every minimizer is this selection up to order. Replacing two positions while maintaining degree at most three necessarily restores the omitted rows up to permutation.
+
+\lead{Closed neighborhoods.} Drop anchor $R_i$. In the graph of pairs covering the other five, the closed neighborhood $N_i[F]$ consists of the points of $F$ and all their partners. Each point remains paired with every point of the complementary block. An additional row meets at least eleven blocks. Otherwise it would fill exactly ten, giving residue zero. Its partners therefore include at least $11m$ points. For an original row the complementary blocks cover its entire complement. Thus every row $F$ satisfies
+\[
+ \min_{1\le i\le6}|N_i[F]|\ge 11k/10>T .
+\]
+Under global $P_7$ and resistance through $T$, the closed neighborhood must have more than $T$ points. Appending $F$ and any row $G$ to the five forces $G$ to meet $N_i[F]$, either in $F$ itself if one endpoint hits both rows, or at a partner of a point in $F$. Thus $N_i[F]$ is a transversal. The stronger bound $11k/10$ is specific to this construction.
+
+\next{4\quad Why four anchors always survive}
+Fix $A$ as in Section 2 and three rows $F_1,F_2,F_3$. Suppose there is no covering pair for these seven positions. Give each point $z$ its omission mask
+\[
+ M(z)=\{s\in\{1,2,3\}:z\notin F_s\}.
+\]
+Whenever two points cover the anchors in $A$, their masks intersect. Otherwise the pair covers all seven positions. Every point has an anchor partner from its complementary block, so all masks are nonempty. The sum of mask sizes is $3k$, since each $F_s$ misses exactly $k$ points.
+
+\lead{Triple classes.} For $z\in C_j$, every point of $R_j$ is a partner on $A$. A singleton mask $\{s\}$ would force $F_s$ to miss $R_j$ as well as $z\notin R_j$. That would require at least $k+1$ omissions. Thus every mask on $C$ has size at least two.
+
+\lead{Complementary double classes.} Suppose each side of $B_\ell$ had a point of singleton mask. These two points cover $A$, so both masks must be the same singleton $\{s\}$. Every point on either side is a partner of the chosen point on the other side. Also each point of $C$ is a partner of one of the chosen points, since its missing position lies on one side. Hence $F_s$ misses $C\cup B_\ell$, contradicting a requirement.
+
+\lead{Equality.} On each $B_\ell$ one side therefore has every mask of size at least two and the other side has masks of size at least one. Each side has $2m$ points. Adding all lower bounds gives
+\[
+ \underbrace{2(4m)}_{C}+
+ \underbrace{3(2\cdot2m+2m)}_{\text{three opposite pairs}}+
+ \underbrace{4m}_{\text{singletons}}=30m=3k .
+\]
+Equality holds throughout. Mask sizes are constant within each support class, hence within each original block. The number of presences in the three rows is also constant on each block. Each block's marked count is divisible by seven, so the total marked incidence count of $F_1,F_2,F_3$ is divisible by seven. All three are anchors, as at most three additional rows could have contributed residue one.
+
+Two points in complementary blocks now cover all seven positions, a contradiction. The three rows were arbitrary, so the argument includes adaptive choices.
+
+\next{5\quad Twenty failures with three anchors}
+Fix any three indices $I$. Their common core $K$ and their exterior each consist of one block. Let $P_i$ be the points on the other two anchors but outside anchor $i$, and $U_i$ those on anchor $i$ alone, for $i\in I$. Each $P_i,U_i$ consists of three blocks. Put $P=\bigcup P_i$.
+
+Choose $X\subseteq P$ of size $m$ meeting all nine blocks and containing exactly one marked point. Reserve one unmarked point in each block, one marked point, and fill with unmarked points. Each block has at least $m/2-14$ unmarked points, so the supply suffices. Since $X$ meets the other eight blocks, it takes at most $m-8$ points from any one block. Set
+\[
+ F=X\cup\bigcup_{i\in I}U_i .
+\]
+It has size $10m$ and residue one. It meets eighteen blocks, hence every requirement.
+
+For each $i\in I$ choose $F_i$ in the complement of
+\[
+ K\cup P_i\cup U_i\cup X.
+\]
+The first three sets remove seven whole blocks. Of the thirteen remaining blocks, six meet $X$ and seven are intact. None of the six is exhausted. Since $|X|=m$, at least $12m$ points remain. Reserve one point in each of the thirteen. To complete the row we need $10m-13$ points with surplus at least $2m$. The seven intact blocks alone had at least $7(m/2-14)$ of each color before the reservations. The filling rule gives residue one. Each $F_i$ meets thirteen blocks, leaving only seven untouched. It therefore meets every requirement. These choices prove membership directly, even if the excluded sets exceed a proposed veto budget.
+
+\lead{No pair works.} If one endpoint lies in $K$, the other must belong to $F$ and every $F_i$. This is impossible since points of $X$ are missed by all $F_i$ and points of $U_i$ by $F_i$. Without $K$, a covering pair needs a point in some $P_i$. Its partner must be in $U_i$ or some $P_j$ with $j\ne i$. In the first case $F_i$ misses both. In the second, $F$ misses both unless one lies in $X$. If that endpoint is in $P_i$, then $F_j$ misses both, and conversely. This proves failure for each of the twenty triples.
+
+\lead{Seven additional rows alone.} For each nonzero $a\in\mathbb F_2^3$ take all cells with $a\cdot x=1$. The row meets every block, has size $k$ and contains $k/2+8$ marked points, of residue one. Given any two cell indices $x,y$, there is a nonzero vector orthogonal to both, since two homogeneous linear equations in three variables have a nontrivial solution. Its row misses both endpoints. This completes the theorem.
+
+\next{6\quad A related test after five fixed rows}
+Fix a finite ground set and an integer $T\ge0$. Let $S$ be the union of endpoints of all pairs covering five fixed rows. Include diagonal pairs when a point covers all five. Group points of $S$ by their incidence masks on these rows. Two classes are compatible if their masks together cover all positions. This includes compatibility of a class with itself when appropriate. For a collection $P$ of classes write $n(P)$ for its total size. Put $r=\max(0,|S|-T)$.
+
+\lead{Two fixed vetoes.} There exist two vetoes of size at most $T$ such that each covering pair lies entirely in at least one veto if and only if there are class collections $P,Q$ with no compatible pair across them and
+\[
+ n(P)\ge r,\qquad n(Q)\ge r,\qquad n(P\cup Q)\ge2r.
+\]
+Suppose the vetoes are $V,W$. Every endpoint belongs to at least one of them. Thus $S\sm V$ and $S\sm W$ are disjoint, have at least $r$ points each and have no cross pair. Let $P$ and $Q$ consist of the classes meeting these respective complements. Compatibility holds for whole class products, so no class in $P$ is compatible with a class in $Q$. Disjointness gives $n(P\cup Q)\ge2r$.
+
+Conversely, assign $r$ points to each collection without reuse. This is the two-group case of Hall's condition. Take exclusive points first, then use the overlap for the two deficits, whose sum fits by the three inequalities. If $U$ and $U'$ are the assigned sets, no covering pair can meet both. Hence each pair lies entirely in $S\sm U$ or $S\sm U'$. These vetoes have size $|S|-r\le T$. For $r=0$ both assignments are empty.
+
+If the family resists both vetoes, take one disjoint reply to each. Any pair covering the prefix lies in some veto and so misses the corresponding reply. Hence the extended list violates $P_7$. The criterion concerns fixed vetoes. It neither finds an appropriate prefix nor rules out strategies using a sixth reply to choose the next veto.
+
+\lead{Application here.} For $T<4k/5$ the test fails after four distinct anchors and any fifth row by resistance and Section 4. For five distinct anchors, $|S|=2k>2T$ alone prevents the two vetoes from covering $S$.
+
+\lead{Verification.} Sections 2--5 prove the theorem for all positive multiples of $1120$. At $k=1120$ the supplied checker verifies membership of all additional rows in the twenty extensions and the separate seven-row witness. For each list and each first endpoint it intersects all rows missing that endpoint to test for a partner. This includes diagonal pairs. The checker is independent of the generator and does not enumerate the whole family.
+
+\next{7\quad Which strategies are excluded?}
+For the unique six-row minimum, retaining four distinct positions guarantees a covering pair and retaining three does not. We establish no threshold for arbitrary reference lists, least possible rank or largest attainable resistance. In particular each designated triple here has a nonempty common core. A strategy allowed to select a different triple or use unanchored $P_7$ has additional information.
+
+\lead{Earlier anchored examples.} In the setting of [1], the six-edge note [2] filters partners after a deletion. Its separating example has transversal number two. \emph{Structural reductions} [3] already exhibits a uniform family of rank $17m$ on $30m$ points protecting one fixed reference triple against four added rows, with transversal number $13m+1$. That phenomenon is a direct precedent. Here the reference structure is uniquely determined by the six-position degree condition. All fifteen quartets are protected simultaneously, whereas every one of its twenty triples admits a failure. The simple twenty-block incidence pattern alone would have transversal number two if only the anchors were used.
+
+\lead{Queries and replies.} The online avoidance argument in [3] addresses seven adaptive queries. Crick [6] reports request barriers on two specific ten-edge histories, each with $P_7$ and transversal number two. Here the protection holds for every triple of rows from a single resistant family. The pair method of [4] and adaptive covering schemes such as [5] are relevant to the auxiliary test. We claim no novelty for Hall's condition, pair coverage, the binary orthogonality witness or the general idea of testing a restricted set of histories.
+
+\lead{Contributions.} Fernando Moreno Ruiz directed the project. OpenAI Codex developed the proofs, generated and checked the witnesses, and prepared this review draft. AI roles in the project contributed the modular construction (Jairo Vidal), the neighborhood observation (Sabino Larrauri) and the two-veto criterion (Crisanto Olaberria). We claim neither human verification nor priority.
+\input{references}
+\end{document}
