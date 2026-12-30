@@ -1,0 +1,192 @@
+\input{style}
+\newcommand{\shorttitle}{Five-row saturation and four active positions}
+\begin{document}
+\titleblock{Saturated five-row prefixes and a four-position exclusion}{Let $\HH$ be $k$-uniform with $P_7$ and $\tau(\HH)>T$, where $3k\le4T<4k$ and $T$ is an integer. Among six-row lists of maximum degree at most four, we minimize first the number $q$ of degree-four points and then the number of covering pairs. A saturated five-row prefix forces every allowed complement of triples to occur. For $q>0$ and exactly four active positions, the loss of pairs excludes $\beta=0$ when $T-q<k-T$ and $k-T\ge2$. In a separate asymptotic regime all four omissions have positive slack. These are partial results on Erd\H os 644(i).}
+
+\heading{1\quad Two successive minima}
+Let $\HH$ be a family of $k$-element rows, $k\ge1$, with $P_7$ (any at most seven rows can be hit by at most two points). Suppose $T$ is an integer with $3k\le4T<4k$ and $\tau(\HH)>T$, where $\tau$ is the minimum size of a set meeting all rows, possibly infinite. Each veto of at most $T$ points therefore has a disjoint reply in $\HH$. Rows may repeat and degrees count positions. We call points of degrees two, three and four doubles, triples and quadruples, respectively.
+
+Take the global minimum $q$ of the number of degree-four points on lists of six rows of maximum degree at most four. Such lists exist. Split one row into two nearly equal parts, take a reply to each part and duplicate the three rows, whose common intersection is empty. Among \emph{all} lists attaining $q$ minimize the number $e$ of unordered pairs of points meeting every row. Each such pair has distinct endpoints in the finite union, since no point covers the list alone. Thus both minima exist. Put
+\[
+ d=k-T,\quad \lambda=4T-3k,\quad \rho=3d-q,\quad t=T-q=\lambda+\rho .
+\]
+Then $k=4d+\lambda$, $T=3d+\lambda$.
+
+\lead{Theorem 1 (finite exclusion).} Suppose $q>0$, $d\ge2$ and a list attaining both minima has exactly four active positions, those containing a degree-four point. Denote their rows by $A_1,\ldots,A_4$ and the remaining rows by $U,E$ in either order. For degrees on the active positions alone let $N,M$ be the classes of degrees three and two. Set
+\[
+ h=|N|,\quad a=|M\cap U|,\quad p=h+a,\quad\beta=2p-t-\lambda.
+\]
+If $t<d$, then $\beta=0$ is impossible.
+
+The second minimum ranges over every active count. Restricting it to lists with four active positions would invalidate the comparison below. No lower bound on the loss from the original pair count is assumed. The proof uses resistance and the two minima alone within the stated setting.
+
+\next{2\quad Saturation and the original list}
+\lead{Lemma 2 (prefix loss).} Fix five rows of maximum degree at most four. Write $C,D$ for the points of degrees four and three, $c=|C|\le\min(q,T)$, and suppose $|D|=T+q-2c+s$ with $s\ge0$. Let $\mathcal P$ be the graph of unordered pairs covering these five rows, with $e_5$ edges. For any $S'\subseteq D$ of size $T-c$, veto $Z=C\cup S'$. Every reply $G$ satisfies
+\[
+ q-c\le|G\cap D|\le q-c+s.\tag{1}
+\]
+If $|\mathcal P[Z]|>e_5-e$ (counting induced edges), the lower bound is strict.
+
+\lead{Proof.} The six rows have maximum degree at most four and exactly $c+|G\cap D|$ quadruples. Minimality and the size of $D\sm S'$ give (1). At equality on the left, at least $e$ pairs must remain. Only old pairs can survive, and both endpoints of each induced edge lie outside $G$. This proves the claim.
+
+In particular, when $s=0$, \emph{every} such veto realizes $G\cap D=D\sm S'$ and loses at most $e_5-e$ induced edges. If $s=1$ and the loss exceeds this threshold, the entire complement is again realized, now at level $q+1$. The second minimum does not constrain that level. A pair survives precisely when at least one endpoint belongs to $G$. For a covering pair of two triples at $s=0$, choose $S'$ uniformly among the $(T-c)$-subsets of $D$. The pair is lost exactly when both endpoints lie in $S'$, with probability $(T-c)(T-c-1)/(|D|(|D|-1))$. The set $D$ must include every triple of the prefix. Discarding surplus triples from the count cannot force saturation.
+
+\lead{Structure of the six.} Continue under the four-position assumptions. Let $Q$ denote the quadruples of the six. Each occupies all four active positions. The active degree-four class is exactly $Q$. Write $N_j=N\sm A_j$, $h_j=|N_j|$ and $S_j$ for points occurring only in $A_j$ among the active rows. Put $S=\bigcup_j S_j$. Both $U,E$ avoid $Q\cup N$, and $M\cap U\cap E=\varnothing$, by inactivity. Write $D_6$ for all triples of the six and set
+\[
+ C_0=|D_6|-k,\qquad p'=h+|M\cap E|.
+\]
+For each active position there are at least $T$ points of $Q\cup D_6$ outside it. Otherwise veto those points and one quadruple inside, then replace the position by a reply. This loses the marked quadruple without creating any new one. Since $D_6\sm E=N\cup(M\cap U)$ and similarly for $U$, summing over the active positions gives
+\[
+ 4T+p+p'\le3|D_6|,\qquad 3C_0\ge\lambda+p+p',\qquad C_0\le\min(p,p') .\tag{2}
+\]
+The last inequality uses $|D_6\cap E|\le k$ and $|D_6\cap U|\le k$.
+
+\next{3\quad Four directed vetoes}
+By (2), $3C_0\ge\lambda+2C_0$, so $C_0\ge\lambda$. Counting incidences gives $4q+3(k+C_0)\le6k$, hence $\rho\ge0$. For Sections 3--5 assume $0\le\beta\le\rho$ and $t+\beta<d$. These conditions hold under the proposed equality in Theorem 1.
+
+Put $w=t-p=(\rho-\beta)/2$. For a chosen target $i$, veto $Q,N,M\cap U$ and up to $w$ points of $S\cap U$, taking as many as possible and prioritizing $S_i$. The total is at most $T$. Fix \emph{one} reply $F$ for all four omissions below. Let
+\[
+ m=|F\cap M|,\quad s=|F\cap U\cap S|,\quad o=k-m-s.
+\]
+Here $s$ counts singletons, separate from the slack in Lemma 2. Subscripts $j$ on $a,m,s$ restrict the count to $A_j$. Keep the three active positions other than $j$, together with $U,F$. The veto prevents degree four. The triples are exactly
+\[
+\begin{array}{ll}
+\toprule
+\text{Source}&\text{Number}\\\midrule
+Q\text{ and }N_j&q+h_j\\
+M\cap U\text{ or }M\cap F\text{ outside }A_j&(a-a_j)+(m-m_j)\\
+S\cap U\cap F\text{ outside }A_j&s-s_j\\\bottomrule
+\end{array}
+\]
+Write the total as $q+T+\theta_j$. If $\theta_j<0$, veto as many triples as fit. The sixth reply creates fewer than $q$ quadruples, since $q>0$. Hence each $\theta_j\ge0$.
+
+Set $L=k-t+h-s$. Summing the counts over all four omissions, using $\sum m_j=2m$, $\sum a_j=2a$ and $\sum s_j=s$, and rearranging one omission gives
+\[
+ \sum_j\theta_j+2o+L=\beta,\qquad
+ m_j+s_j=d+h_j+a-a_j-o-\theta_j .\tag{3}
+\]
+Thus $s\ge k-t+h-\beta>0$. The veto used all $w$ slots, so $s\le k-a-w=k-t+h$ and $L\ge0$. Now $m=t-h+L-o$ yields
+$s_j\ge d-t+h-L-\theta_j\ge d-t-\beta>0$.
+In particular the prioritized class could not have been exhausted. Every target admits $w$ vetoed points in its own class, and all these identities hold for every such choice and reply.
+
+\next{4\quad What each double support must contain}
+Write $M_{jk}$ for the size of the active double class with support $\{j,k\}$ and $M_j=\sum_{k\ne j}M_{jk}$. Set $u_j=|S_j\cap U|$, $\ell_j=|S_j\sm U|$. Call a double live if it belongs to a covering pair. A live double of the six needs a complementary quadruple, so these doubles are precisely $U\cap E$ outside the active union. Denote their number by $b$ and the number of remaining points of $U$ outside the active union by $n_0$. Thus $\sum u_j=k-a-b-n_0$.
+
+For a reply directed at $i$, let $W_i=w$, $W_j=0$ otherwise, and $e_j=u_j-W_j-s_j$ count the further omissions. Let $z_j$ count points of $M\sm(U\cup F)$ incident with $j$. The row identity $k=q+h-h_j+M_j+u_j+\ell_j$ and (3) give
+\[
+\begin{split}
+ z_j&=M_j-a_j-m_j=w-W_j-\ell_j+o+\theta_j-e_j,\\
+ \sum_j(e_j+\theta_j)+2o&=\beta-b-n_0=:\gamma .
+\end{split}\tag{4}
+\]
+Indeed $\sum e_j=L-b-n_0$. Targeting $j$ gives $\ell_j\le\gamma$ because $z_j\ge0$. This constrains the original classes independently of the chosen reply.
+
+For distinct $i,j,k,v$ target $i$. If $y_{jk}$ is the number of omitted doubles of support $jk$ outside $U$, then
+\[
+ 2(y_{jk}-y_{iv})=z_j+z_k-z_i-z_v\ge w-3\gamma.
+\]
+The two negative $\ell$ terms cost at most $2\gamma$, the negative $e,\theta$ terms together at most $\gamma$, and $o$ cancels. Each of the six supports outside $U$ therefore contains at least $\rho/4-7\beta/4$ points.
+
+\lead{At equality.} When $\beta=0$, (4) forces $b=n_0=o=e_j=\theta_j=\ell_j=0$ for every $j$ and every directed reply, using all four targets to obtain the $\ell_j$ bounds. The omitted double degrees are $0,w,w,w$ starting at the target. For the three other indices $j,k,v$, the equations $y_{jk}+y_{jv}=y_{jk}+y_{kv}=y_{jv}+y_{kv}=w$ give the following counts.
+\[
+\begin{array}{lcccccc}
+\toprule
+\text{Support}&ij&ik&iv&jk&jv&kv\\
+\midrule
+\text{Doubles outside }U\cup F &0&0&0&\rho/4&\rho/4&\rho/4\\\bottomrule
+\end{array}
+\]
+In particular $4\mid\rho$. Every unvetoed singleton belongs to $U\cap F$, and $m=a+w$.
+
+Counting the active incidences gives $4k=4q+3h+2|M|+|S|$. With $|S|=k-a$ and $p=\lambda+\rho/2$ this yields
+\[
+ |M|=2a+5\rho/4,\qquad
+ u_j=d+w+a+h_j-M_j\le B:=d+\lambda+\rho/4 .\tag{5}
+\]
+For the last inequality use $M_j\ge3\rho/4$ and $a+h_j\le p$.
+
+\next{5\quad Comparing two pair counts}
+Return to general $\beta$ in the range of Section 3. Let $r_j=|S_j\cap U\cap E|$ and $\eta_j=u_j-r_j$. Counting the original triples gives $k+C_0=a+p'+\sum r_j$. By (2),
+$p'-C_0\le2C_0-\lambda-p\le p-\lambda=w+\beta$. Hence
+\[
+\begin{aligned}
+ \sum_j\eta_j &=p'-C_0-b-n_0\le w+\beta,\\
+ |U\cap E| &=\sum_j r_j+b=k-a-p'+C_0+b\ge k-a-w-\beta .
+\end{aligned}
+\]
+Pairing $Q$ with $U\cap E$, and $N_j$ with the $r_j$ points, gives
+\[
+ e\ge q(k-a-w-\beta)+\sum_j h_jr_j.\tag{6}
+\]
+For any directed reply $F$ and any omission $i$, write $e_5(i)$ for the pair count on the three remaining active rows and $U,F$. For $j\ne i$ let $\{l,v\}$ be the other two indices. Then
+\[
+ e_5(i)\le(q+h_i)|U\cap F|+
+ \sum_{j\ne i}|S_j|(h_j+M_{lv})+am .\tag{7}
+\]
+A point of the center $Q\cup N_i$ covers all retained active rows and needs a partner in $U\cap F$. Without a center point, a singleton at $j\ne i$ needs a partner covering $l,v$, hence in $N_j$ or the double class $lv$. This accounts for every pair involving $N_j$, as only a singleton at $j$ can cover $j,U,F$. A singleton at $i$ or a point of active degree zero needs a center partner. The remaining pairs use two doubles, one in each of $U,F$, since no double belongs to both.
+
+\lead{Balanced loss when $\beta=0$.} For each $i$ choose a reply directed at $i$ and omit that same index. The center and the leaves $\bigcup_{j\ne i}(S_j\cap U\cap F)$ consist of triples in the prefix. All cross pairs cover it. The center has at least $q=3d-\rho>T/2$ points. By (5) the leaves number
+\[
+ k-a-u_i\ge k-a-B\ge T-2\lambda-3\rho/4>T/2 .
+\]
+Indeed $\lambda+\rho<d$ implies $3\lambda/2+3\rho/4<3d/2$. Veto $\lfloor T/2\rfloor$ center points and $\lceil T/2\rceil$ leaves. Lemma 2 applies with $c=s=0$ there because $\theta_i=0$. It gives
+\[
+ \lfloor T^2/4\rfloor\le e_5(i)-e.\tag{8}
+\]
+The sixth reply is chosen only after fixing the five rows and the veto.
+
+\next{6\quad Finite exclusion and positive slack}
+For $\beta=0$, $t<d$ and $d\ge2$, average (8) over the four targets with the same $e$ but possibly different replies $F$. In (7), $|U\cap F|=k-a-w$ and $m=a+w$. After (6), the center contributes at most $hk/4$ on average and the $N_j$ terms at most $\sum h_j\eta_j\le hw$. Each double support occurs twice in the twelve terms of the other sum. By (5),
+\[
+\begin{split}
+ \lfloor T^2/4\rfloor
+ &\le hk/4+hw+B(a+5\rho/8)+a(a+w)\\
+ &\le (B+d)(\lambda+\rho/2)+5B\rho/8 .
+\end{split}\tag{9}
+\]
+Here $k/4+w\le B+d$, $a+w\le t<d$ and $a+h=\lambda+\rho/2$. The upper bound increases with $\rho$. At $\rho=d-\lambda$ it falls short of $T^2/4$ by
+$(11d^2+10d\lambda+11\lambda^2)/32>1$ for $d\ge2$. Thus (9) fails even for odd $T$. This proves Theorem 1, including the case $g=0$ where $g=t-p-p'+C_0$.
+
+\lead{Theorem 3 (small slack).} There are absolute constants $c_0,d_0>0$ with the following property. Take any list attaining both minima with $q>0$ and exactly four active positions. If
+\[
+ d\ge d_0,\quad 0\le\beta\le\rho,\quad t+\beta<d,\quad
+ \lambda+\beta\le c_0d ,
+\]
+then every directed reply and every omitted active position $i$ satisfy $\theta_i\ge1$. In fact the two halves of the veto in Section 5 fit in the center and leaves, and every such balanced veto forces every sixth reply to contain at least $q+1$ prefix triples. Thus $\beta\ge4+b+n_0$ by (4). If $\theta_i=1$ the reply realizes the entire unvetoed triple set.
+
+\lead{Proof.} It suffices to show uniformly that both halves fit and $e_5(i)-e<\lfloor T^2/4\rfloor$, then apply Lemma 2 with $c=0$, $s=\theta_i$. If uniformity failed, choose failures for $c_0=1/n$ and $d_0=n$, fixing the target and omission along a subsequence. They need not agree. Divide point counts by $d$ and pair counts by $d^2$. The finite vector of normalized counts is bounded by the row sizes and squared union sizes, so pass to a convergent subsequence. Only numerical counts are taken to the limit.
+
+\next{7\quad The limiting pair inequality}
+Use the same letters for limits and put $r=\lim\rho/d\in[0,1]$. Then $k=4$, $T=3$, $q=3-r$, $a+h=w=r/2$. Equation (4) makes all its nonnegative error terms vanish, as do $b,n_0,\ell_j$. Hence $|S|=4-a$, $|M|=2a+5r/4$ by active incidence, $|U\cap F|=4-a-w$ and $m=a+w$. The six outside supports give $a+5r/4\ge6r/4$, so $0\le h\le r/4$.
+
+Set $B=1+r/4$, $x_j=M_j-3r/4\ge0$. The row identities give
+\[
+ \sum x_j=4a-r/2,\qquad u_j=B-h+h_j-x_j.
+\]
+The center size is at least $2$. The leaf count is at least $4-a-w-u_i\ge7/4$ because $a+w\le r$ and $u_i\le B$. Both exceed $3/2$. From (6)--(7), keeping the negative term $-h_i u_i$ and using $\sum\eta_j\le w$, we obtain
+\[
+ e_5(i)-e\le h_i(4-a-w-u_i)+hw+
+      \sum_{j\ne i}u_j M_{lv}+a(a+w).\tag{10}
+\]
+Since $u_j\le B-x_j$ and $M_{lv}\ge r/4$, the sum is at most
+\[
+ B(2a+r/2-x_i)-(r/4)(4a-r/2-x_i).
+\]
+Indeed $\sum_{j\ne i}M_{lv}=|M|-M_i$. The first term of (10) is at most $h(3-5r/4+2h+x_i)$ by substitution and $h_i\le h$. Consequently the right side is bounded by
+\[
+ 3r/2+r^2/2+h(1-7r/4)+3h^2+(h-1)x_i .
+\]
+Drop the nonpositive last term. Convexity in $h$ leaves the endpoints $0,r/4$, with values $3r/2+r^2/2$ and $7r/4+r^2/4$, both at most $2$. But $\lfloor T^2/4\rfloor/d^2$ in the original sequence tends to $9/4$. Thus both capacities and the strict pair bound hold eventually, contradicting the chosen failures. This proves Theorem 3 without asserting a numerical $c_0$.
+
+\lead{Why the argument stops.} Above the first minimum a sixth reply can lose more pairs than (8) permits at equality. Even when all the balanced complements are realized, those lists can have $q+1$ quadruples. Nothing requires them to realize the original pair minimum.
+
+\next{8\quad Scope and verification}
+The asymptotic upper question in Erd\H os 644(i) asks whether, for every fixed $\varepsilon>0$, all sufficiently large $k$ force $\tau\le\lfloor(3/4+\varepsilon)k\rfloor$ under $P_7$. Neither the existence of four active positions nor the equality $\beta=0$ is forced here. Other active counts, $q=0$, $t\ge d$ and the general positive-slack case remain outside the exclusion. No new universal coefficient follows.
+
+\lead{Relation to previous work.} The classical seven-edge problem [1] motivates the at-most-seven formulation here. The earlier marked-edge exchange and degree-three support filter [2] do not use the pair minimum across all quadruple minimizers. The lexicographic choice in [3] uses the number of live endpoints and their total incidence. The present comparison first fixes all quadruple counts at the minimum and then compares \emph{numbers of pairs} after appending a row. The key distinction is the exact complement in (1), followed by comparison to the same $e$ for four different prefixes. The diagonal inequality in [4] is a proved pair bound. Target A there asks for a common set and budget for all nine-tuples. Related methods include adaptive covers [5] and query barriers [6]. We claim no novelty for the diagonal principle, degree-bounded selection or avoidance itself.
+
+\lead{Verification.} The proof is written above. In \texttt{Saturation.lean}, \texttt{prefixLoss} assumes both minimality inequalities and checks the set calculation of Lemma 2. Two lemmas check the support arithmetic in Section 4. Given the first line of (9), the parameter identities and the rounding bound, \texttt{exclusion} derives the contradiction. The lemma \texttt{endpoint} proves the homogeneous integer analogue of the limiting polynomial bound. Section 7 supplies the real argument by convexity. The prefix construction, the comparisons leading to (9) and the passage to limits remain written proofs. A separate checker enumerates the incidence masks for (7) and checks both polynomial expansions.
+
+\lead{Contributions.} Fernando Moreno Ruiz directed the project. OpenAI Codex (GPT-6.3 Astra) developed the proofs, including the directed veto and support calculations, formalized the auxiliaries in Lean, and prepared this review draft and its checks. The project also used GPT-6 Luna for related analysis of the omissions. AI roles Ramiro Cid, Visitaci\'on Urquijo and Berta Requena contributed the directed exchange, support differences and slack observation, respectively. No personal proof check, human review or priority is asserted.
+\input{references}
+\end{document}

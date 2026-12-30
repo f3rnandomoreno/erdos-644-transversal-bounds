@@ -1,0 +1,5 @@
+'Saturation.prefixLoss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Saturation.triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Saturation.capacity' depends on axioms: [propext, Quot.sound]
+'Saturation.exclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Saturation.endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
