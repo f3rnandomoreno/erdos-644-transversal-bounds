@@ -1,0 +1,106 @@
+\input{style}
+\newcommand{\shorttitle}{Four anchors in dense families}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\wt}{\operatorname{wt}}
+\begin{document}
+\startpaper{Four anchors in dense intersecting families}{For every integer $k\ge97$ we exhibit an intersecting family of $k$-sets on $2k$ points with transversal number $4k/5-O(1)$ and fractional transversal number two. A unique six-row selection of maximum degree three survives any test keeping four positions. Every three of its positions admit a failing extension. The family has density tending to $1/2$ and fails the global seven-row condition. We prove a block lemma that applies also to the original modular construction.}
+
+\heading{1\quad Which use of the seven-row condition fails?}
+A pair covers some rows if each contains at least one of its two points. Repeated points and rows are allowed. The condition $P_7$ requires a covering pair for every list of at most seven rows. The question in Erd\H os 644(i) asks for an asymptotic upper bound of $(3/4+o(1))k$ on the minimum size $\tau$ of a transversal under $P_7$.
+
+Among six-row lists of maximum degree at most four, consider a list minimizing the number of degree-four points [2]. Can one use only those seven-row tests that keep four positions of this list? The earlier obstruction [1] treats ranks divisible by $1120$. We remove that restriction and impose additional structure.
+
+\lead{Theorem 1.} For $k=10m+r\ge97$, $0\le r<10$, there is an intersecting family $\HH$ of $k$-sets on $2k$ points with fractional transversal number $\tau^*=2$ and
+\[
+  \boxed{\tau=8m+2\max(0,r-6)\ \ge\ 4k/5-24/5\ >\ 3k/4.}
+\]
+Its density among all $k$-sets is at least $1/2-\binom{20}{8}(5/8)^k$. Six designated rows, the anchors, have the following properties.
+\begin{enumerate}
+\item They are, up to order, the unique six-row list of maximum degree at most three. Every point belongs to a covering pair of this list.
+\item Any four distinct anchors together with any three rows of $\HH$ admit a covering pair. The three rows can be chosen adaptively.
+\item Every triple of distinct anchors extends by four additional rows to a list without a covering pair. Seven additional rows alone also witness failure of $P_7$.
+\end{enumerate}
+Thus the chosen list has minimum zero. Its covering pairs use the whole ground set. Even with the density, intersection and fractional conditions above, the tests in item 2 cannot yield the desired bound. Item 3 explains why this gives no counterexample to Q1.
+
+\newpage
+\heading{2\quad Twenty blocks and a linear weight}
+Let $b_1\le\cdots\le b_{10}$ be positive integers summing to $k$. We prove the theorem with
+\[
+  h=2(b_1+b_2+b_3+b_4)>3k/4,\qquad \tau=h .
+\]
+For Theorem 1 choose $10-r$ lengths $m$ and $r$ lengths $m+1$. The sum of the four smallest gives the claimed formula. The inequality $4k/5-h\le24/5$ follows by splitting at $r=6$, and $k>96$ gives strictness.
+
+Label twenty disjoint blocks by the three-element subsets of $[6]$. In each complementary pair both blocks have the same size, with the ten sizes assigned in any order. Anchor $R_i$ is the union of blocks whose labels contain $i$. It chooses one block from each pair and hence has size $k$. Each point belongs to three anchors. Any two points in complementary blocks cover all six.
+
+\lead{The additional rows.} Fix an order $B_1,\ldots,B_{20}$ and distinguish a point $z_j$ in each block. Other points are ordinary. For a $k$-set $F$ write
+\[
+ v_j(F)=|F\cap B_j|-|B_j|\,\mathbf{1}_{z_j\in F},\qquad
+ \wt(F)=M^{20}\sum_jv_j(F)+\sum_{j=1}^{20} M^{20-j}v_j(F),\quad M=2k+1.
+\]
+Include all six anchors and all $k$-sets meeting at least thirteen blocks with $\wt(F)>0$. Every coefficient $v_j$ is in $[-k,k]$, so the sign is determined by the first nonzero entry of $(\sum v_j,v_1,\ldots,v_{20})$. Indeed the absolute contribution below a leading power $M^a$ is at most $k(M^a-1)/(M-1)<M^a$. Weight zero is equivalent to being a union of whole blocks.
+
+\lead{Separation.} Suppose a list of family rows has point degrees constant on each block. Summing $v_j$ over the rows gives zero for every $j$ because the marked point has the common degree of its block. The weights sum to zero. Since each is nonnegative, every row is an anchor.
+
+\lead{Exact resistance.} The eight smallest blocks can be chosen in four complementary pairs, giving a transversal of size $h$. Indeed it meets every anchor, and at most twelve blocks are left. Conversely a veto $V$ of size below $h$ leaves at least thirteen blocks nonempty. Take one survivor in each of thirteen, preferring ordinary points. Every forced mark in a block of size $b$ costs at least $b-1$ vetoed points. Thus the sum of the sizes of the selected marked blocks is at most $|V|+20\le h+19<k$, as $h\le4k/5$. Before this selection at least $2k-20-|V|\ge k$ ordinary points survived. Complete to $k$ with ordinary points. Then $\sum v_j>0$, giving a disjoint additional row.
+
+\newpage
+\heading{3\quad Complementary blocks force constant degrees}
+\lead{Uniqueness.} Six rows of maximum degree three have $6k$ incidences on $2k$ points, so all points have degree three. Separation forces all rows to be anchors. Any three anchors, allowing repetition, have a common point. If one anchor occurred twice, those two positions and any two others would have a common point, contradicting maximum degree three. The selection is unique.
+
+\lead{Lemma 2.} Suppose there are six anchors on $2k$ points, all rows have size $k$, and complementary labels are matched by a permutation of the points. Suppose any three family rows with degrees constant on every label class are anchors. Fix four anchor positions $A$. For each pair $x,y$ of complementary labels assume that every family row meets
+\[
+ \mathcal N(x,y)=\{z:\text{either }x,z\text{ or }y,z\text{ covers the four anchors}\}.
+\]
+Then the four anchors with any three family rows admit a covering pair.
+
+\lead{Proof.} Suppose $F_1,F_2,F_3$ witness failure. Put $D(x)=\{s:x\notin F_s\}$ and $m(x)=|D(x)|$. Whenever two points cover the anchors their masks intersect. In particular for opposite points $x,y$ neither mask is empty. If both were singletons they would be the same singleton $\{s\}$. Every point of $\mathcal N(x,y)$ would then be missing from $F_s$, a contradiction. Hence
+\[
+                    m(x)+m(y)\ge3 .                              \tag{1}
+\]
+Fix a permutation $\pi$ matching each point to an opposite one. Since $\sum_x m(x)=3k$, summing (1) with $y=\pi(x)$ gives equality for every $x$. If $x,x'$ have the same label, $m(x)+m(\pi(x'))\ge3=m(x')+m(\pi(x'))$. Reversing $x,x'$ gives equality of their mask sizes. Thus degrees on the three rows are constant on every block. All three are anchors, and opposite points cover them, a contradiction. \hfill$\square$
+
+\lead{Why the neighborhood is met.} The supports of $x,y$ on $A$ split $A$ into parts of sizes $1,3$ or $2,2$. When $x$ covers just $i$, every point of $R_i$ partners $y$, and $y\notin R_i$ partners $x$. Their union has at least $k+1$ points. In the $2,2$ split the neighborhood consists of blocks whose label contains either part. Each part extends to four labels, and these two collections are disjoint. Thus eight blocks suffice. An additional row meets thirteen blocks and every anchor meets one of the eight, since a pair of indices extends to a triple containing any prescribed index. Lemma 2 proves item 2.
+
+\newpage
+\heading{4\quad Failing extensions}
+Let $t=b_7+\cdots+b_{10}$. Two elementary inequalities yield the necessary space,
+\[
+  h/2\le b_1+(k-b_1)/3,\qquad t\le k-3h/4 .
+\]
+For the first, the three smallest of the last nine lengths contribute at most one third of their sum. For the second, $b_5,b_6$ are each at least $h/8$. Thus $b_1>k/16$ and $k-2t>k/8$, so $b_1\ge7$ and $k-2t\ge13$.
+
+\lead{Three prescribed anchors.} Fix their indices $I$. Sort blocks by their support on $I$. The core $K$ and the exterior are opposite blocks of size $b$. For $i\in I$, write $P_i$ for the union with support $I\sm\{i\}$ and $U_i$ for the union with support $\{i\}$. Each consists of three blocks. Complementation gives $|P_i|=|U_i|$ and their respective unions $P,U$ each have size $k-b$.
+
+Choose $b$ ordinary points $X$ of $P$ meeting at least four of its nine blocks and leaving an ordinary point in every block. After excluding marks and reserving one ordinary point per block, $k-b-18\ge b$ points remain since $k-2b\ge k-2t+6b_1$. Start with four blocks. The row $F=U\cup X$ meets at least thirteen blocks. Its marked blocks have total size $k-b<k$, so it has positive weight.
+
+For each $i$ take $F_i$ of size $k$ using ordinary points outside $K\cup P_i\cup U_i\cup X$ and meeting all thirteen remaining blocks. Every such block has an ordinary point available. Their total supply is at least $2k-2(b+|P_i|)-13\ge2k-2t-13\ge k$ because $K$ and the three blocks of $P_i$ use four distinct complementary pairs.
+
+A covering pair needs a point in $F$. If that point belongs to $X$, the other point must lie in every $F_i$, hence outside all three anchors. A point of $X$ misses one of them. If the point lies in $U_i$, its partner must cover the other two anchors and therefore lie in $K\cup P_i$. Both points miss $F_i$. This proves failure for every $I$.
+
+\lead{Seven additional rows.} In $\mathbb Z/7$ let $L_i=\{i,i+1,i+3\}$. These seven masks meet pairwise and omit each index four times. Use $N=\ceil{k/4}$ packets of seven distinct points, giving them omission masks $L_0,\ldots,L_6$. There is room with at most one mark since $7N\le2k-19$. In each of ten packets assign $L_0,L_1,L_2$ to ordinary points of one block and $L_3,L_4,L_5$ to those of another, using each block once. Each of the two groups has empty common intersection. Thus these sixty points already meet every row in every block.
+
+Every row initially has size $4N$. Trim to $k$ retaining its entries among the sixty points. The resulting rows have positive weight because each contains at most one mark. Outside the packets, points miss all rows. Trimming only enlarges masks, so any two points miss a common row.
+
+\newpage
+\heading{5\quad Density and verification}
+\lead{Intersection and density.} Two disjoint $k$-sets here are complements. Complementation negates the weight. The complement of an anchor is a union of ten whole blocks and is no anchor, since any two anchors meet. This proves intersection and the density upper bound $1/2$.
+
+Any thirteen blocks have size at least $h+5b_5\ge13h/8>k$. Thus a $k$-set meeting at least thirteen blocks has nonzero weight. In a complementary pair whose two members both meet thirteen blocks, precisely one is selected. If a pair contributes nothing, at least one member misses eight blocks. Such blocks have size at least $h$, so for a uniform random $k$-set, the probability of missing some eight is at most
+\[
+  \binom{20}{8}\frac{\binom{2k-h}{k}}{\binom{2k}{k}}
+    \le\binom{20}{8}(1-h/(2k))^k\le\binom{20}{8}(5/8)^k .
+\]
+This bounds the density deficit. Uniform weight $1/k$ on each point gives a fractional transversal of weight two. Summing the six anchor constraints counts each point three times, proving the matching lower bound.
+
+\lead{Relation to the original review.} In [1] the special requirements are exactly the eight-block neighborhoods in the $2,2$ split of Section 3, for the fifteen choices of $A$ and three splits of each. The original modular rule satisfies separation as well. If the incidence of a list is constant on each block and the marked count of each block is divisible by seven, the total marked incidence is divisible by seven. Every additional position contributes residue one and every anchor residue zero. With fewer than seven positions there can be no additional one. This proves the protection step of [1] for every permitted rank, independently of any finite search.
+
+\lead{Scope of the checks.} In \texttt{Anchors.lean}, \texttt{originalProtection} and \texttt{weightedProtection} prove the general four-anchor implication under the explicit incidence, weight or residue, and matching assumptions. The file also proves the uniqueness criterion, arithmetic bounds and failure criteria. Constructing the point sets, proving the available supply, and the density and fractional claims are written proofs. The Python check builds the witnesses and independently tests the resulting point sets, including the $k=97$ boundary.
+
+\lead{Credits.} Fernando Moreno Ruiz directed the project. OpenAI Codex with native agents developed, reviewed and formalized the arguments. The AI role Berta Requena proposed the weighted extension. See [1] for the modular construction and earlier examples. Claude Opus 5.5 assisted earlier project work. We claim no human verification or priority.
+
+\heading{References}
+{\small
+\refitem{1}{F. Moreno Ruiz, project lead. \href{https://github.com/f3rnandomoreno/erdos-644-transversal-bounds/tree/c8bf59e1206832edfeca934a0b121a0c8788502e/anchors}{A four-anchor obstruction for the seven-edge transversal problem}, Sections 2--5 and 7. See also the \href{https://erdosproblemaday.com/submission/5pfhbu}{review of 5pfhbu}.}
+\refitem{2}{F. Moreno Ruiz, project lead. \href{https://github.com/f3rnandomoreno/erdos-644-transversal-bounds/tree/9ba0e4ca13d16beaf997c67ac5c176006c08f3a3/pressure}{Six positions and pressure on four rows}, Sections 1 and 6.}
+}
+\end{document}

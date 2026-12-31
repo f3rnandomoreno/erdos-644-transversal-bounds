@@ -1,0 +1,163 @@
+{
+  "free": [
+    "0x1a2f25acb39a732ea5f0ba9732ae71cabb1752ce55f0140c",
+    "0x265e0b696326e61c6ba1762e256ca396722ec58cb3a1edf9",
+    "0xeb897e2ca5ec8b9e70aee5c8be94b2ee49dcb29770a1c02",
+    "0x1c712ec5d0bc9532ce51ccb917c2d25cc9399742e651f9f5",
+    "0x8e69c8ba9782ea58cab9872ae85e8b896b30ea5c4abf1fb",
+    "0x2c9b9271ae25d8b295b22e59c2b99722da45c6b915be5f7",
+    "0x497b24e79c4bb9742fa54cbb9473ae45f8a99e722fa080e"
+  ],
+  "lengths": [
+    9,
+    9,
+    9,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10
+  ],
+  "replies": [
+    [
+      "0x1ffffffffffffffffff",
+      "0x20fbfeffbfeffbfeffbfeffbfeffa000000000000000000"
+    ],
+    [
+      "0x3fbfeffbfdfeff7fbfdfe",
+      "0x1fbfeffbfeffbfeffbfeffbfec00010040201008040201"
+    ],
+    [
+      "0x3fffffffffffffffffe000000000000000000000000",
+      "0x3fbc000000000000000001bfeffbfeffbfdfeff7fbfdfe"
+    ],
+    [
+      "0x1555555555555555555555555555555555555",
+      "0xbfeffbfeaaaaaaaaaaaaaaaaaaaaaaaa8aaaa2aaa8aa"
+    ]
+  ],
+  "triples": {
+    "11": [
+      "0xfffff00000fffff003ff00002fffff00bfe0200003fe7e",
+      "0x6ff800003feffbfeff800003feff3fdfcff003fd80",
+      "0x27f800003feffbfeff800003fcffbfeff00000ff003fd80",
+      "0x201bfeffbfeff800003feffbfcff800003fdfcff0000000"
+    ],
+    "13": [
+      "0xfffff003ff00000fffff003ff00802ffc0000ff80bfe7e",
+      "0x6ffbfeff800003feffbfeff000003fc00ff7f3fd80",
+      "0x27f800003feffbfeff800003feff3fcffbfc0000003fd80",
+      "0x201bfeff800003feffbfeff800003fcffbfc00ff7f00000"
+    ],
+    "14": [
+      "0xffc00ffc00ffc00ffc00ffc02ffffe02ff80bfefe",
+      "0xbfeffbfeff800003feffbfeff8000000000ff7f3fd00",
+      "0x1bfeff800003feffbfeff800003fcffbfdfc00003fd00",
+      "0x8000001effbfeff800003feffbfcffbfdfcff7f00000"
+    ],
+    "19": [
+      "0x3ff00000ffc00fffff003ff003ff0080000005ffff80bfefe",
+      "0x6ff80000000003feffbfeffbfeff3fe0000000ff7f3fd00",
+      "0x1effbfeffbfeff80000000003fe003f9feff7f3fd00",
+      "0x200bfeffbfeff800003feffbfeff3fe003f9fe000000000"
+    ],
+    "21": [
+      "0x3ff00000fffff00000fffff00000003ff00bfe02017fffefe",
+      "0x6ff800003feff800003feffbfe003feff3fdfc00003fd00",
+      "0x1effbfeffbfeff800003fe00000003fdfcfe7fbfd00",
+      "0x200bfeff800003feffbfeffbfe003feff00000fe7f80000"
+    ],
+    "22": [
+      "0xffc0000000ffc00ffc00fffff003ff00805ff017fffefe",
+      "0x6ff800ffbfeff800003feff800003feff3f9fe00003fd00",
+      "0x2ff800ff800003feffbfeffbfeff8000000000fe7fbfd00",
+      "0x81effbfeff800003feffbfeff3f9fefe7f80000"
+    ],
+    "25": [
+      "0x3ff003ff00000ffc00ffc00003ff003ff00bfe02ff809fdff",
+      "0x207bfeff80000000003fe003feffbfeff3fdfcff7f00000",
+      "0x1effbfeffbfeffbfe0000000000003fdfcff7f201fe",
+      "0x23f800003feffbfeffbfe003feffbfeff000000000201fe"
+    ],
+    "26": [
+      "0xffc00ffc0000000fffff00000fffff00805ffff809fdff",
+      "0x207bfeff800ff80000000003feffbfeff3f9feff7f00000",
+      "0x2ff80000000ffbfeffbfeffbfeff8000000000ff7f201fe",
+      "0x6ff800ffbfeffbfeff800003feff3f9fe0000201fe"
+    ],
+    "28": [
+      "0xffc00ffc00ffc00003ff003ff00002ffffe02017fdfdff",
+      "0x207bfeff80000000ff800003feffbfcffbfdfcfe7f80000",
+      "0x6ff800003feff800ffbfeff800003fcffbfdfc0000201fe",
+      "0x2ffbfeff800ffbfeffbfeff8000000000fe7fa01fe"
+    ],
+    "35": [
+      "0x3ff003ff003ff0000000000ffc00fffff00805ffff80bfefe",
+      "0x6ffbfeffbfeffbfe0000000000003feff00000ff7f3fd00",
+      "0x3e003feffbfeffbfeff3f9feff7f3fd00",
+      "0x2009feffbfeffbfe003feffbfeff800003f9fe000000000"
+    ],
+    "37": [
+      "0x3ff003ff00000003ff00000fffff00002ffffe02017fffefe",
+      "0x2ffbfeffbfe003feff800003feff800003fdfc00003fd00",
+      "0x3e00000003feffbfeffbfcffbfdfcfe7fbfd00",
+      "0x200bfeffbfe003feffbfeff800003fcff80000fe7f80000"
+    ],
+    "38": [
+      "0xffc00fffff003ff0000000000ffc02ffc05ff017fffefe",
+      "0x2ffbfeff800003feff800ffbfeff800003f9fe00003fd00",
+      "0x6ffbfeffbfeff80000000ff800003fcff80000fe7fbfd00",
+      "0x207bfeff800ffbfeffbfcffbf9fefe7f80000"
+    ],
+    "41": [
+      "0x3ff00000003ff003ff003ff00000ffc02ffffe02ff809fdff",
+      "0x203bfe003feffbfeffbfeff80000000003fdfcff7f00000",
+      "0x3e0000000000003feffbfeffbfcffbfdfcff7f201fe",
+      "0x23fbfe003feffbfeff800003feffbfcff800000000201fe"
+    ],
+    "42": [
+      "0xfffff00000fffff00000ffc0000002ffc05ffff809fdff",
+      "0x203800003feffbfeffbfeff800ff800003f9feff7f00000",
+      "0x6ffbfeffbfeff8000000000000ffbfcff80000ff7f201fe",
+      "0x6ff800003feffbfeff800ffbfcffbf9fe0000201fe"
+    ],
+    "44": [
+      "0xfffff003ff00000ffc00ffc02ffc00003fe02017fdfdff",
+      "0x203800003feffbfeffbfeff80000000ffbfdfcfe7f80000",
+      "0x6ffbfeff800003feff800003fcff800ffbfdfc0000201fe",
+      "0x6ffbfeff800003feffbfcff800ff80000fe7fa01fe"
+    ],
+    "49": [
+      "0x3ff003ff003ff003ff003ff003ff00805ff017fdfdff",
+      "0x2000021fbfeffbfeffbfeffbfeffbfeff00000000000000",
+      "0x3e000000000000000003feffbfeffbfeff3f9fefe7fa01fe",
+      "0x1e003feffbfeffbfeff8000000000000003f9fefe7fa01fe"
+    ],
+    "50": [
+      "0x3ff00000ffc00fffff00000ffc02fffff0080000017fcfdff",
+      "0x2009feffbfeffbfeffbfcffbfeff001fe000000000",
+      "0x6ffbfeffbfeff8000000000000003feff001fefe7fb01fe",
+      "0x6ff80000000003feffbfeffbfcff80000001fefe7fb01fe"
+    ],
+    "52": [
+      "0x3ff00000fffff00000ffc00fffff00802ffc05ff00000fdff",
+      "0x2009feffbfeffbfeffbfeff3fcff80000007f80000",
+      "0x6ffbfeff800003feff800003feff000003f9fe007fb01fe",
+      "0x6ff800003feff800003feff800003fcffbf9fe007fb01fe"
+    ],
+    "56": [
+      "0x3ff003ff00000ffc00fffff00002ffc02ffc05ff3f7fc0000",
+      "0x2009feffbfeffbfeffbfcffbfcff800000000001fe",
+      "0x2ff800003feffbfeffbfeff80000000003f9fec07f801fe",
+      "0xeffbfeff8000000000000003fcffbfcffbf9fec07f801fe"
+    ],
+    "7": [
+      "0xffc00fffff003ff00000fffff00bff00bfe02ff9f80000",
+      "0xeffbfeff800003feff3feff3fdfcff603fc00",
+      "0x23fbfeff800003feffbfeff800003feff00000ff603fc00",
+      "0x201bfeffbfeff800003feffbfeff000003fdfc00003fc00"
+    ]
+  }
+}
