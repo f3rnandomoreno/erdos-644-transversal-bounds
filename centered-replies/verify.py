@@ -60,7 +60,10 @@ local = [
     "ChordModulus",
     "ChordLimit",
     "ChordComparison",
-    "RankFamily"
+    "RankFamily",
+    "ShiftedChoice",
+    "ShiftedPrice",
+    "TwinPrice"
 ]
 modules = list(shared) + local
 if len(set(modules)) != len(modules):
@@ -191,6 +194,18 @@ with TemporaryDirectory() as temp:
         "BadLayer",
         "57*(4*m+1)+9 := by",
         "57*(4*m+1)+8 := by"
+    ],
+    [
+        "TwinPrice",
+        "BadPrice",
+        "7*T+(quad R).card ≤ 6*k+1 ∨\n    82*T+14*(quad R).card ≤ 71*k+11 := by",
+        "7*T+(quad R).card ≤ 6*k+1 ∨\n    82*T+14*(quad R).card ≤ 71*k+10 := by"
+    ],
+    [
+        "ShiftedChoice",
+        "BadExposure",
+        "(F ∩ (P ∩ G)).card + (F \\ P).card ≤ u ∧",
+        "(F ∩ (P ∩ G)).card + (F \\ P).card < u ∧"
     ]
 ]:
         data = (root / (target+".lean")).read_text()

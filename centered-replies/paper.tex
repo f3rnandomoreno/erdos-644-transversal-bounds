@@ -21,7 +21,7 @@ For $\lambda\ge0$, let $q$ minimize the number of degree-four points over six-ro
  6T\le5k+1 &\ \Longrightarrow\quad 66T+10q\le57k+9,\tag{2}\\
  6T\le5k+1,\quad q>0 &\ \Longrightarrow\quad 38T+6q+2t\le33k+7.\tag{3}
 \end{align}
-The constants $1,9$ in (1)--(2) are attained simultaneously. For $q=0$ we will need other tests.
+The constants $1,9$ in (1)--(2) are attained simultaneously. Section 19 extends (1) to $16T\le13k+16$ under $6T\le5k+1$.
 
 \nxt{2\quad Bounds independent of the minimum}
 \lead{The elementary rank bound.} If $T>k$, take disjoint rows $A,B$ by a veto on the first. Bisect each row as evenly as possible. Each union of a half of $A$ and a half of $B$ has size at most $k+1\le T$. Take replies to the four unions. A pair meeting $A,B$ has one point in each row and misses one of those four replies, contrary to $P_7$.
@@ -490,9 +490,60 @@ Thus $34$ occurs in two distinct triples as well. Maximality forces $m=1$, $h_1=
 
 Take $T=\tau-1=3m+1$. Every admissible six-list gives $6k\le3(7m+2)+q_R$, where $q_R$ counts its quadruple points. The bound $q\le3d$ from [1] now gives $q=3m$. Substitution gives equality in (1) and (2). The excess $\lambda$ is only one here. These examples do not establish sharpness of the slopes.
 
-\lead{For fixed positive excess.} With $T=\floor{(3/4+\varepsilon)k}$ and $0<\varepsilon\le1/20$, (1) gives $q\le(3/4-7\varepsilon)k+O(1)$. The previous slopes in magnitude were $5$ in [2] and $67/13$ in [3] over their respective ranges. The slope $33/5$ in (2) applies up to $\varepsilon=1/12$. At $k=13{,}000$, $T=9{,}880$, the upper bounds from [3], (3) at $t=0$, (2) and (1) are $9{,}079$, $8{,}927$, $8{,}892$ and $8{,}841$. This compares inequalities only. No such family is asserted.
+\lead{For fixed positive excess.} With $T=\floor{(3/4+\varepsilon)k}$ and $0<\varepsilon\le1/16$, (1) with Section 19 gives $q\le(3/4-7\varepsilon)k+O(1)$. The previous slopes in magnitude were $5$ in [2] and $67/13$ in [3] over their respective ranges. The slope $33/5$ in (2) applies up to $\varepsilon=1/12$. At $k=13{,}000$, $T=9{,}880$, the upper bounds from [3], (3) at $t=0$, (2) and (1) are $9{,}079$, $8{,}927$, $8{,}892$ and $8{,}841$. This compares inequalities only. No such family is asserted.
 
-\nxt{19\quad Formal scope and provenance}
+\nxt{19\quad A pair of minimum intersection}
+\lead{Theorem 6.} Suppose $\lambda\ge0$, $q>0$ and $6T\le5k+1$. Then
+\[
+ \boxed{\quad 7T+q\le6k+1\qquad\text{or}\qquad82T+14q\le71k+11 .\quad} \tag{26}
+\]
+If $16T\le13k+16$, the first inequality always holds. Indeed its failure gives $7T+q\ge6k+2$, forcing $16T\ge13k+17$ by the second. Thus the slope in (1) holds through $T/k=13/16$. At $T/k=5/6$, (26) gives $q/k\le4/21+O(1/k)$, improving the $1/5$ from (2). For $k=12{,}000$ and $T=10{,}000$ the respective ceilings are $2{,}286$ and $2{,}400$.
+
+\lead{Two applications of (18).} Assume $7T+q\ge6k+2$. Then $q\ge d+1$ by $6T\le5k+1$, while $5T>4k+2$ by (1). Choose rows $A,B$ minimizing $m=|A\cap B|$ over all pairs. We have $m\le d$. Take $C$ from (4). Write $I=A\cap B$ and use $X,K,j,P$ from Section 10, with $x=|X|$. In particular
+\[
+  2x\ge6T-k-1,\qquad |P|+x+j=3k .
+\]
+In (18) the second alternative implies the first since $6T\le5k+1$. If $q\ge d+j$, we get $8T+2q+2x\le11k+1$, contradicting the lower bounds for $q$ and $x$. Hence $q<d+j$.
+
+Veto $I$ and as much more of $P$ as fits. The reply $G$ misses $I$ and has $g=|P\cap G|\le\pos{|P|-T}$. Every point of $C\cap G$ inside $A\cup B$ lies in $P\cap G$. By minimality,
+\[
+ m\le|C\cap G|\le g+|G\sm(A\cup B)|,\qquad |A\cup B\cup G|\ge2k-g .
+\]
+For $A,B,G$ the common intersection is empty, so $q\ge d$ allows (18). It gives
+\[
+ 8T+2q\le7k+1+2g . \tag{27}
+\]
+Since $8T+2q\ge7k+3$, we have $g>0$. Set $s=|P|-T$ and $e=4k-x-2T-q=s+d+j-q$. Then $0<g\le s<e<d$. The last step holds since $e\ge d$ would give $T+q+x\le3k$, already excluded above by the lower bounds alone.
+ 
+\nxt{20\quad Moving the threshold for a change of anchor}
+For any row $G'$ missing $K$ with $g'=|P\cap G'|\le s$, (15) applies to every row $F$ since $j+s=q+e-d<q$. As in (16), $Y'=P\cup G'$ has size $k+T+c'$ with $c'=s-g'$ and leaves at most $a'=e-c'$ points outside on each row. Use $Y,c,a$ for the original $G$. Set
+\[
+ \eta=1+\floor{\pos{a-2g}/2},\qquad u=\floor{(k-\eta+1)/2}.
+\]
+Thus $k-\eta\le2u\le k-\eta+1$ and $2u+a\le k+\eta+2g$. Also $2d\le u\le k-j$ since $k\ge5d$, $a<d$ and $j\le d$.
+
+Veto $k-u$ points of $G\sm P$ and $T-k+u$ points of $P$ including $P\cap G$. Both fit since $g\le d$. For the reply $F$,
+\[
+ n=|F\sm P|\ge u-s,\qquad |F\cap G|\le u-g,\qquad F\cap P\cap G=\varnothing .
+\]
+
+\lead{When $n>u$, keep $G$.} Put $f=|F\sm Y|\le a$. Then $|F\cap G|=n-f$, giving
+\[
+ k-a-2c-\eta\le 2n-f=2|F\cap G|+f\le 2u-2g+a\le k+\eta.
+\]
+
+\lead{When $n\le u$, replace $G$.} Expose exactly $s$ points of $P\sm K$, of which $u-n$ lie in $F$. Both parts fit as in Section 11, using $d+j\le u\le k-j$. Veto the other points of $P$. The reply $G'$ misses $K$ and satisfies $g'\le s$. With $f'=|F\sm Y'|$ and $\delta$ counting the exposed points in $F$ missed by $G'$, we have $|F\cap G'|=u-f'-\delta$, where $0\le\delta\le c'$. Thus
+\[
+ k-a'-2c'-\eta\le 2|F\cap G'|+f'\le k+\eta .
+\]
+
+\lead{Conclusion.} Either way (11) gives $\lambda\le2e+\eta$. If $\eta=1$ we get the excluded inequality $8T+2q+2x\le11k+1$. Otherwise $2\eta\le d+j-q-g+2$, giving $9T+q+g\le7k+4e+j+2$. Substitute $e$ and use $j+g+x+T\le3k$ to deduce
+\[
+ 18T+5q+2g+5x\le26k+2 .
+\]
+Using (27) gives $26T+7q+5x\le33k+3$. Double and substitute (4) to obtain the second bound of (26). This proves Theorem 6.
+
+\nxt{21\quad Formal scope and provenance}
 \lead{Dependence on the global question.} Any hypothetical family resisting $(3/4+\varepsilon)k$ points for fixed $\varepsilon>0$ must pass all the applicable tests above. We have no general lower bound on $q$ of the required size. A core with $c,w=o(k)$ would suffice by (6), and (9) excludes sufficiently cheap fractional covers. The existence of such a core or cover in every remaining family is unresolved. The case $q=0$ can pass strong tests on simultaneous traces even in examples that fail $P_7$ [7].
 
 \lead{Lean 4.36.0.} The modules use the definitions of [1]. Main entry points are as follows. In the weight entries the namespace is \texttt{CoverWeights} or \texttt{CoverWeights.Chord}.
@@ -510,6 +561,7 @@ Parity and transfer &\texttt{BalancedStart.fit}, \texttt{FlexMove.transfer},\\
  &\texttt{FlexRoutes.finish}\\
 Fifth row and exposure &\texttt{TripleCharge.test}, \texttt{GeneralCenter.main}\\
 Theorem 4 &\texttt{ChordBound}, \texttt{ChordModulus}, \texttt{ChordLimit}\\
+Theorem 6 &\texttt{ShiftedChoice}, \texttt{ShiftedPrice}, \texttt{TwinPrice}\\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -517,8 +569,8 @@ For Theorem 4 the code uses rational weights, targets and errors. For finite $V$
 
 \lead{Origins of the proof.} The stars and matchings come from [4]. The path strategy is from [5]. The improved coefficient $2/3$ and the reallocation following two replies appear in [6]. The reduction to heavy points is from [5,6]. Here we use a centred first reply, joint rounding of two matching costs, and three orders of the remaining queries. The second choice of support in Section 11 and the comparison using an exterior-maximizing row in Section 16 serve different applications of that construction.
 
-\nxt{20\quad Contributions and references}
-Fernando Moreno Ruiz directed the project. OpenAI Codex and its native agents developed, wrote, reviewed and formalized the arguments of this paper. GPT-6.3 Astra Persistent was the requested configuration. The parallel work supplied the prescribed-star estimate, the initial fifth-row reduction, integer transfers, the balanced pair, the equality checks and the proof by two slopes. The coordinator developed the routing proof, the choice of a second support, the extension to common intersections, the rounding with a prescribed parity and the first weighted veto.
+\nxt{22\quad Contributions and references}
+Fernando Moreno Ruiz directed the project. OpenAI Codex and its native agents developed, wrote, reviewed and formalized the arguments of this paper. GPT-6.3 Astra Persistent was the requested configuration. The parallel work supplied the prescribed-star estimate, the initial fifth-row reduction, integer transfers, the balanced pair, the equality checks, the proof by two slopes and the shifted anchor in Sections 19--20. The coordinator developed the routing proof, the choice of a second support, the extension to common intersections, the rounding with a prescribed parity and the first weighted veto.
 
 Claude Code agents using Opus 5.5 developed the earlier path strategy in [5]. The complete example and its proof in [5, Section 7] were due to OpenAI Codex. The file \texttt{RankFamily.lean} adapts the proof of $P_7$ from the earlier \href{https://github.com/f3rnandomoreno/erdos-644-transversal-bounds/tree/cf38e58c2d8fd105183528ba0b154513aef785ca/cores-lean}{Lean project}, credited there to Claude Code agents using Opus 5.5. We have included the adaptation so the two equalities can be checked together with $P_7$. No independent human review or claim of absolute priority is made.
 

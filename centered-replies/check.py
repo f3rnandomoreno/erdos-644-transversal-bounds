@@ -228,6 +228,46 @@ def chord():
     return roots,small,large
 
 
+
+def shifted():
+    # Test the endpoints of both centred intervals for all possible counts.
+    keep = replace = 0
+    for d in range(1,21):
+        for k in range(5*d,6*d+2):
+            for e in range(1,d):
+                for s in range(1,e):
+                    for g in range(1,s+1):
+                        c, a = s-g, e-s+g
+                        eta = 1+max(0,a-2*g)//2
+                        u = (k-eta+1)//2
+                        assert 2*d <= u <= k-d
+                        assert k-eta <= 2*u <= k-eta+1
+                        assert 2*u+a-2*g <= k+eta
+                        # Keeping G gives n-f <= u-g, with f <= a.
+                        for n in range(u+1,u-g+a+1):
+                            for f in {n-u+g,a}:
+                                assert k-a-2*c-eta <= 2*n-f <= k+eta
+                                keep += 1
+                        # Replacing G leaves f' <= e-c', delta <= c'.
+                        for cp in range(s+1):
+                            for f in {0,e-cp}:
+                                for loss in {0,cp}:
+                                    assert k-e-cp-eta <= 2*u-f-2*loss <= k+eta
+                                    replace += 1
+    # Compare both affine estimates after integer rounding.
+    cases = 0
+    for k in range(1,2401):
+        for T in range((3*k+3)//4,(5*k+1)//6+1):
+            worst = max(6*k+1-7*T,(71*k+11-82*T)//14)
+            if 16*T <= 13*k+16:
+                assert worst == 6*k+1-7*T
+            if 16*T >= 13*k+3:
+                assert worst == (71*k+11-82*T)//14
+            cases += 1
+    assert (71*12000+11-82*10000)//14 == 2286
+    return keep, replace, cases
+
+
 if __name__ == "__main__":
     print("Prescribed and centered partitions:", partitions())
     print("Three transfer cases:", routes())
@@ -235,3 +275,4 @@ if __name__ == "__main__":
     print("Rational weights and sharp layers:", weights())
 
     print("Limiting ratios and both slopes:", chord())
+    print("Both anchor choices and disjunction:", shifted())
