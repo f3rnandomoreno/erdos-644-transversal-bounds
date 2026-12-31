@@ -1,0 +1,94 @@
+\input{style}
+\newcommand{\shorttitle}{Four rows and six positions}
+\begin{document}
+\startpaper{Four rows force a gap in the six-row minimum}{Consider a $k$-uniform family in which every seven or fewer rows have a two-point transversal. Suppose the transversal number exceeds an integer $T$ with $3k+2\le4T\le4k$. Every pair meeting in at most $\ceil{k/2}$ points extends to four rows whose union has at least $3T+1-\ceil{k/2}$ points. The first three have empty intersection. If $q$ is the minimum number of degree-four points on six positions of maximum degree four, then $q=0$ or $10T+2q<9k$. The proof includes a parity argument at equality and a Lean~4 certificate.}
+
+\heading{1\quad Statements and scope}
+A row is a $k$-element set in a family $\HH$ on an arbitrary ground set. Lists permit repetitions. A pair covers a list if each row contains at least one of its two points. The points may coincide. Write $P_7$ for the condition that each list of at most seven rows admits a covering pair. We assume
+\[
+ P_7,\qquad \tau(\HH)>T,\qquad 3k+2\le4T\le4k .
+\]
+Thus every set of size at most $T$ (a \emph{veto}) has a disjoint row (a \emph{reply}). Set $c=\ceil{k/2}$, $d=k-T$ and $\lambda=4T-3k$.
+
+\lead{Theorem 1.} For every $A,B\in\HH$ with $|A\cap B|\le c$, there are $U,V\in\HH$ such that
+\[
+ A\cap B\cap U=\varnothing,\qquad
+ |A\cup B\cup U\cup V|\ge 3T+1-c. \tag{1}
+\]
+Every $A$ has such a partner $B$. In fact, a reply to $T$ points of $A$ meets it in at most $d$ points.
+
+\lead{Theorem 2.} Minimize the number $q$ of points of degree four among all six-row lists of maximum degree at most four. Degrees count positions. Put $\rho=3d-q$. Then
+\[
+ \boxed{\quad q=0\quad\text{or}\quad 10T+2q<9k .\quad} \tag{2}
+\]
+For $q>0$ this is $\lambda<2\rho$. The restriction is independent of which positions contain degree-four points and requires no minimization of covering pairs.
+
+\lead{Relevance to the conjecture.} For $T=\floor{(3/4+\varepsilon)k}$, fixed $0<\varepsilon<1/4$ and large $k$, (2) bounds any positive minimum by $(3/4-5\varepsilon)k+O(1)$. The earlier bound [1] gave $(3/4-3\varepsilon)k+O(1)$. Smaller positive minima and the zero case remain possible under these estimates. Neither implies a contradiction here.
+
+\newpage
+\heading{2\quad Four vetoes and the parity at equality}
+Let $A,U,V$ be three rows. Partition their union into classes $X,Y,Z$ missing $A,U,V$, respectively. A covering pair of the three rows must lie in the union, with its endpoints in different classes. Indeed, no point belongs to all three rows.
+
+\lead{Four-veto rule.} Write $w=|X|+|Y|+|Z|$. Then $w\ge2T$. If $w=2T$, the three classes cannot all be even.
+
+\begin{proof}
+Split the classes as evenly as possible. Give each point the label of its half in this table.
+\[
+\begin{array}{c@{\qquad}ccc}
+\toprule
+ &X&Y&Z\\ \midrule
+\text{Larger or tied half}&12&13&23\\
+\text{Other half}&34&24&14\\ \bottomrule
+\end{array}
+\]
+For each index take the points whose label contains it. If $h$ classes are odd, each such veto has size at most $(w-h)/2+\min(h,2)$, because the larger labels form a triangle. This fits when $w<2T$, or when $w=2T$ and $h=0$. Every two labels from distinct classes intersect. Four replies would therefore destroy all covering pairs, contradicting $P_7$.
+\end{proof}
+
+\lead{Recolouring rule.} At $w=2T$, if two classes are odd, each is contained in the row missed by the other. Otherwise move a point to the other class. All three sizes become even, contradicting the four-veto rule.
+
+\lead{Lemma 3.} Let $A=Y\mathbin{\dot\cup}Z$ with $|Y|=c$, $|Z|=\floor{k/2}$, $U\cap Y=V\cap Z=\varnothing$. For odd $k$ assume also that some $x\in U\sm A$ is absent from $V$. Then $|A\cup U\cup V|>2T$.
+
+\begin{proof}
+Put $X=(U\cup V)\sm A$. Only $w=2T$ needs attention. In that case $|X|=2T-k$ and
+\[
+ |X|+|Y|\ \ge\ |X|+|Z|=2T-c>k .
+\]
+For even $k$, $X$ is even, so $Y,Z$ must be odd. Hence $Y\subseteq V$ and $Z\subseteq U$. Choose $x\in X\sm U$, possible by the displayed inequality. Then $x\in V$. Move $x$ from $X$ to $Y$. The new $X$ and $Z$ are odd, whence $X\sm\{x\}\subseteq V$ in the original notation. This would give $X\cup Y\subseteq V$.
+
+For odd $k$, $X$ is odd. The specified $x\in X\sm V$ shows that $Z$ is even. Thus $Y$ is odd and $X\subseteq U$. Move $x$ to $Z$. Now $Z\cup\{x\}$ and $Y$ are odd, so $Z\subseteq U$ as well. This gives $X\cup Z\subseteq U$, again impossible.
+\end{proof}
+
+\lead{Pressure for an empty intersection [1].} Take four rows with empty common intersection and union size $u$. Let $Y\subseteq X$ be their levels of degree at least three and at least two, of sizes $y,x$. Thus $x+y=4k-u$. Veto up to $T$ points of $X$, prioritizing $Y$. A reply $E$ creates $j=|Y\cap E|\le(y-T)_+$ quadruples and leaves $s=y+|X\cap E|-j$ points of degree at least three, with $|X\cap E|\le(x-T)_+$. Here $b_+=\max(b,0)$.
+
+Since $y\le4k/3\le2T$, the next veto can take all $j$ quadruples, then as many triples as fit. The resulting six have maximum degree at most four. If $x\le T$ there are no quadruples. Otherwise
+\[
+ q\le j+(s-T)_+=\max(j,y+|X\cap E|-T)\le(4k-u-2T)_+ .
+\]
+This is the only part of the four-row pressure estimate needed below.
+
+\newpage
+\heading{3\quad From a prescribed pair to the minimum}
+\begin{proof}[Proof of Theorem 1]
+Choose $Y\subseteq A$ of size $c$ containing $A\cap B$ and set $Z=A\sm Y$. Choose $J\subseteq B\sm A$ of size $T-c$, possible since $T\le k$. Take $U$ disjoint from $Y\cup J$. For even $k$ take $V$ disjoint from $Z\cup J$. For odd $k$ the latter veto has size $T-1$. Add one point of $U\sm A$, which exists since $U$ misses the nonempty set $Y\subseteq A$ and $|U|=|A|$. Lemma 3 gives at least $2T+1$ points in $A\cup U\cup V$. Adding $B$ contributes at least the $T-c$ points of $J$. Also $U$ misses $A\cap B$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem 2]
+A list exists by duplicating three rows of empty common intersection, available by Theorem 1. A minimum follows by well-ordering. Assume $q>0$. The pressure calculation on the preceding page gives, for four rows of empty common intersection,
+\[
+ |A\cup B\cup U\cup V|+2T+q\le4k.
+\]
+Use the four rows in (1). We obtain $5T+q\le4k+c-1$. Multiplication by two and $2c\le k+1$ prove (2).
+\end{proof}
+
+\lead{Boundary.} The margin $\lambda\ge2$ matters. In the complete layer of $(4m+1)$-sets on $7m+2$ points, $m\ge1$, one has $P_7$ [2], $\tau=3m+2$ and $T=3m+1$. Counting incidences at a minimum gives $6k\le3(7m+2)+q$. Thus $q=3m$ by [1]. Here $\lambda=1$ and $\rho=0$.
+
+\lead{Verification and credits.} The four-veto construction follows the three-colour method [3,4]. Our argument uses a spare veto point in odd rank to force strictness, then combines (1) with [1]. Fernando Moreno Ruiz directed the project. OpenAI Codex and its native subagents developed the argument, reviewed it and produced the Lean proof and text. The project used GPT-6.3 Astra for [1]. Claude Opus 5.5 contributed to earlier stages, including the almost-core work [2]. The Lean certificate imports the checked proof of [1] and proves Theorems 1 and 2. The boundary example uses [2] separately. No independent human review or claim of priority is made.
+
+\heading{References}
+{\small
+\refitem{1}{F. Moreno Ruiz, project lead. \href{https://github.com/f3rnandomoreno/erdos-644-transversal-bounds/tree/9ba0e4ca13d16beaf997c67ac5c176006c08f3a3/pressure}{Six positions and pressure on four rows}, Theorems 1--2, 30 December 2026.}
+\refitem{2}{F. Moreno Ruiz, project lead. \href{https://github.com/f3rnandomoreno/erdos-644-transversal-bounds/tree/c8bf59e1206832edfeca934a0b121a0c8788502e/cores}{Anchored almost-cores and fractional covers under $P_7$}, Section 7, and its \href{https://github.com/f3rnandomoreno/erdos-644-transversal-bounds/tree/c8bf59e1206832edfeca934a0b121a0c8788502e/cores-lean}{Lean supplement}.}
+\refitem{3}{L. L\'opez Sanz, project lead, and OpenAI Codex. \href{https://github.com/llopez-s/erdos-644-adaptive/blob/7d6fbd8122009cc50d1ac05be72ea4edf771a2f8/cores/paper.tex}{Three initial edges and an almost-core bound for property $(7,2)$}, Lemma 2, and \href{https://github.com/llopez-s/erdos-644-adaptive/blob/7d6fbd8122009cc50d1ac05be72ea4edf771a2f8/projection/paper.tex}{Projected traces and prescribed intersections}, Section 4.}
+\refitem{4}{A. Srivastava. \href{https://github.com/cartiyoungercousin/erdos644/blob/17918477a813cf1ef76d862fb677d8a5fee18fc8/reports/PAPER.tex}{Transversals of uniform families with property $(7,2)$}, Lemma P1. See also the \href{https://erdosproblems.ai/wiki/research/erdos_644/forbidden_distances}{forbidden-distance notes} and \href{https://github.com/f3rnandomoreno/erdos-644-transversal-bounds/tree/c8bf59e1206832edfeca934a0b121a0c8788502e/fano}{the prescribed-triple argument}.}
+}
+\end{document}
