@@ -1,0 +1,163 @@
+\input{style}
+\newcommand{\shorttitle}{Pair minima and strict slack}
+\newcommand{\degp}{\operatorname{deg}}
+\newcommand{\nk}{\mathcal N}
+\begin{document}
+\startpaper{Pair minima and strict five-row slack}{A six-row list minimizes the number of degree-four points and then the number of covering pairs. With four active positions, we prove strict slack at every original active deletion in a finite range, with no equality assumption on a second parameter. We also explain why the complete layers tested in the review of [1] cannot supply an example, for every rank in that series. Both theorems have Lean proofs. We give a separate proof guide to the earlier exclusions and specify their remaining scope.}
+
+\heading{1\quad Two minima on six positions}
+Let $\HH$ consist of $k$-element rows on any ground set. Suppose every set of at most $T$ points, called a veto, has a disjoint row, called a reply. This means $\tau(\HH)>T$. Use integers
+\[
+  k=4d+\lambda,\qquad T=3d+\lambda,\qquad d\ge1,\quad \lambda\ge0 .
+\]
+Erd\H os 644(i) also assumes $P_7$, meaning that at most two points meet every row of any list of up to seven rows. The new exclusions below use resistance alone.
+
+A list of six rows is admissible if no point belongs to more than four positions. Repetition is allowed. Split a row into two nearly equal parts, take a reply to each part and duplicate the resulting three rows. This gives an admissible list. Among all admissible lists minimize the number $q$ of points of degree four. Among \emph{all} lists attaining $q$, minimize the number $e$ of unordered pairs meeting every row. Each pair uses two distinct points of the finite union. Both integer minima exist.
+
+Write $Q$ for the degree-four set in the chosen list and call positions meeting $Q$ active. A double or triple is a point of degree two or three. Let $B$ be the doubles in covering pairs. Put $\rho=3d-q$ and $t=T-q=\lambda+\rho$. The pressure estimate [2] gives $q+|B|\le3d$.
+
+\lead{Theorem 1.} If exactly four positions are active and $d>\lambda+2\rho$, then, for each active row $A_i$, there are at least $T+1$ triples outside $A_i$. Moreover
+\[
+                 \boxed{q+|B|+3\le 3d,\qquad \rho\ge3.}
+\]
+The deletions concern the original six rows. No hypothesis on $\beta$ from [1] is used.
+
+\lead{Theorem 2.} If all rows lie in a ground set of size $k+T$ and $\lambda<d$, then $q=3d$ and no list attaining both minima has four active positions.
+
+\lead{Role in Q1.} Theorem 1 forces a surplus of triples even before any directed replacement. Theorem 2 rules out a natural source of examples. Neither forces the existence of a pair minimizer with four active positions. The cases $q=0$, five or six active positions and larger slack remain relevant to the universal $3/4$ question.
+
+\newpage
+\heading{2\quad Charging pairs created by a deletion}
+Suppose four positions are active. Then each point of $Q$ occupies exactly those positions. For an active $i$, let $D$ be the triples outside $A_i$. We have $|D|\ge T$. Otherwise veto $D$ and one point of $Q$, then replace $A_i$ by a reply. This loses the marked point from $Q$ and creates no new degree-four point. For a contradiction suppose $|D|=T$.
+
+Call the other three active positions $J$ and the two inactive rows $U,E$. Outside $A_i$, let $X$ and $L$ be the points belonging to exactly three and exactly two positions of $J$, respectively. Write $x=|X|$, $y=|L|$. Let $W=D\cap U\cap E$. Every triple outside $A_i$ meets $J$. A point of $X$ is such a triple. Thus the incidences on $J$ pay for $3q$, one occurrence of every point of $D$, two more of each point of $X$ and at least one more of each point of $L$. Consequently
+\[
+ 3q+T+2x+y\le3k,\qquad 2x+y\le2\lambda+3\rho<T/2.                 \tag{1}
+\]
+Every point of $D$ outside $X\cup L$ lies in $W$. Therefore $|W|\ge T-x-y>T/2$ and $q=3d-\rho>T/2$.
+
+Let $e_5$ count pairs on the five retained rows. Each new pair avoids $A_i$ at both ends. One endpoint must cover at least two of $J$. Count by such an endpoint, allowing overcount.
+
+\lead{An endpoint in $X$.} It misses both inactive rows. A partner in $D$ must lie outside $X$. Any remaining partner belongs to $U\cap E$, has degree two and can pair with a point of $Q$ on the original six. It belongs to $B$, of size at most $\rho$. There are at most $T-x+\rho$ partners.
+
+\lead{An endpoint in $L$.} It misses some $j\in J$. The partner must lie in $A_j$ outside $Q$ and $X$. Indeed $Q$ lies in the omitted row. An $X$ partner would leave at least one inactive row uncovered, since the $L$ endpoint has degree at most three. This bounds the number by $k-q-x$. The bound includes partners covering just $j$ and one inactive row.
+
+Hence
+\[
+ g=e_5-e\le x(T+\rho-x)+y(d+\lambda+\rho-x).                    \tag{2}
+\]
+Writing $n=x+y$, we have $2g\le T(2x+y)+2x(\rho-n)$ because $2(d+\lambda+\rho)<T$. If $n\ge\rho$, (1) gives $4g\le T(T-1)$. If $n<\rho$, each endpoint has at most $k$ partners, so $g\le nk<2T^2/9$ since $\rho<T/6$ and $k\le4T/3$. In this case $T\ge6$. Thus, in both cases,
+\[
+                          g<\floor{T^2/4}.                      \tag{3}
+\]
+
+\newpage
+\heading{3\quad The loss and a direct comparison}
+\lead{Finishing Theorem 1.} The five retained rows have maximum degree three, with triple set $Q\cup D$ of size $q+T$. Veto $\floor{T/2}$ points of $Q$ and $\ceil{T/2}$ of $W$. Every cross pair covers the five rows. Appending a reply gives at most $q$ points of degree four, hence exactly $q$ by the first minimum. The new list must retain at least $e$ covering pairs by the second minimum. It lost every vetoed cross pair. This implies $e_5-e\ge\floor{T^2/4}$, contrary to (3).
+
+For the joint bound, let $S$ be the points of degree at least three. Write $r$ for the degree of a point, $r_0$ for its degree on $U,E$ and $j=4-r+r_0$ for the number of active rows missing it. Pointwise,
+\[
+  3j\,\mathbf{1}_S +4\,\mathbf{1}_{Q\cup B}\le r+3r_0 .
+\]
+This is equality on $S$. A double in $B$ occupies both inactive positions. Summing now gives $12(T+1)+4(q+|B|)\le12k$, as claimed.
+
+\lead{Proof of Theorem 2.} On $k+T$ points every $k$-set is a row, by vetoing its complement. For any admissible list the incidence count $6k\le3(k+T)+|Q|$ forces $|Q|\ge3d$. Partition the ground set into $C_1,C_2,C_3,Y,Z$ of sizes $d,d,d,2d+\lambda,2d+\lambda$. With $C=C_1\cup C_2\cup C_3$, take the six rows
+\[
+               (C\sm C_i)\cup Y,\quad (C\sm C_i)\cup Z
+                      \qquad (1\le i\le3).
+\]
+Here $Q=C$, so $q=3d$. A pair covers either by using different $C_i$ or by meeting both $Y$ and $Z$. Indeed each point of $C_i$ misses the two rows indexed by $i$, whereas a point of $Y$ or $Z$ misses one of these. The pair count is
+\[
+               3d^2+(2d+\lambda)^2<12d^2.
+\]
+If a first minimizer has four active positions, $U$ and $E$ lie in a set of size $k+T-q=k+\lambda$. Thus $|U\cap E|\ge k-\lambda=4d$. Pairing with $Q$ alone gives $12d^2$ or more, precluding the second minimum. \hfill$\square$
+
+\lead{The review example.} In the complete layer $k=4m+1$ on $7m+2$ points, $P_7$ holds [3] and $\tau=3m+2$. Set $d=m,\lambda=1$. For $m\ge2$ Theorem 2 explains the observed absence for $m=2,\ldots,5$ in [4]. The next page gives a first minimizer that illustrates exactly which hypothesis fails.
+
+\newpage
+\heading{4\quad What equality in the earlier finite theorem requires}
+For the layer of Section 3, partition the ground set into $Q$, one point $z$, and $R_1,\ldots,R_4$, of sizes $3m,1,m,m,m,m+1$ in this order. Use $A_i=Q\cup R_i\cup\{z\}$ for $i\le3$, $A_4=Q\cup R_4$ and $U=E=\bigcup R_i$. Exactly the points of $Q$ have degree four. These rows attain $q$ and have four active positions. Their pair count is $3m(4m+1)+m+1$. The last summand counts the partners of $z$. The competitor in Section 3 has fewer pairs.
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+$m$ & $q$ & This list & Any four active, at least & Competitor\\
+\midrule
+2 & 6 & 57 & 48 & 37\\
+3 & 9 & 121 & 108 & 76\\
+4 & 12 & 209 & 192 & 129\\
+5 & 15 & 321 & 300 & 196\\
+\bottomrule
+\end{tabular}
+\end{center}
+We know of no example satisfying the full hypotheses of Theorem 1 of [1], including both minima. Existence was never a premise for other branches of Q1.
+
+\lead{A proof of the earlier finite exclusion [1].} Assume a double minimizer has four active positions, $d\ge2$ and $t<d$. On the active positions alone let $N,M,S$ be the points of degree three, two and one. Put
+\[
+  h=|N|,\quad a=|M\cap U|,\quad p=h+a,\quad
+  \beta=2p-t-\lambda.
+\]
+We prove $\beta\ne0$. Indeed suppose $\beta=0$, so $w=t-p=\rho/2$. Both inactive rows avoid $Q\cup N$, and $M\cap U\cap E=\varnothing$. Target any $i$. Veto $Q\cup N\cup(M\cap U)$ and up to $w$ points of $S\cap U$, taking as many as fit, prioritizing those in $A_i$. This costs at most $q+p+w=T$. Use one reply $F$ for all four deletions. Write $m=|M\cap F|$, $s=|S\cap U\cap F|$, $o=k-m-s$. A subscript $j$ restricts these counts and $a$ to $A_j$. Set $h_j=|N\sm A_j|$.
+
+Omit $A_j$ and keep the other three active positions together with $U,F$. No point has degree four. The triples counted by their active classes have total
+\[
+ q+h_j+(a-a_j)+(m-m_j)+(s-s_j)=q+T+\theta_j .
+\]
+Each $\theta_j\ge0$, since vetoing up to $T$ triples would otherwise beat $q>0$. Sum over $j$, using $\sum m_j=2m$, $\sum a_j=2a$ and $\sum s_j=s$. With $L=k-t+h-s$ one obtains
+\[
+ \sum_j\theta_j+2o+L=0,\qquad
+ m_j+s_j=d+h_j+a-a_j-o-\theta_j.                            \tag{4}
+\]
+
+\newpage
+\heading{5\quad Forced supports and the pair comparison}
+By (4), $s\ge k-t+h>0$, so all $w$ slots were used. Hence $s\le k-a-w=k-t+h$, giving $L=o=\theta_j=0$ and $m=a+w$. All of $U$ is accounted for by its $a$ doubles and $s+w$ singletons. Since $s_j\ge d-m>0$, all $w$ vetoed singletons were in the target class.
+
+Write $u_j=|S\cap U\cap A_j|$, $\ell_j=|(S\cap A_j)\sm U|$, $M_j=|M\cap A_j|$. Subtract (4) from $k=q+h-h_j+M_j+u_j+\ell_j$ to obtain
+\[
+ M_j-a_j-m_j=w-w\,\mathbf{1}_{i=j}-\ell_j .
+\]
+The left side counts doubles at $j$ outside $U\cup F$. Targeting each $j$ forces every $\ell_j=0$. The omitted doubles have degrees $0,w,w,w$ starting at the target, so each pair of other positions supports exactly $w/2=\rho/4$ of them. Varying the target gives this lower bound on every double class outside $U$. The active incidence identity $4k=4q+3h+2|M|+k-a$ now yields
+\[
+ |M|=2a+5\rho/4,\qquad
+ u_j=d+w+a+h_j-M_j\le H:=d+\lambda+\rho/4 .
+\]
+
+Let $r_j=|S\cap A_j\cap U\cap E|$, $p'=h+|M\cap E|$ and $C_0$ be the number of original triples minus $k$. The triples outside $E,U$ number $p,p'$ respectively. Summing the original missing-triple counts on the four active positions gives $4T+p+p'\le3(k+C_0)$ and clearly $C_0\le p$. Thus $p'-C_0\le p-\lambda=w$. Counting the original triples as $a+p'+\sum r_j$ gives $\sum(u_j-r_j)=p'-C_0$. Consequently
+\[
+               e\ge q(k-a-w)+\sum_j h_jr_j.                    \tag{5}
+\]
+For the reply targeting $i$, omit that same position. Let $M_{lv}$ count doubles on $l,v$. With $\{j,l,v\}$ the retained indices, the prefix pair count satisfies
+\[
+ e_5(i)\le(q+h_i)(k-a-w)+\sum_{j\ne i}u_j(h_j+M_{lv})+am .       \tag{6}
+\]
+An endpoint covering the three retained positions needs a partner in $U\cap F$. A singleton at $j$ needs a partner covering $l,v$, and only a singleton at $j$ can partner a point of $N\sm A_j$ for $j\ne i$. Remaining pairs use a double in $U$ and one in $F$.
+
+\lead{The loss.} The triples in $Q$ and the $k-a-u_i$ unvetoed singletons on retained positions form a complete bipartite graph of covering pairs. Both sides exceed $T/2$ since $t<d$ and $k-a-u_i\ge3d-\lambda-3\rho/4$. The balanced veto of Section 3 therefore gives $\floor{T^2/4}\le e_5(i)-e$ for each target.
+
+\newpage
+\heading{6\quad Averaging, limits and verification}
+Average the last bound over the four targets. The replies can differ, but $e$ in (5) is fixed. Each double class occurs twice in the twelve terms of (6). The $N$ contributions cost at most $hk/4+h\sum(u_j-r_j)\le hk/4+hw$. Hence
+\[
+\begin{split}
+ \floor{T^2/4}
+ &\le hk/4+hw+H(a+5\rho/8)+a(a+w)\\
+ &\le (H+d)(\lambda+\rho/2)+5H\rho/8 .
+\end{split}
+\]
+Here $k/4+w\le H+d$, $a+w\le t<d$ and $a+h=\lambda+\rho/2$. The last expression increases with $\rho$. At $\rho=d-\lambda$ it is below $T^2/4$ by
+$(11d^2+10d\lambda+11\lambda^2)/32>1$. This proves the earlier finite exclusion.
+
+\lead{How to read the separate limiting result.} Theorem 3 of [1] concerns the four prefixes after a directed reply. Its hypotheses include $0\le\beta\le\rho$, $t+\beta<d$, large $d$ and sufficiently small $(\lambda+\beta)/d$. In the contradiction sequence of [1, Sections 6--7], only finitely many normalized counts are extracted, with target and omission fixed independently. The limiting pair upper bound is at most $2$, while the balanced loss tends to $9/4$, in units of $d^2$. Both sides of the veto have limiting capacities strictly greater than $3/2$. This gives uniformity without assigning a numerical constant. Theorem 1 here instead concerns deletion directly from the original list. Neither comparison controls the pair count at level $q+1$.
+
+\lead{Reproducibility and credits.} The two new theorems are fully checked in \texttt{Slack.lean} and \texttt{Layer.lean}. \texttt{Reader.lean} restates the main claims. Ordered pairs in Lean count each covering pair twice. The direct comparator in Lean needs only the indicated upper bound on its pair count. The proof in Sections 4--6 and the earlier limiting argument are written mathematics, with the original auxiliary checks in [1]. The sample counts have a separate Python check.
+
+Fernando Moreno Ruiz directed the project. OpenAI Codex and native agents derived and reviewed the proofs and prepared the files. The AI role Visitaci\'on Urquijo proposed the deletion method. Codex revised the partner count and formalized the results. Earlier stages used GPT-6.3 Astra, GPT-6 Luna and Claude Opus 5.5 as detailed in [1--3]. No independent human review or claim of priority is made.
+
+\heading{References}
+{\small
+\refitem{1}{F. Moreno Ruiz, project lead. \href{https://github.com/f3rnandomoreno/erdos-644-transversal-bounds/tree/6309c22d0c17c84459dae3931905f21526bfa5bc/saturation}{Saturated five-row prefixes and a four-position exclusion}. Original article and auxiliary checks, December 2026.}
+\refitem{2}{F. Moreno Ruiz, project lead. \href{https://github.com/f3rnandomoreno/erdos-644-transversal-bounds/tree/9ba0e4ca13d16beaf997c67ac5c176006c08f3a3/pressure}{Six positions and pressure on four rows}, Theorem 1.}
+\refitem{3}{F. Moreno Ruiz, project lead. \href{https://github.com/f3rnandomoreno/erdos-644-transversal-bounds/tree/c8bf59e1206832edfeca934a0b121a0c8788502e/cores}{Anchored almost-cores and fractional covers under $P_7$}, Section 7, and \href{https://github.com/f3rnandomoreno/erdos-644-transversal-bounds/tree/c8bf59e1206832edfeca934a0b121a0c8788502e/cores-lean}{Lean supplement}.}
+\refitem{4}{Erd\H os Problem a Day. \href{https://erdosproblemaday.com/submission/tyzqep}{Review of submission tyzqep}, December 2026.}
+}
+\end{document}
