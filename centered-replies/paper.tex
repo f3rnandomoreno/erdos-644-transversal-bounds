@@ -1,0 +1,535 @@
+\input{style}
+\newcommand{\shorttitle}{Centred replies}
+\newcommand{\nxt}[1]{\newpage\heading{#1}}
+\newcommand{\pos}[1]{(#1)_+}
+\renewcommand{\labelitemi}{$\bullet$}
+\begin{document}
+\startpaper{Centred replies in the seven-edge problem}{Assume every seven rows admit a two-point cover. We study three necessary features of a large transversal number. A minimum on six positions has upper slope $-7$ near the three-quarter threshold, with an attained additive constant. A row and $\tau-1$ further points leaving at most $w$ points outside on each row give an upper bound on $\tau$ with exterior coefficient $5/8$. The same allocation gives a lower bound on the fractional transversal number, including when the six-row minimum vanishes.}
+
+\heading{1\quad The six-row minimum}
+Let $\HH$ be a nonempty family of $k$-element sets, called rows, on any ground set, with $k\ge1$. Suppose every list of at most seven rows admits a pair of points meeting every row ($P_7$). Points in the pair may coincide. Rows may repeat. Write $\tau$ for the least size of a transversal. A maximal set of disjoint rows has size at most two and its union is a transversal. Put
+\[
+  0\le T<\tau,\qquad d=k-T,\qquad \lambda=4T-3k ,
+\]
+where $T$ is an integer. A \emph{veto} of at most $T$ points has a disjoint row, a \emph{reply}. We have $T\le k$ by Section 2. Call $A,B$ distant if $|A\cap B|\le d$, and put $t=d-|A\cap B|$. Each row has such a partner by vetoing $T$ of its points.
+
+For $\lambda\ge0$, let $q$ minimize the number of degree-four points over six-row lists of maximum degree at most four, counting positions. To see the minimum exists, take a row, replies to its two balanced halves, then duplicate those three rows.
+
+\lead{Theorem 1.} For $\lambda\ge0$ the following bounds hold. The last applies to every distant pair when $q>0$.
+\begin{align}
+ 5T\le4k+2,\quad q>0 &\ \Longrightarrow\quad \boxed{7T+q\le6k+1},\tag{1}\\
+ 6T\le5k+1 &\ \Longrightarrow\quad 66T+10q\le57k+9,\tag{2}\\
+ 6T\le5k+1,\quad q>0 &\ \Longrightarrow\quad 38T+6q+2t\le33k+7.\tag{3}
+\end{align}
+The constants $1,9$ in (1)--(2) are attained simultaneously. For $q=0$ we will need other tests.
+
+\nxt{2\quad Bounds independent of the minimum}
+\lead{The elementary rank bound.} If $T>k$, take disjoint rows $A,B$ by a veto on the first. Bisect each row as evenly as possible. Each union of a half of $A$ and a half of $B$ has size at most $k+1\le T$. Take replies to the four unions. A pair meeting $A,B$ has one point in each row and misses one of those four replies, contrary to $P_7$.
+
+\lead{Theorem 2.} If $\lambda\ge0$, then for each distant pair $A,B$ there exist $C,C'\in\HH$ such that
+\begin{align}
+ 2|A\cup B\cup C|&\ge6T-k-1,\tag{4}\\
+ 3|A\cup B\cup C'|&\ge7T+t-2,\qquad A\cap B\cap C'=\varnothing.\tag{5}
+\end{align}
+The two choices need not coincide. The first, possibly with common points, gives (1) and (2). The second gives (3).
+
+\lead{Theorem 3.} Let $A\in\HH$, $A\subseteq Y$, $|Y|=k+T+c$, and $|F\sm Y|\le w$ for every $F\in\HH$, where $c,w$ are nonnegative integers. Then
+\[
+ \boxed{\quad 8T\le6k+4c+5w+2.\quad} \tag{6}
+\]
+Taking $T=\tau-1$ gives $\tau\le\floor{3k/4+c/2+5w/8+5/4}$. For $c=0$ the coefficient of $w$ was $3/4$ in [5] and $2/3$ in [6]. The additive $5/4$ is necessary even at $c=w=0$, by two disjoint singletons.
+
+\lead{Theorem 4.} For a finite ground set let $\tau^*$ be the least weight of a fractional transversal. For any such cover of weight $1+v\le2$,
+\begin{align}
+ v\le4/5 &\ \Longrightarrow\quad (4v+2)T\le(5k+1)v,\tag{7}\\
+ v\ge4/5 &\ \Longrightarrow\quad 13T\le(6+5v)k+2.\tag{8}
+\end{align}
+If $k\to\infty$ and $\liminf \tau/k\ge y$, where $3/4\le y\le11/13$, then
+\[
+ \liminf \tau^*\ \ge\ 1+\min\left\{\frac{2y}{5-4y},\,\frac{13y-6}5\right\}. \tag{9}
+\]
+At $y=5/6$ this gives $59/30$, compared with $41/21$ from [6]. These conditions leave the universal coefficient $3/4$ open.
+
+\nxt{3\quad Six queries around one row}
+We prove Theorems 2 and 3 first, taking $\lambda\ge0$. If $\lambda<0$, (6) is immediate. For an anchor row $A\subseteq Y$, write $|Y|=k+T+c$ with $c\ge0$. The exterior of any row is its difference from $Y$. Split $A$ into four parts $A_i$, $0\le i\le3$, and $Y\sm A$ into three parts $L_r$ indexed by the perfect matchings
+\[
+ 01/23,\qquad 02/13,\qquad 03/12.
+\]
+At edge $ij$ take a reply $E_{ij}$ missing $A_i\cup A_j\cup L_r$, where $ij$ belongs to matching $r$. There may be further veto points. We call the room for them the reserve. Some assignments can be made after a reply is known, provided that reply misses all the parts finally assigned to its edge.
+
+\lead{The four stars.} If a covering pair uses $x\in A_i$ to meet $A$, its other point must lie in the three replies incident to $i$. No point of $Y$ can do this. Each anchor part and each matching part is missed by at least one of the three. Thus empty exterior intersections at all four stars contradict $P_7$. This is the star and matching pattern of [4], also used in [5,6]. We give two ways to arrange the exterior intersections.
+
+\lead{Rounding.} Write $a_i=|A_i|$. Given $n,u_2,u_3$, take
+\[
+ a_0=\ceil{(n+u_2+u_3-k)/2},\qquad a_1=n-a_0,\qquad
+ a_2=u_2-a_0,\qquad a_3=k-n-a_2.
+\]
+Then $a_0+a_2=u_2$ and $u_3\le a_0+a_3\le u_3+1$. The conditions
+\[
+ n+u_2+u_3\ge k,\quad u_2+u_3-k\le n,\quad n+|u_2-u_3|\le k
+\]
+ensure nonnegative sizes, directly by substitution.
+
+\lead{Fitting the matching parts.} Suppose $L_1$ has size $z$. In matchings 2 and 3 write $C_r$ for the larger of the two costs $a_i+a_j$ plus the reserve at that edge. The two requirements
+\[
+ \max(C_2,C_3)\le T,\qquad C_2+C_3\le T+z-c
+\]
+permit us to distribute the remaining $T+c-z$ points into $L_2,L_3$ with capacities $T-C_2,T-C_3$. The choice of these parts needs no subsequent information about the replies.
+
+\nxt{4\quad Three replies avoiding a prescribed set}
+Let $I\subseteq A$, $|I|\le d$, and suppose every reply avoiding $I$ has exterior size at most $w$. We claim
+\[
+ \lambda\le2c+3w+2. \tag{10}
+\]
+Suppose instead $\lambda\ge2c+3w+3$. Put $u=\ceil{(k+w)/2}$. Veto $u$ points of $A$ including $I$ and $T-u$ points of $Y\sm A$ for edge 01. Here $d\le u\le T$. Its reply misses $T+c+p$ points of $Y$, where $P=E_{01}\sm Y$ and $p=|P|\le w$. Take $p$ additional omissions, $a$ from $A$ and $b$ from its complement in $Y$. Use the resulting $n=u+a$ points for $A_0\cup A_1$ and the $z=T-u+b$ other points for $L_1$.
+
+Set $v_Q=\min(w,w+a-b)$, $v_S=w+a-b-v_Q$, both in $[0,w]$. Use
+\[
+ u_2=\floor{(k+w-v_S)/2},\qquad u_3=\floor{(k+w-v_Q)/2}.
+\]
+The rounding of Section 3 works. Indeed $w\le(k-3)/3$, $n\ge k/2$, and $|u_2-u_3|\le(w-|a-b|+1)/2$ gives $n+|u_2-u_3|\le k/2+w+p/2+1\le k$. Moreover $2a_0\ge k/2+w+p/2-1\ge2d$. Thus $I$ fits in $A_0$. Use reserves
+\[
+\begin{array}{c|ccccc}
+ ij&02&03&12&13&23\\\hline
+ &0&p&p+w-v_Q&w-v_S&v_Q+v_S .
+\end{array}
+\]
+The edge 23 costs $k-n+z+v_Q+v_S\le T$. The other two matching costs satisfy
+\[
+ 2C_2\le k+w-v_S+1,\qquad 2C_3\le k+w-v_Q+2p+2 .
+\]
+Each is at most $2T$ after doubling, since $3w+3\le4T-3k\le k$. Adding and using $a+b=p$ gives
+\[
+ 2(C_2+C_3-T-z+c)\le3k+2c+2w+p+4-4T\le1.
+\]
+The left side is even. This proves both fitting conditions.
+
+Take replies at 02 and 03, the latter vetoing all of $P$. They avoid $I$. Call their exteriors $Q,S$. The star at 0 is broken. At 12 veto $P$ and all but at most $v_Q$ points of $Q$. At 13 veto all but at most $v_S$ points of $S$. At 23 veto both remainders. These choices break the other stars, proving (10). For $Y=A\cup B$, $I=A\cap B$, $c=t$, maximize the exterior over replies avoiding $I$. This maximum exists as exterior sizes are integers in $[0,k]$. The maximizing row gives (5).
+
+\nxt{5\quad The centred case}
+Assume $A\subseteq Y$ is a row, $|Y|=k+T+c$ and every row has at most $w$ points outside $Y$. We can suppose $w\le k$ by truncation for Theorem 3.
+
+\lead{Lemma 5.} Suppose $F$ is a row, $p=|F\sm Y|$, $u=|A\sm F|$ and $\eta$ is a nonnegative integer with $w+\eta>0$. If
+\[
+  k+p\le 2u+\eta,\qquad 2u\le k+p+w+2c+\eta,
+\]
+then
+\[
+  \lambda\le2c+2w+\eta . \tag{11}
+\]
+
+\lead{Deriving (6) from (11).} Take a nearest integer $b$ to $k/2+w/4$, rounding a tie down. Then $0\le b\le T$ since $T$ is an integer and $w\le k$. Set
+\[
+ \eta=\max(1,k+w-2b,2b-k)\le w/2+1 .
+\]
+Veto $b$ points of $A$ and $T-b$ points of $Y\sm A$. A disjoint $F$ has $b\le u\le b+p+c$. Indeed its omissions in $Y$ number $T+c+p$, of which at least $T-b$ are outside the anchor. Hence
+\[
+ k+p-2u\le k+w-2b,\qquad 2u-k-p-w-2c\le2b-k .
+\]
+This choice of the first veto works for every possible $p$. Applying (11) gives $4T\le3k+2c+5w/2+1$, which proves (6).
+
+\lead{Why the first reply matters.} For a better choice of $F$, the tolerance $\eta$ may be much smaller than $w/2+1$. We will use $\eta=1$ twice, first with a distant pair and then with a support chosen using a fifth position. For fractional covers we will choose the veto using the weights on $A$ and control its tolerance by comparing two other traces on $A$.
+
+The proof of Lemma 5 occupies Sections 6--9. The quantities $n,z'$ in the first step depend on $F$. The choice of the final order of the replies will depend also on $E_{02}$.
+
+\nxt{6\quad Assigning the first two replies}
+Suppose $\lambda\ge2c+2w+\eta+1$. Then $k\ge2c+2w+\eta+1$. Use the four parts and three matchings of Section 3. It suffices to make the exterior triple intersection empty at each star.
+
+Use $F$ as $E_{01}$. Set $P=F\sm Y$, $z=|(Y\sm A)\sm F|$, so $u+z=T+c+p$. Use
+\begin{align*}
+ n&=\min\{u,\floor{(k+p+w)/2},k+z+w-T\},\\
+ z'&=\min\{z,T+n-k,T+p-n\},\\
+ v&=T+n-k-z',\qquad D=T+p-n-z'.
+\end{align*}
+Then
+\[
+ 0\le D\le\eta,\qquad 0\le v\le w,\qquad 2n+D=k+p+v . \tag{12}
+\]
+To see this, each entry in the minimum for $n$ satisfies $2n\ge k+p-\eta$ when substituted for $n$. For the middle entry this uses $w+\eta\ge1$. For the last entry use $z=T+c+p-u$ and the upper bound on $2u$. Each also satisfies $n+z\ge T+p-\eta$. Indeed the first gives equality with $T+p+c$ after adding $z$. For the middle one use $2(u-c-\eta)\le k+p+w$ and integrality. The last gives $k+2z+w-T\ge T+p-\eta$. Therefore $D=\max(0,T+p-n-z,k+p-2n)\le\eta$. The last two entries for $n$ give $z'\ge T+n-k-w$, proving the bounds on $v$. The identity follows by substitution.
+
+All sizes used here are nonnegative. Indeed $n\ge(k-\eta)/2\ge w+1/2$ and $k-T=(k-\lambda)/4\le n$. Also $n\le(k+p+w)/2\le T+p$. Select $n$ omitted anchor points for $A_0\cup A_1$ and $z'$ omitted points elsewhere in $Y$ for $L_1$.
+
+\lead{A check of the rounding.} Consider only the numerical allocation with $k=100$, $T=80$, $c=0$, $w=9$, $\eta=1$, $p=5$ and $u=54$. These parameters are in the contradiction range. They give
+\[
+  z=31,\qquad n=54,\qquad z'=31,\qquad v=3,\qquad D=0 .
+\]
+In the next step the two half-costs are $53$ and $52$. Taking both unchanged would give a half-integral anchor part. Increasing the first by one gives sizes $30,24,24,22$ for the four anchor parts and $31,26,23$ for the matching parts. Both remaining matching capacities are used in full. This is a check of the integer construction, without assuming existence of the family.
+
+\nxt{7\quad Matching costs with the correct parity}
+Use reserves
+\[
+\begin{array}{c|ccccc}
+ ij&02&03&12&13&23\\\hline
+ &0&p&w&w-v&v .
+\end{array}
+\]
+Put $X=k+w-v$, $Y_0=k+w-p$. Choose nonnegative integers $x,y$ with $n+x+y-k$ even and
+\[
+ H=|2x-X|+|2y-Y_0|\le2 .
+\]
+Indeed start with the two floors of the halves. If the parity needs changing, increase by one the floor belonging to an odd numerator when possible. For two even numerators either increase costs two. In particular $x,y\ge\floor{k/2}$.
+
+Set
+\[
+ a_0=(n+x+y-k)/2,\quad a_1=n-a_0,\quad
+ a_2=x-a_0,\quad a_3=k-n-a_2 .
+\]
+All four are nonnegative. For $a_0$ use $n\ge1$ and $x+y\ge k-1$. For $a_1$ use $x+y-k\le w+1\le n$. For the last two it suffices to have $n+|x-y|\le k$. Indeed by (12)
+\[
+ n+|x-y|\le k/2+\max(p,v)+1\le k+1/2 ,
+\]
+and the left side is integral. Use these sizes for the $A_i$. In particular $a_0+a_2=x$, $a_0+a_3=y$.
+
+The edge 23 now costs $k-n+z'+v=T$. Before distributing the rest of $Y\sm A$, the other two matching costs, each the maximum over its two edges including reserves, are
+\[
+ C_2=\max(x,k-x+w-v),\quad C_3=\max(y+p,k-y+w).
+\]
+Each is at most $T$, since their doubles are bounded by $k+2w+2\le2T+1$ and are even. Their sum satisfies
+\begin{align*}
+ 2(C_2+C_3-T-z'+c)
+ &=3k+2c+2w+D+H-4T\\
+ &\le1 .
+\end{align*}
+This is an even integer. We can therefore split the remaining $T+c-z'$ points between $L_2,L_3$ within capacities $T-C_2,T-C_3$. The choice of $H$ used only parity, without having to predict which of the matching costs will be tight.
+
+\nxt{8\quad Moving points after the second reply}
+Query 02. Let its exterior be $Q$, let $r=|Q|$, $i=|P\cap Q|$ and $s=p-i$. Its omissions in $Y$ number $T+c+r$. As the original veto costs at most $T$, at least $r$ omissions lie in $A_1,A_3,L_1,L_3$ combined. Denote the four counts by $x,y,m_1,m_3$.
+
+Move $\alpha$ of the omitted points from $A_1$ to $A_0$, $\beta$ from $A_3$ to $A_2$ and $\gamma_j$ from $L_j$ to $L_2$ for $j=1,3$. Both existing replies still miss all their required parts. The available reserves at the other four edges are at least
+\begin{align*}
+ b_{03}&=p+\beta+\gamma_3-\alpha,& b_{12}&=w+\alpha-\beta,\\
+ b_{13}&=w-v+\alpha+\beta-\gamma_1-\gamma_3,& b_{23}&=v+\gamma_1 .
+\end{align*}
+At 12 we have ignored a possible further gain of $\gamma_3$ points.
+
+We need a reply at 12 leaving at most $h$ points of $P$ and $\ell$ points of $Q$. For this it suffices to have
+\[
+ p\le b_{12}+h,\qquad r\le b_{12}+\ell,\qquad p+r-i\le b_{12}+h+\ell. \tag{13}
+\]
+Indeed mark $\pos{p-h}$ points of $P$, starting with common points. Then mark just enough still unmarked points of $Q$ to leave at most $\ell$. The number of marks is $\max(0,p-h,r-\ell,p+r-i-h-\ell)$, which fits by (13).
+
+The stars at 0, 1, 2 can then be broken by vetoing respectively
+\[
+ P\cap Q\text{ at }03,\qquad P\cap E_{12}\text{ at }13,\qquad
+ Q\cap E_{12}\text{ at }23 .
+\]
+This leaves spare capacities at least
+\[
+ D_{03}=b_{03}-i,\qquad D_{13}=b_{13}-h,\qquad D_{23}=b_{23}-\ell. \tag{14}
+\]
+We require that all three be nonnegative and that some two sum to at least $w$. Query the remaining edge first. Split its exterior between the reserves of those two, adding each part to its veto. Then the star at 3 also has empty exterior intersection, contrary to $P_7$.
+
+\nxt{9\quad Three possible orders}
+We give the transfer amounts and $h,\ell$ that make (13)--(14) work. Unspecified transfers are zero. Use $z_+=\max(0,z)$.
+
+\lead{Case 1.} If $\beta=(v-s)_+\le y$, move these $\beta$ points and take
+\[
+ h=s+2\beta-v,\qquad \ell=v .
+\]
+Here $h=|s-v|$. We have $b_{12}+h=w+s+\beta-v\ge w$, $b_{12}+\ell\ge w$ and $b_{12}+h+\ell=w+s+\beta\ge r+s$. In (14) the spare amounts are $s+\beta,w-s-\beta,0$. The first two add to $w$, as $s+\beta=\max(s,v)\le w$.
+
+\lead{Case 2.} Otherwise, if $\gamma=(w-v-s)_+\le m_1+m_3$, take
+\[
+ \gamma_1=\min(\gamma,m_1),\quad\gamma_3=\gamma-\gamma_1,\quad
+ h=w-v-\gamma,\quad\ell=s+\gamma-(w-v).
+\]
+Here $b_{12}=w$ and $h+\ell=s$, giving (13). The three amounts are $s+\gamma_3,0,w-s-\gamma_3$, with $s+\gamma_3\le w$. The first and third suffice.
+
+\lead{Case 3.} Otherwise $y<v-s$ and $m_1+m_3<w-v-s$. Hence $x>r+2s-w$. Take
+\[
+ \alpha=\ceil{(s+r-w)_+/2},\qquad h=0,\qquad \ell=\alpha .
+\]
+Then $\alpha\le x$ and $\alpha\le s$ since $r\le w$. We have $b_{12}=w+\alpha$ and $w+2\alpha\ge s+r$, proving (13). The three amounts are $s-\alpha,w-v+\alpha,v-\alpha$, all nonnegative since $s<v$. The last two suffice. This proves Lemma 5 and Theorem 3.
+
+\lead{A distant pair gives a centred reply.} For $Y=A\cup B$, veto $I=A\cap B$ and split $T-|I|$ further veto points as evenly as possible between $A\sm I,B\sm I$. Its reply $F$ meets $A,B$ in a total of $k-p$ points and in at most $\ceil{(k+t)/2}$ points each. Choose as anchor the row $D$ it meets less. Then
+\[
+ k+p\le 2|D\sm F|\le k+2p+t+1 .
+\]
+This meets the hypotheses of Lemma 5 with $\eta=1$, $c=t$ and $w$ the largest exterior over all rows. Taking a row $C$ attaining $w$ proves (4) by (11). Only $F$ had to avoid $I$.
+
+\nxt{10\quad A fifth row and a common intersection}
+We return to $\lambda\ge0$ and assume $q>0$. By [1, Theorems 1 and 2],
+\begin{itemize}
+\item $q\le 3d\le T$,
+\item the union of any four rows with fewer than $q$ common points has size at most $4k-2T-q$.
+\end{itemize}
+For three rows $A,B,C$, set $X=A\cup B\cup C$, $K=A\cap B\cap C$, $j=|K|$. Let $P$ consist of the points of degree at least two on those three positions. Thus
+\[
+ |P|+|X|+j=3k .
+\]
+In this section and the next suppose
+\[
+ j\le d,\qquad q\ge d+j .
+\]
+We have $d\ge1$ by positivity of $q$. Applying the four-row bound with $C$ repeated gives $e=4k-2T-q-|X|\ge0$.
+
+\lead{The price of an arbitrary fifth row.} Suppose $G$ misses $K$, and put $N=K\cup(P\cap G)$, $D=P\cup(G\cap X)$. On $A,B,C,G$ the degree is at most three. The sets of points of degree at least three and at least two are $N,D$ respectively. For any row $F$ with $|N\cap F|<q$, we have
+\[
+ q+T\ \le\ j+|P\cap G|+|D\cap F| . \tag{15}
+\]
+Indeed, on the five positions the quadruples form $J=N\cap F$ and the points of degree at least three form $S=N\cup(D\cap F)$. Veto $J$ and then as many other points of $S$ as fit. The sixth reply gives an admissible list. Hence
+\[
+ q\le |J|+\max(0,|S|-T).
+\]
+Since $|J|<q$, we have $q+T\le |J|+|S|=|N|+|D\cap F|$. This yields (15), which only uses $q\le T$, $G\cap K=\varnothing$ and $|N\cap F|<q$ besides the definitions and the reply property.
+
+\lead{The resulting support.} Suppose $e<d$. We have
+\[
+ |P|=T+s,\qquad s=q-d+e-j,\qquad e\le s,\qquad s+j<q.
+\]
+For any $G$ missing $K$ with $g=|P\cap G|\le s$, (15) holds for every $F$. Put $Y=P\cup G$, $c=s-g$ and $a=e-c$. Then
+\[
+ |Y|=k+T+c,\qquad |F\sm Y|\le a\quad(F\in\HH),\qquad a+c=e. \tag{16}
+\]
+Indeed $D\subseteq Y$ and $k-q-T+j+g=a$. In particular $a\ge0$.
+
+\nxt{11\quad Choosing the support twice}
+We find a support (16) and a row $F$ satisfying the hypotheses of Lemma 5 with $\eta=1$ for the anchor $G$ and $w=a$. One cannot just select the provisional support below and assume the existence of such a row.
+
+\lead{First choice.} Veto $T$ points of $P$, including all of $K$. Write $G_0$ for the reply, with $a_0,c_0$ as in (16). Set
+\[
+ b=\floor{k/2},\qquad z=k-b+e-s .
+\]
+Here $0\le s-e=q-d-j\le2d\le b$, so $0\le z\le T$. Also
+\[
+ |G_0\sm P|=k-s+c_0=k-s+e-a_0\ge z
+\]
+since $a_0\le e<d\le b$. Veto $z$ points of $G_0\sm P$ and $T-z$ points of $P$. The reply $F$ satisfies, with $n=|F\sm P|$,
+\[
+ b-s\le b-e=k-s-z\le n\le |G_0\sm P|-z+a_0=b.
+\]
+The lower bound counts the points left available in $P$. The upper bound uses (16) for $G_0$.
+
+\lead{Second choice.} Expose exactly $s$ points of $P\sm K$, of which exactly $b-n$ belong to $F$. Both parts fit. Indeed
+\begin{align*}
+ |(F\cap P)\sm K|&\ge k-n-j\ge b-n,\\
+ |P\sm(F\cup K)|&\ge T+s-k+n-j\ge s-b+n .
+\end{align*}
+The second inequality uses $d+j\le2d\le b$. Veto the $T$ unexposed points of $P$. The resulting $G$ misses $K$, and (16) applies. Put $f=|F\sm Y|\le a$. If $\delta$ counts the exposed points of $F$ missed by $G$, then $0\le\delta\le c$ and
+\[
+ |G\cap F|=b-f-\delta,\qquad
+ 2|G\sm F|=k+(k\bmod 2)+2f+2\delta.
+\]
+We obtain $k+f\le 2|G\sm F|\le k+f+a+2c+1$. Thus (11) gives
+\[
+ \boxed{\quad\lambda\le2c+2a+1=2e+1.\quad} \tag{17}
+\]
+Charging $K$ in (15) and excluding it in both choices is what lets us apply (17) to the row from (4).
+
+\nxt{12\quad The two choices of the third row}
+For $q>0$ and a triple with $j\le d$ and $q\ge d+j$, the alternatives $e<d$ and $e\ge d$ give, respectively,
+\[
+ 8T+2q+2|X|\le11k+1
+ \quad\text{or}\quad T+q+|X|\le3k. \tag{18}
+\]
+The first uses (17), the second only the definition of $e$.
+
+\lead{Proof of (1).} Fix a distant pair $A,B$. Suppose first that $q\ge d+|A\cap B|$. The row $C$ of (4) gives a triple satisfying the hypotheses of (18). Substitution yields
+\[
+ 7T+q\le6k+1\quad\text{or}\quad8T+2q\le7k+1.
+\]
+If $5T\le4k+2$, then $6T\le5k+1$ because $d\ge1$. Adding the latter inequality to the second alternative gives the first after division by two. When $q<d+|A\cap B|$, simply use $q\le2d-1$ and $5T\le4k+2$. This proves (1).
+
+\lead{Proof of (3).} Suppose $q\ge d$. Use (5) with its own triple, which has $j=0$. Substitution into (18) gives
+\[
+ 38T+6q+2t\le33k+7\quad\text{or}\quad 10T+3q+t\le9k+2.
+\]
+If $6T\le5k+1$, double the second and add $18T\le15k+3$ to obtain the first. For $q<d$, use $q\le d-1$ and $t\le d$, giving $38T+6q+2t\le30T+8k-6\le33k-1$. This proves (3).
+
+\lead{The remaining range.} In trying to extend the first estimate, one meets the case $q<d+j$ with $j>0$. The provisional support of Section 11 might then require a negative number of exposed points. A single application of (6), without requiring the centred choice of $F$, gives (2) throughout the range of (3).
+
+\nxt{13\quad One support for the smaller minima}
+\lead{Proof of (2).} Assume $6T\le5k+1$. Take the triple in (4) and write $K,j,X,P$ as in Section 10. Thus $j\le d-t$. Set $s=\pos{|P|-T}$. Veto as many points of $P$ as possible, giving priority to $K$. Its reply $G$ misses $K$ and has $g=|P\cap G|\le s$.
+
+If $q\le j+g$, then either $q\le d$ or $T+q+|X|\le3k$, using $|P|+|X|+j=3k$. In the second case (4) gives $8T+2q\le7k+1$. Either bound implies (2). For $q\le d$ use $56T+10k\le57k+9$, and in the other case use $26T\le22k+4$, both consequences of the assumed range.
+
+Now let $j+g<q$. For every $F$, the hypothesis on $N\cap F$ in (15) holds. Thus all rows have at most
+\[
+  w=d+j+g-q
+\]
+points outside $P\cup G$, and $w\ge0$. This set contains the anchor $G$ and has size at most $k+T+c$, where $c=s-g$. If necessary enlarge it to exactly this size using points of $A\cup B$. Indeed if $|P|\ge T$ its size already equals $k+T+c$, while if $|P|<T$ then $c=0$ and $|A\cup B|\ge k+T$. By (6),
+\[
+ 8T\le6k+5(c+w)+2,\qquad
+ 13T+5q\le11k+5j+5s+2 .
+\]
+If $|P|\le T$, this yields $18T+5q+5t\le16k+2$. Double it and add $30T\le25k+5$ to prove (2). Otherwise use $j+s=3k-|X|-T$ to obtain
+\[
+  18T+5q+5|X|\le26k+2 .
+\]
+Double and use (4) again. The result is (2), completing the proof of Theorem 1.
+
+\lead{Which estimate to use.} In the common range (1) is stronger than (2) for $\lambda>1$. The last bound (3) improves (2) when $5t>\lambda+4$, so keeping the actual overlap of a distant pair can be useful.
+
+\nxt{14\quad The mass left after a veto}
+We prove Theorem 4. A fractional transversal on a finite ground set $V$ is a nonnegative function $\omega$ with $\omega(F)=\sum_{x\in F}\omega_x\ge1$ for every row $F$. Suppose $\omega(V)=1+v\le2$. Necessarily $v\ge0$. If $T=0$, (7)--(8) are immediate. Otherwise take a set $L$ of $T$ points of greatest weight, put $\mu=\min_{i\in L}\omega_i$, and take a row $A$ disjoint from $L$. Set $Y=A\cup L$. Then
+\[
+ 1\le\omega(A)\le k\mu,\qquad T\mu\le v .
+\]
+In particular $\mu>0$ and $0<a=T/k\le v\le1$. For $i\in A$ write $d_i=1-\omega_i/\mu\in[0,1]$ for its deficiency. For $B\subseteq A$ put $D(B)=\sum_{i\in B}d_i$. Use the following quantities in units of points,
+\[
+ S=k-1/\mu,\qquad E=v/\mu-T,\qquad W=S+E.
+\]
+We have $S,E\ge0$, $D(A)\le S$ and $W\le k-T/v$, the last from $\mu\le v/T$. Every row $F$, with $p=|F\sm Y|$, satisfies
+\[
+ \boxed{\quad p+D(F\cap A)\le E+D(A)\le W .\quad} \tag{19}
+\]
+Indeed $\omega(F\cap A)=\mu(|F\cap A|-D(F\cap A))$. On $L$ add to $\mu|F\cap L|$ at most $\omega(L)-T\mu$, and outside $Y$ add at most $\omega(V\sm Y)$. Using $\omega(F)\ge1$ and the total mass gives (19).
+
+\lead{A first estimate.} Let $w$ be the maximum of $p$ over the rows. Applying (6) at $c=0$ gives
+\[
+ (8v+5)T\le(11k+2)v,\qquad
+ \tau\le\frac{(11k+10)v+5}{8v+5}
+\]
+where the second assertion uses $T=\tau-1$. The last bound is attained by two singletons. At $\tau/k\to5/6$ it would already give $\liminf\tau^*\ge51/26$. We next use the location of the deficiencies as well as their sum.
+
+\nxt{15\quad Selecting an initial segment of the anchor}
+If $4T\le3k+1$, (7) and (8) both follow from $a\le v$. Assume $4T\ge3k+2$, so $W\le k/4$. Let $J$ be the intersection of $A$ with a row attaining $w$. Put $R=W-w$. By (19),
+\[
+  |J|\ge k-T-w,\qquad D(J)\le R . \tag{20}
+\]
+The following choice of the first veto takes account of this second trace. Set
+\[
+ \rho=\max(0,5v-4),\qquad Z=S\rho/2,\qquad x=k+E/2-Z .
+\]
+Here $0\le\rho\le1$. Choose a set $I$ of the $B$ smallest deficiencies in $A$, breaking ties arbitrarily, such that
+\[
+  x-1\le2B-D(I)\le x+1 . \tag{21}
+\]
+Start with the empty set and add points in increasing order of deficiency. Each increment lies between one and two. The initial score is zero and $2k-D(A)\ge x$ since $S+E\le k/4$. Two consecutive scores bracketing $x$ give (21).
+
+In particular $2B\le k+W+1\le2T$. Veto $I$ and any $T-B$ points of $L$. For the reply $F$ write
+\[
+ U=F\cap A,\quad f=|U|,\quad \ell=|F\cap L|,\quad
+ p=|F\sm Y|,\quad u=|A\sm F|=p+\ell .
+\]
+Then $U\subseteq A\sm I$, $\ell\le B$ and $B\le u$. Since each deficiency is at most one, (19) gives
+\[
+ D(A)\le D(I)+D(U)+u-B,\qquad B-\ell\le E+D(I). \tag{22}
+\]
+
+\lead{The needed comparison.} We will show
+\[
+ D(I)-D(U)\le D(J)+S\rho\le R+2Z. \tag{23}
+\]
+There is no nesting assumption between $I$ and $J$. Their sizes and a common threshold for the ordered points of $A$ will suffice.
+
+\nxt{16\quad Comparing two slopes}
+First observe that
+\[
+  T-k+3W+1\le T\rho . \tag{24}
+\]
+Indeed the left side is at most $T+2k-3T/v+1$. Use $2k+1\le8T/3$ and $5v+3/v\ge23/3$, the latter following from
+\[
+ 60(15v^2-23v+9)=(30v-23)^2+11 .
+\]
+This gives (24) even with $5v-4$ in place of $\rho$.
+
+Using $f\ge k-B-w$, $2B\le k+W+1$, (20) and (24), we obtain
+\[
+ B-|J|-f\le T\rho,\qquad k-B+f\ge T(1-\rho).
+\]
+In fact the first left side is at most $2B-2k+T+2w$ and $T-k+B-f\le T-2k+2B+w$.
+
+\lead{Proof of (23).} Choose a threshold $b$ with $d_i\le b$ on $I$ and $d_i\ge b$ on $A\sm I$, taking $b=0$ if $I$ is empty. Compare $I\sm J$ with $J\sm I$. We have
+\[
+  D(I)-D(J)\le b(B-|J|),\qquad D(U)\ge bf.
+\]
+If $bT\le S$, subtract to obtain $D(I)-D(U)-D(J)\le bT\rho\le S\rho$. If $bT>S$, use $D(I)\le S-b(k-B)$ instead. This gives
+\[
+  D(I)-D(U)\le S-b(k-B+f)\le S-bT(1-\rho)\le S\rho.
+\]
+Both cases imply (23) by (20).
+
+\lead{The two defects in the centred estimate.} By (19), (21)--(23), $B\le u$, and $\ell\le B$,
+\begin{align*}
+ k+p-2u&\le k-2B+B-\ell\le k-2B+E+D(I)\\
+       &\le E/2+Z+1,\\
+ 2u-k-p-w&\le 2B-k+p-w\le 2B-k+R-D(U)\\
+       &\le E/2-Z+1+R+D(I)-D(U)\\
+       &\le E/2+Z+2R+1 .
+\end{align*}
+
+\nxt{17\quad The fractional threshold}
+For Lemma 5 take $\eta$ equal to the largest of 1 and the two actual integer defects in Section 16. Thus $\eta\le E/2+Z+2R+1$, with the unit of rounding already included. We obtain
+\[
+ 4T-3k\le2w+\eta\le 2W+E/2+Z+1 .
+\]
+To simplify, set $s=S/k$ and $e=E/k=v-a-vs$. Then $s\le1-a/v$, so
+\begin{align*}
+ 2(s+e)+(e+s\rho)/2
+ &=\tfrac52(v-a)+\tfrac12\max(4-5v,0)s\\
+ &\le \max\{2(1-a/v),\,5(v-a)/2\}.
+\end{align*}
+The terms on the right exchange order at $v=4/5$. This proves (7)--(8).
+
+\lead{From finite covers to (9).} Write $G(y)$ for the minimum in (9). When $y\le a+\delta$ and $1/k\le\delta$, we claim
+\[
+ 1+G(y)\le\omega(V)+4\delta. \tag{25}
+\]
+For $v\le4/5$, (7) gives $2y-v(5-4y)\le(5v+2)\delta\le6\delta$. Since $5-4y\ge21/13$, this proves the claim. For $4/5\le v\le1$, (8) gives $13y-6\le5v+15\delta$. Covers above weight two work as well since $G(y)\le(13y-6)/5\le1$. Taking $T=\tau-1$ and then arbitrarily small positive $\delta$ proves (9).
+
+The two branches of $G$ agree at $y=10/13$ and $y=3/4$. For $x=y-3/4$ this gives
+\[
+ 1+G(3/4+x)=
+ \begin{cases}
+  7/4+5x/(2(1-2x)), &0\le x\le1/52,\\
+  7/4+13x/5, &1/52\le x\le5/52.
+ \end{cases}
+\]
+Thus any fixed positive excess over $3/4$ entails a strictly larger limiting fractional requirement. This argument alone gives no upper estimate on $\tau^*$ for the families still at issue.
+
+\nxt{18\quad Attained constants and the remaining task}
+\lead{The complete family.} For any integer $m\ge1$ take all $(4m+1)$-subsets of $7m+2$ points. Thus $k=4m+1$. Section 7 of [5] proves $P_7$. We recall the proof for completeness. If seven rows fail, their omission sets at the points must intersect pairwise. Here a mask lists the row indices missing a given point. A mask of size at most two would require the corresponding rows to omit all points between them, above their capacity $6m+2$. The total is $7(3m+1)$ omissions. There is one mask of size four and $7m+1$ triples. Each triple occurs at most $m$ times, since for multiplicity $b$ its three coordinates contain at least $7m+2+2b$ omissions.
+
+Hence there are at least eight distinct triples. Two contain the same pair since there are only 21 pairs. Among pairs lying in two distinct triples choose $12$ of maximum triple multiplicity $r_{12}$, say with triples $123,124$. Every triple missing both $1$ and $2$ contains $34$. If $h_i$ indicates membership of $i$ in the exceptional mask, then
+\[
+ r_{34}\ge7m+1-2(3m+1)+h_1+h_2+r_{12}
+          =m-1+h_1+h_2+r_{12}\ge m+1 .
+\]
+Thus $34$ occurs in two distinct triples as well. Maximality forces $m=1$, $h_1=h_2=0$ and equality. Repeating with $34$ gives $h_3=h_4=0$, leaving only three places for the quadruple. This contradiction proves $P_7$.
+
+Take $T=\tau-1=3m+1$. Every admissible six-list gives $6k\le3(7m+2)+q_R$, where $q_R$ counts its quadruple points. The bound $q\le3d$ from [1] now gives $q=3m$. Substitution gives equality in (1) and (2). The excess $\lambda$ is only one here. These examples do not establish sharpness of the slopes.
+
+\lead{For fixed positive excess.} With $T=\floor{(3/4+\varepsilon)k}$ and $0<\varepsilon\le1/20$, (1) gives $q\le(3/4-7\varepsilon)k+O(1)$. The previous slopes in magnitude were $5$ in [2] and $67/13$ in [3] over their respective ranges. The slope $33/5$ in (2) applies up to $\varepsilon=1/12$. At $k=13{,}000$, $T=9{,}880$, the upper bounds from [3], (3) at $t=0$, (2) and (1) are $9{,}079$, $8{,}927$, $8{,}892$ and $8{,}841$. This compares inequalities only. No such family is asserted.
+
+\nxt{19\quad Formal scope and provenance}
+\lead{Dependence on the global question.} Any hypothetical family resisting $(3/4+\varepsilon)k$ points for fixed $\varepsilon>0$ must pass all the applicable tests above. We have no general lower bound on $q$ of the required size. A core with $c,w=o(k)$ would suffice by (6), and (9) excludes sufficiently cheap fractional covers. The existence of such a core or cover in every remaining family is unresolved. The case $q=0$ can pass strong tests on simultaneous traces even in examples that fail $P_7$ [7].
+
+\lead{Lean 4.36.0.} The modules use the definitions of [1]. Main entry points are as follows. In the weight entries the namespace is \texttt{CoverWeights} or \texttt{CoverWeights.Chord}.
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Part of the proof & Declarations or modules\\
+\midrule
+Rank and equality family &\texttt{RankSharp.rank}, \texttt{RankFamily.both}\\
+Theorem 1 &\texttt{SharpSlope.seven}, \texttt{SmallMinimum.main},\\
+ &\texttt{SharpSlope.fixed}\\
+Theorem 2 &\texttt{SharpPair.wide}, \texttt{PrescribedStar.pair}\\
+Theorem 3 and Lemma 5 &\texttt{AnchorCost.bound}, \texttt{SharpCore.exclude}\\
+Parity and transfer &\texttt{BalancedStart.fit}, \texttt{FlexMove.transfer},\\
+ &\texttt{FlexRoutes.finish}\\
+Fifth row and exposure &\texttt{TripleCharge.test}, \texttt{GeneralCenter.main}\\
+Theorem 4 &\texttt{ChordBound}, \texttt{ChordModulus}, \texttt{ChordLimit}\\
+\bottomrule
+\end{tabular}
+\end{center}
+For Theorem 4 the code uses rational weights, targets and errors. For finite $V$, any real cover of weight at most two is a convex combination of vertices of the bounded rational polytope defined by the cover constraints and that cap. Approximating the convex coefficients by rationals gives rational covers converging to it. The two bounds agree at $v=4/5$. Real targets in (9) follow by continuity, approaching from below. These passages are outside Lean. The written proof works directly over the reals.
+
+\lead{Origins of the proof.} The stars and matchings come from [4]. The path strategy is from [5]. The improved coefficient $2/3$ and the reallocation following two replies appear in [6]. The reduction to heavy points is from [5,6]. Here we use a centred first reply, joint rounding of two matching costs, and three orders of the remaining queries. The second choice of support in Section 11 and the comparison using an exterior-maximizing row in Section 16 serve different applications of that construction.
+
+\nxt{20\quad Contributions and references}
+Fernando Moreno Ruiz directed the project. OpenAI Codex and its native agents developed, wrote, reviewed and formalized the arguments of this paper. GPT-6.3 Astra Persistent was the requested configuration. The parallel work supplied the prescribed-star estimate, the initial fifth-row reduction, integer transfers, the balanced pair, the equality checks and the proof by two slopes. The coordinator developed the routing proof, the choice of a second support, the extension to common intersections, the rounding with a prescribed parity and the first weighted veto.
+
+Claude Code agents using Opus 5.5 developed the earlier path strategy in [5]. The complete example and its proof in [5, Section 7] were due to OpenAI Codex. The file \texttt{RankFamily.lean} adapts the proof of $P_7$ from the earlier \href{https://github.com/f3rnandomoreno/erdos-644-transversal-bounds/tree/cf38e58c2d8fd105183528ba0b154513aef785ca/cores-lean}{Lean project}, credited there to Claude Code agents using Opus 5.5. We have included the adaptation so the two equalities can be checked together with $P_7$. No independent human review or claim of absolute priority is made.
+
+\heading{References}
+{\small
+\refitem{1}{F. Moreno Ruiz, project lead. \href{https://github.com/f3rnandomoreno/erdos-644-transversal-bounds/tree/9ba0e4ca13d16beaf997c67ac5c176006c08f3a3/pressure}{Six positions and pressure on four rows}, Theorems 1--2.}
+\refitem{2}{F. Moreno Ruiz, project lead. \href{https://github.com/f3rnandomoreno/erdos-644-transversal-bounds/tree/41ab258edc1b966b13457acb209da6d913295aa7/spreading}{Four rows force a gap in the six-row minimum}, Theorem 2.}
+\refitem{3}{F. Moreno Ruiz, project lead. \href{https://github.com/f3rnandomoreno/erdos-644-transversal-bounds/tree/363e6e30e22150575c917a0c90fd463dc877ac2e/confinement}{Confinement by three rows in the seven-edge problem}, Theorem 2.}
+\refitem{4}{Plasma AI, Erd\H os 644 research notes. \href{https://github.com/plasma-ai/erdos/blob/3a9c2e48d1d96fb54e1bc157b6ad85f916a11cf1/wiki/research/erdos_644/disjoint_reference_families.md\#L47-L90}{Disjoint reference families}, and \href{https://github.com/plasma-ai/erdos/blob/3a9c2e48d1d96fb54e1bc157b6ad85f916a11cf1/wiki/research/erdos_644/almost_cores.md}{Almost cores}.}
+\refitem{5}{F. Moreno Ruiz, project lead. \href{https://github.com/f3rnandomoreno/erdos-644-transversal-bounds/tree/c8bf59e1206832edfeca934a0b121a0c8788502e/cores}{Anchored almost-cores and fractional covers under $P_7$}, Sections 1--3 and 5--7.}
+\refitem{6}{L. L\'opez Sanz, project direction, and OpenAI Codex, mathematical work and software. \href{https://github.com/llopez-s/erdos-644-adaptive/tree/7d6fbd8122009cc50d1ac05be72ea4edf771a2f8/reallocation}{Reallocating queries in a transversal bound}, 29 December 2026, Theorems 1--2.}
+\refitem{7}{F. Moreno Ruiz, project lead. \href{https://github.com/f3rnandomoreno/erdos-644-transversal-bounds/tree/cf38e58c2d8fd105183528ba0b154513aef785ca/two-positions}{Retaining two positions in the seven-edge problem}, Theorems 1--2.}
+}
+\end{document}
