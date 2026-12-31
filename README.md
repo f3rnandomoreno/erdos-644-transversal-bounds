@@ -12,6 +12,12 @@ Let $P_r$ mean that every subfamily of at most $r$ edges of a $k$-uniform hyperg
 
 These three bounds allow infinite families. If the test is only on exactly $r$ distinct edges, take the maximum of the bound and $r-1$. The papers leave open the conjecture $f(k,7)=(3/4+o(1))k$ and the general existence of the limits for fixed $r$. See [problem 644](https://erdosproblemaday.com/problem/644) and [Thomas Bloom's entry](https://www.erdosproblems.com/644).
 
+## Six-row minima and the four-anchor obstruction · 31 December 2026
+
+[Proof guide and joint replay](review-2026-12-31/README.md) · [Pressure](pressure/paper.pdf) · [Spreading](spreading/paper.pdf) · [Saturation](saturation/paper.pdf) and [supplement](saturation-v2/paper.pdf) · [Anchors](anchors/paper.pdf) and [supplement](anchors-v2/paper.pdf)
+
+For $P_7$ and $\tau>T$ with $3k+2\le4T\le4k$, the minimum number $q$ of degree-four points over six-row lists of maximum degree at most four satisfies $q=0$ or $10T+2q<9k$. The supplements treat a second minimization over covering pairs and show why keeping four anchors cannot suffice, even for dense intersecting families. The universal coefficient $3/4$ remains open.
+
 ## Review supplements · 26 December 2026
 
 [Lean proof of the final step](last-step/README.md) for the 157/187 paper. Given the compact triple and gap from the earlier sections, it constructs the actual replies and proves the finite-family bound.
