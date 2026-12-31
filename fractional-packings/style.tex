@@ -1,0 +1,31 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=25mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage{fancyhdr}
+\usepackage[unicode,hidelinks,pdfauthor={Fernando Moreno Ruiz}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\scshape Erd\H os 644\,(i) \quad $\cdot$ \quad \shorttitle}
+\fancyhead[R]{\footnotesize Fernando Moreno Ruiz}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\sm}{\setminus}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\lead}[1]{\par\medskip\noindent\textbf{#1}\enspace}
+\newcommand{\heading}[1]{\section*{#1}}
+\newcommand{\startpaper}[2]{%
+\hypersetup{pdftitle={#1}}\thispagestyle{plain}
+\begin{center}
+{\footnotesize\scshape Erd\H os problem 644\,(i)\quad / \quad Partial results\quad / \quad 1 January 2027}\par
+\vspace{2pt}\hrulefill\par\vspace{11pt}
+{\LARGE #1\par}\vspace{10pt}
+{\large Fernando Moreno Ruiz\par}\vspace{7pt}
+\end{center}
+\begin{abstract}\noindent #2\end{abstract}}
+\newcommand{\refitem}[2]{\par\smallskip\noindent\hangindent=1.8em\makebox[1.8em][l]{[#1]}#2\par}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\setlength{\parindent}{1.2em}
+\clubpenalty=10000 \widowpenalty=10000
+\raggedbottom

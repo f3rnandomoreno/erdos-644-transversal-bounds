@@ -1,0 +1,767 @@
+\input{style}
+\newcommand{\shorttitle}{Contacts and fractional packings}
+\newcommand{\nxt}[1]{\newpage\heading{#1}}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\pr}{\mathbb P}
+\newcommand{\dd}{\mathcal D}
+\newcommand{\law}{\mathcal L}
+\begin{document}
+\startpaper{Four-row inequalities and fractional packings}{A second way to cover the same five rows improves a local inequality for the seven-edge problem. We apply a weighted quadratic argument to bound mean intersections. Exchanging a single position in a finite list gives one approximation valid against every distribution. It also produces an optimal fractional cover of finite support when the original family is infinite. In the uniform problem a cover of mass close to two allows us to force a linear positive six-row minimum while retaining half the excess over three quarters.}
+
+\heading{1\quad Statements}
+Let $\HH$ be a family of finite sets, called rows, on any ground set. Write $\tau$ for its transversal number. Assume $P_7$, meaning that every list of seven rows, allowing repetitions, can be hit by at most two points. For positive integers $k,m$ assume
+\[
+ |A|\le k\le 4m\quad(A\in\HH),\qquad \tau>3m.
+\]
+We use the constants
+\[
+ b=\frac{250m+1}{248},\qquad s=\floor{k^2/b}.
+\]
+
+\lead{Theorem 1 (mean contact).} For any probability law on a finite list of rows, some row in its support has mean intersection at least $b$ with a row of that law. Moreover, for independent rows $A,B$ of the same law,
+\[
+                 \boxed{\quad\EE|A\cap B|\ge b.\quad}                  \tag{1}
+\]
+For every $N\ge1$ there is a uniform law on a list of $N$ rows whose vector $p_N$ of point inclusion probabilities satisfies
+\[
+ \sum_a(p_a-p_{N,a})^2 + b \le \EE|A\cap B| + 2k/N                        \tag{2}
+\]
+simultaneously for all such laws, with inclusion vector $p$.
+
+\lead{Theorem 2 (one list).} Some list of $371$ rows has total intersection at least $371m+2$ with every row of $\HH$. All lists here may have repeated entries.
+
+\lead{Theorem 3 (fractional cost).} There is a minimum fractional cover $v$ with rational weights on at most $s$ points. Its mass $c=\tau^*(\HH)$ satisfies
+\[
+        (250m+1)c\le248k,\qquad 125mc<124k .
+\]
+Every fractional matching satisfies the same bounds on its mass. Section 18 gives simultaneous finite certificates, including a prescribed minimizing six-row list.
+
+\nxt{2\quad Consequences for the three-quarter question}
+A fractional cover assigns nonnegative weights to points with sum at least one on each row. A fractional matching assigns nonnegative weights to rows with sum at most one through each point. A possibly infinite sum of nonnegative terms means the supremum of its finite subsums.
+
+At rank $4m$, Theorem 3 gives mass strictly below $496/125$. The preceding estimate in [1] was $14400/3601$. The gain in (1) above $m$, even dropping the additive term, is $900/31$ times the gain $m/3600$ in [1]. Both comparisons refer to necessary conditions on a family resisting $3m$ points.
+
+\lead{A simultaneous restriction.} Consider a sequence in the uniform problem [2] with $k\to\infty$ and $\liminf\tau/k=\alpha>3/4$. Taking $m=\floor{(\tau-1)/3}$ gives $k\le4m$ eventually. If $3/4<\alpha\le11/13$, Theorem 3 and the lower estimate in [3] imply
+\[
+ 1+\min\left\{\frac{2\alpha}{5-4\alpha},\,\frac{13\alpha-6}{5}\right\}
+ \le\liminf\tau^*\le\limsup\tau^*\le\frac{372}{125\alpha}.            \tag{3}
+\]
+The lower estimate can first be used at every smaller parameter and then by continuity. The finite reduction in Section 18 allows the same comparison on an infinite ground set. At $\alpha=5/6$ the endpoints are $59/30$ and $2232/625$. Sections 19--22 raise the lower endpoint to $2853/1450$, or to $11553/5800$ if $q=o(k)$. The interval still contains $2$.
+
+Let $q$ denote the minimum number of points of degree four among lists of six positions with every degree at most four, when such a list exists [4]. Theorems 1--3 require no condition on $q$. They apply in particular to $q=0$, where estimates obtained by contradicting strict positivity of that minimum cannot be invoked. We have no deduction from (3) of a transversal of size $(3/4+o(1))k$.
+
+\lead{Outline.} Sections 3--5 recall three local arguments from [1] and record their rank conventions. Sections 6--9 prove the new four-row inequality. Sections 10--14 give the potential argument and its integer margin. Sections 15--18 use one list to prove the global estimates. Sections 19--23 derive lower estimates. Sections 24--27 convert a cover of mass close to two into a positive six-row minimum in a residual family and use exchanges to construct transversals.
+
+\nxt{3\quad Three rows and a fourth response}
+In Sections 3--9 all sizes are divided by $m$. Juxtaposition of sets denotes intersection. Any set of size at most three, a \emph{query}, has a disjoint row, a \emph{response}. For $j$ prescribed rows, suppose $7-j$ queries suffice to contain both endpoints of every pair hitting the rows, together in at least one query. Adding their responses contradicts $P_7$. In particular two queries of initial costs at most three can freely divide an additional set when the total cost is at most six. All splits below are integral before normalization.
+
+\lead{Triangle [1].} For three rows with contacts $x\ge y\ge z$ and common intersection of size $h$,
+\[
+           3x>5+h\quad\text{or}\quad 2x+2y+z>5+2h .                  \tag{4}
+\]
+Suppose both fail. Let $P_i$ be the intersection opposite row $A_i$, $w_i=|P_i|$, $Z=\bigcup P_i$ and $\sigma=x+y+z$. Then $z\le5/3$, $\sigma\le5$ and $|Z|=\sigma-2h\le3$.
+
+Query $Z$, supplementing from the private part of each $A_i$ by up to
+$(2w_i-2-w_j-w_\ell+h)_+$ points, taking all if fewer are available. At most one supplement is positive since two would give $w_i+w_j>4$ while $x+y\le(5+h)/2<4$. With a positive supplement the cost is at most $3x-2-h\le3$. For the response $D$, the sets $D_i=DA_i$ are disjoint, $q_i=|D_i|$ and $2w_i+q_i\le6$, also when a private part was exhausted.
+
+All pairs hitting the four rows lie in $P_i\times D_i$ for some $i$, or in $A_1A_2A_3\times D$, up to reversal. Put $P_i,D_i$ together in query $i$ and use remaining space to include the rest of $D$ anywhere, if $w_i+q_i\le3$ throughout. All three sums cannot exceed three strictly since $\sigma+\sum q_i\le9$. If two overflow, fill their two queries with $P_i$ and $3-w_i$ of $D_i$, respectively. The third fits $Z$ and the remaining points of $D$, at cost at most $2x+2y+z-2h-2\le3$.
+
+With one overflow $(w,q)$, write $(u,f),(v,g)$ for the others. Put both other products together in the first query. Repeat the side of size $w$ in the second and third and split $q$ between them. If the first fits, $2w+q\le6$ and $4+2w+u+v-h\le9$ suffice. Otherwise put $e=u+v-h+f+g-3$. Exchange the two products so $u+v-h+f\le3$, possible since failure in both orders would give $w+2u+2v>5+2h$. Move $e$ of $g$ to the second, copying its partner side there at extra cost $v-h$. The total is at most $4+2w+u+2v-2h\le9$. The first is full and $w+q>3$, so the second fits before $q$ is split and the remaining points of $D$ still fit. This proves (4). \hfill$\square$
+
+\nxt{4\quad The product estimates}
+\lead{Two products [1].} For rows $T,B,D,E$ let $K=BDE$, $\kappa=|K|$, $b_T=|TB|+|TD|+|TE|$. Suppose $TK=\varnothing$ and $\kappa\le1$. Let $U_i$ be the part of $T$ belonging just to $i$ among $B,D,E$, $u=\max_i|U_i|$ and $r=b_T-u$. Then
+\[
+  2+r<\kappa+2b_T,\qquad
+  2<\kappa+b_T+r\quad\text{if }r<|TE|,\ b_T+|BD|-\kappa\le3.        \tag{5}
+\]
+Indeed $r<|TE|$ forces the largest exclusive class to be $U_E$. Each other class is disjoint from $TE$.
+
+Suppose the first estimate fails. Write $W=T(B\cup D\cup E)$ and let $V$ be the part of $T$ in exactly two of those rows. Thus $|W|=b_T-|V|$. Query $K$ and up to $3-\kappa$ of $T$, including $W$. This is possible since $\kappa+b_T+u\le2$. The response $F$ has $p=|TF|\le1+\kappa$ and misses $K,W$.
+
+In any pair covering the five rows, a point in $TF$ needs a partner in $K$. A point in $F\sm T$ needs a partner in $W$. For a partner in $U_i$ the point must meet both of the other two rows. These three required subsets of $F$ are disjoint and avoid $T$.
+
+Begin with $K\cup TF$ in the first query. If $V$ does not also fit, the second takes $W$ and $F\sm T$ at cost at most $b_T-|V|+4-p<1+\kappa+b_T\le3$. Otherwise put $V$ in both queries and allocate the three products and the remaining single points of $F$. The cost before copying is at most $4+\kappa+b_T\le6-u$. Place whole groups in the first until one fails to fit. If its exclusive side fits, copy that side and split the opposite side to fill the first. Otherwise leave the spare space unused. The cost of the copy or the unused space is at most $u$, so the rest fits in the second.
+
+For the other assertion suppose $\kappa+b_T+r\le2$, so the same first response exists. If $K\cup TF$ leaves less than $r$ in the first query, put $W,F\sm T$ in the second at cost $<1+\kappa+b_T+r$. Otherwise put $V,U_B,U_D$ in both queries at cost at most $r$ in each. The second also takes $U_E$ and $FBD$, at total initial cost at most $b_T+|BD|-\kappa$. Distribute the rest of $F$ freely. With $V$ already counted twice in $b_T$, the total cost is at most $4+\kappa+b_T+r\le6$. In all cases the two responses contradict $P_7$. \hfill$\square$
+
+\nxt{5\quad The column estimate}
+Write $X=AC$, $x=|X|$, $R=3-x$ and $a_Z=|AZ|+|CZ|$, $L_Z=Z(A\cup C)$. Suppose $5/3\le x<3$, $x+a_Z\le3$ and $2x+a_Z\le5$. Assume either $a_Z<1$ and $2x+2a_Z\le5$, or $a_G+a_Z\le3$ for every row $G$ missing $X\cup L_Z$. The column estimate of [1] gives
+\[
+ \begin{aligned}
+   |GZ|&>2R &&(G\text{ misses }X\cup L_Z),\\
+   |EZ\sm(A\cup C)|&>2R-a_Z &&(E\text{ misses }X),\\
+   4x+a_Z&>7. &&
+ \end{aligned}                                                    \tag{6}
+\]
+
+Here are details with the weaker conclusions we need. Put $a=a_Z$. For the first assertion the pairs for $A,C,Z,G$ lie in
+\[
+   XZ\times G,\quad X\times GZ,\quad AZ\times CG,\quad CZ\times AG .
+\]
+If $|GZ|\le2R$ and $a+a_G\le3$, put $L_Z,AG,CG$ in one query and $X$ in both others, dividing $GZ$ between them. The rest of $G$ fits since $4+2x+a\le9$ and $XZ$ occurs throughout.
+
+Otherwise $a<1$, $2x+2a\le5$. When $x+|GZ|>3$, arrange $|AG|\le|CG|$, so $L_Z,AG$ fit. Move $a+a_G-3$ of $CG$ to the second query, copying $AZ\sm X$ there. The first is charged three and the total including $G$ is at most $4+2x+2a\le9$. Thus the second fits before splitting $GZ$, which can be split since both last queries contain $X$. When $x+|GZ|\le3$ assign one query to each of the last three products. If, say, $|AZ|+|CG|>3$, then $|AG|<1+a$. Put $L_Z,AG$ in the second and $AZ$ in the third and split $CG$ between those two since $2a+a_G<6$. Again all contain $XZ$ and the total fits.
+
+For the second assertion, query $X\cup L_Z$ and as much of $EZ$ as fits. Failure would give a response $G$ with $|GEZ|\le R$. The queries $X\cup GEZ$ and $L_Z\cup(G\sm Z)$ fit by the first assertion. A point of $GZ$ needs a partner in $X$, which misses $E$. A point of $G\sm Z$ needs a partner in $L_Z$. This is impossible.
+
+For the last assertion suppose $4x+a\le7$. Query $X\cup L_Z$, completing in $Z$. Its response $G$ has $2R<d=|GZ|\le1+x$. Ask $F$ to miss $L_Z,G\sm Z$, $d-R$ of $GZ$ and $d-2R$ of $X$. The cost is at most $4x+a-4\le3$. A pair missing $X$ would lie in $A\cup C$ with one point in $L_Z$, forcing the other into $FG\subseteq GZ$, impossible. The pairs lie in $X\times FGZ$ or $XF\times GZ$. Start with $X\cup FGZ$ and $XF$, splitting $GZ\sm F$ since $x+|XF|+d\le6$. \hfill$\square$
+
+\nxt{6\quad Two tests on four rows}
+For $A,C,B,D$ write $X=AC$, $Y=BD$, $x=|X|$, $y=|Y|$, $S=a_B+a_D$. Assume $5/3\le x\le y$. We will prove, in order,
+\[
+ \begin{aligned}
+ 8x+4y+3S &> 24+1/20, &&\text{(A)}\\
+ 72x+52y+31S &>250. &&\text{(B)}
+ \end{aligned}
+\]
+The first estimate is due to [1]. The second makes a different charge for the larger contact. Put $D_0=y-x$, $h=x+y-4$ and $z=2-x$. Failure of (B) means $31(h+S/2)\le1+5D_0$.
+
+For a contradiction to (A) let $e=1/80$. For the subsequent contradiction to (B) take $e=3/62-8D_0/31$. In the second case (A) gives $e>1/80$ and $D_0<89/640$. In either case
+\[
+ 1/80\le e\le3/62,\quad 8x+4y+3S\le24+4e,\quad
+ D_0/3+S/4-e/3\le z\le1/3.                                         \tag{7}
+\]
+In particular $y\le2+2z-3S/4+e$, $4x+S\le250/31<81/10$, $S<7/5$ and $2x+S<5$. Order the last two rows so $a_B\le a_D$. The first alternative of (6) applies to $B$ and yields $3x+a_B\ge\max(3x,7-x)\ge21/4$. Thus $x+a_D<81/10-21/4<3$. Every $G$ missing $X$ has
+\[
+ a_G+a_D <4-2R+S<3,
+\]
+by the outside contact in (6) for $B$. Hence (6) applies to $D$ too.
+
+\lead{The case $h\le0$.} Query $X\cup Y(A\cup C)$ and as much of the remaining $Y$ as fits. The initial cost is at most $x+S/2\le3$. For the response $E$, write $a=|AE|$, $c=|CE|$, $K=YE$, $\kappa=|K|$. Then $K$ misses $A,C$, $\kappa\le1+h\le1$ and
+\[
+                a+c<\kappa-4z+S .
+\]
+Indeed the two parts of $BE,DE$ outside $A\cup C$ have sum of sizes greater than $4R-S$ and overlap at most $\kappa$. Their union and the disjoint parts $AE,CE$ all lie in $E$. The product estimates now finish this case.
+
+\nxt{7\quad The first response}
+Use (5) with $T=A,C$ respectively. Denote the two costs $b_T$ by $U,V$ and the remainders by $r,t$. Thus $U+V=S+a+c$, $2+r<\kappa+2U$, $2+t<\kappa+2V$. Substitution of (7) and $\kappa\le1+z-3S/4+e$ gives
+\[
+ \begin{aligned}
+ a+c&>2-\kappa-S\ge1-z-S/4-e>13/50,\\
+ r+t&<4e+S-4z\le16e/3\le8/31<13/50 .
+ \end{aligned}
+\]
+After exchange $r<a$. As $V>1-\kappa/2$ we have $U<2S-4z-1+3\kappa/2$. Consequently
+\[
+ U+y-\kappa<3/2+S/2+2e<3,\qquad
+ U+\kappa<3/2+3e .
+\]
+This gives $U+\kappa+r<2$ in contradiction to (5).
+
+\lead{Large cross sum for (A).} Suppose $h>0$ and (A) fails with $S>1/20$. Then $x+S/2<2$ and $2x+y+S/2<6$ by the failure and $h>0$. Choose $B,D$ so $|L_B|+|XD|\le S/2$, possible since the two such sums total $S$. Query $X\cup L_B$ and as much of $Y$ as fits. Its response $G$ has $|GB|>2R$ and $|GBD|\le x+y+|L_B|-3\le R$.
+
+For $A,C,B,D,G$ start two queries with
+\[
+              X\cup GBD,\qquad L_B\cup XD\cup(G\sm B),
+\]
+and divide $GB\sm D$ freely. The second costs less than $S/2+4-2R<3$ and the total is at most $4+x+S/2<6$. A point of $GBD$ needs a partner in $X$. A point of $G\sm B$ misses at least one of $A,C$, so needs a partner in $L_B$. A point of $GB\sm D$ needs a partner in $XD$, present in both queries. This is impossible.
+
+\lead{Remaining budgets.} We have $h>0$ and $S<3/25$. More precisely, for the two contradictions respectively,
+\[
+\begin{array}{lll}
+ \text{(A)} & S\le1/20,& h\le1/120+D_0/3-S/2,\\
+ \text{(B)} & S<2(1+5D_0)/31<7/64,& h\le(1+5D_0)/31-S/2 .
+\end{array}                                                        \tag{8}
+\]
+
+\nxt{8\quad Orientation and two responses}
+Put
+\[
+ M=(A\cup C)(B\cup D),\quad N=M(X\cup Y),\quad L=A(B\cup D),\quad L'=C(B\cup D)
+\]
+with respective sizes $\mu,\nu,\ell,\ell'$. We have $\ell+\ell'\le S$ and $\mu+\nu\le S$. For the second bound count one cross incidence at each point of $M$ and a second one at each point of $N$.
+
+Query $X\cup M$ and as much of $Y$ as fits. For its response $E$ put $K=YE$, $\kappa=|K|$, $a=|AE|$, $c=|CE|$. Choose the order of $A,C$ so
+\[
+                  2a+\ell'\le2c+\ell.                              \tag{9}
+\]
+Both $|BE|,|DE|$ exceed $2R$ by (6). Their union misses the disjoint parts $AE,CE$, so
+\[
+ \kappa\le1+h+\mu,\qquad a+c<\kappa+2h-2D_0 .
+\]
+It follows from (8), using $y=2+(h+D_0)/2$, that
+\[
+ \begin{aligned}
+  2S+\kappa+a &<3/2+5h/2-D_0+15S/4<2,\\
+  S+y+a+c &<\kappa+2+5h/2-3D_0/2+S<\kappa+3 .
+ \end{aligned}
+\]
+Query $K\cup M\cup AE$, filling as far as possible in $X$, and let $F$ be the response. Write $u=|AF|$, $v=|CF|$, $w=|XF|$, $g=|EF|$, $j=|CEF|$. Counting first the available $X$ and then the union of $AF,CF,EF$ gives
+\[
+ w\le(3h/2-D_0/2+2\mu+a)_+,\qquad u+v+g\le w+4+j,\qquad j\le c .
+\]
+
+\lead{All six rows.} A covering pair using $M$ must use $N$ and $EF$. Indeed a point of $M\sm N$ needs a partner in $M$, which misses $E,F$. Outside $M$ the pair must use $X,Y$, hence $XF,K$ since $E$ misses $X$ and $F$ misses $K$. One further response would suffice unless
+\[
+                         3<\nu+\kappa+w+g .                         \tag{10}
+\]
+
+\lead{Omitting $C$.} Begin two queries with $L\cup K\cup AF$ and $L\cup YF\cup AE$, splitting $EF$. A point in $L$ needs a partner in $EF$. Outside $L$ only $K\times AF$ and $YF\times AE$ are possible since $F$ misses $K,AE$. The second cost is at most $S+y-\kappa+a<3$. As $AF,YF,EF$ are disjoint, the total is at most $2\ell+\kappa+a+4<6$. Thus
+\[
+                         3<\ell+\kappa+u .                          \tag{11}
+\]
+
+\nxt{9\quad Copying the common block}
+Omit $A$ and put
+\[
+ P_1=\ell'+\kappa+v,\quad P_2=\ell'+y+c,\quad
+ P_3=2\ell'+y+v+c+g-j .
+\]
+Start with $L'\cup K\cup CF$ and $L'\cup(Y\sm K)\cup CE$, splitting $EF\sm C$. A point of $L'$ needs a partner in $EF$, and $CEF$ lies in both queries. Outside $L'$ the $Y$-point needs a partner in $CF$ if it belongs to $K$, and in $CE$ otherwise. The initial costs are bounded by $P_1,P_2-\kappa$, the total by $P_3$. The second fits. By (10), (11) and the union bound of Section 8,
+\[
+  P_1<\ell+\ell'+\nu+3\kappa+2w+j-2,\qquad
+  P_3<2\ell'+y+w+1+\ell+\kappa+c .                                 \tag{12}
+\]
+For $w=0$, substituting the bounds on $\kappa,c$ gives
+\[
+ P_1<2+6h-2D_0+5S<3,\qquad P_3<5+9h/2-3D_0/2+4S<6.
+\]
+For $w>0$ we have $P_3<5+6h-2D_0+6S<6$. The last comparisons use (8). Thus $w>0$ and $P_1>3$. In the case of (A), (9) gives $2a+j\le3(a+c)/2+(\ell-\ell')/4$. Hence
+\[
+ P_1<5/2+21h/2-4D_0+39S/4
+ \le5/2+7/80-D_0/2+9S/2<3 .
+\]
+This finishes (A). For (B) use a second arrangement,
+\[
+              L'\cup K\cup(CF\sm E),\qquad L'\cup Y\cup CE .
+\]
+Split $EF\sm C$ again. The second query now includes $L'$ and $CEF$. A $Y$-point outside $K$ needs a partner in $CE$. A point in $K$ needs a partner in $CF$, so the first query works unless this partner is in $E$, when the second works. The three costs are bounded by $P_1-j,P_2,P_3+\kappa-j$.
+
+In (12) substitute $2a\le a+c+(\ell-\ell')/2$ to obtain $P_1-j<2+9h-3D_0+19S/2<3$. Using $2a+j\le2(a+c)-c$ gives $3<P_1<3+12h-5D_0+10S-c$ and $P_2<2+25h/2-9D_0/2+11S<3$. Finally $j>5-2w-3\kappa-\ell-\ell'-\nu$, whence
+\[
+\begin{aligned}
+ P_3+\kappa-j
+ &<3\ell'+2\ell+\nu+y+3w+5\kappa+c-4\\
+ &\le5+16h-5D_0+5(\ell+\ell')/2+\nu+13\mu\\
+ &\le5+16h-5D_0+31S/2\le6-15h<6 .
+\end{aligned}
+\]
+Here (9) bounds $3a+c$ by $2\kappa+4h-4D_0+(\ell-\ell')/2$. The last line uses (8). This contradiction proves (B). \hfill$\square$
+
+\nxt{10\quad The integer margin and the potential}
+In Sections 10--14 divide every size by $M=m+\delta$, with $0\le\delta<1/250$. Only the numerical consequences of the query arguments are used at this scale. The rows have size at most four, (4) still holds, and for $5/3\le x\le y$ we have
+\[
+            8x+4y+3S>24+1/22,\qquad 72x+52y+31S>250 .               \tag{13}
+\]
+Indeed, before division one strict alternative of (4) has integer margin at least one, losing $5\delta$. The condition $3x\ge5$ at the new scale implies the corresponding condition at the old one. The second test then loses $250\delta<1$. For the first put $C=M(8x+4y+3S)$, an integer. By (A), $20C\ge481m+1$ and $C\ge24m+1$. Thus $22C\ge529m+3>529M$. The distinction is relevant. At the scalar tuple $(m,Mx,My,MS)=(19,35,42,3)$ both original tests hold but the assertion with $1/20$ at $\delta=1/300$ fails. No realization is asserted.
+
+\lead{The weighted problem.} Fix positive probabilities $\mu_i$ on finitely many positions. Set $w_{ij}=|A_iA_j|$, $\rho=19/20$ and minimize
+\[
+ \sum_i\mu_i p_i^2,\quad p_i=71/40+\lambda_i,\qquad
+ \lambda_i\ge0,\quad\lambda_i+\lambda_j\ge\rho-w_{ij}
+\]
+over all ordered pairs of positions, including equal positions. Feasibility is immediate and the objective is coercive. A pair $P=(A,B)$ is tight if $\lambda_A+\lambda_B=\rho-s$, $s=w_{AB}$. If any contact is at most $\rho$ there is a tight pair. Otherwise all pair constraints are slack and a positive coordinate can be decreased. If none is positive, slackness already gives all contacts above $\rho$.
+
+For a tight pair put $X=\lambda_A-\lambda_B$ and $u=X/(9/2-s)$. Then
+\[
+  0\le s\le\rho,\quad |X|\le\rho-s,\quad
+  |u|\le U=19/90,\quad |u|\le 2(\rho-s)/7 .
+\]
+The two coefficients $1-u,1+u$ are proportional to $p_B,p_A$. For a second tight pair $Q=(C,D)$ write $t,Y,v$ analogously. With $a,b,c,d$ the four contacts $AC,AD,BC,BD$ and $h=(s+t)/2$, feasibility gives
+\[
+ a\ge h-(X+Y)/2,\ d\ge h+(X+Y)/2,\quad
+ b\ge h-(X-Y)/2,\ c\ge h+(X-Y)/2 .                                \tag{14}
+\]
+
+\nxt{11\quad A direction of decrease}
+For each tight pair set
+\[
+ \begin{aligned}
+ T_P(i)&=(1-u)(w_{Ai}-1)+(1+u)(w_{Bi}-1),\\
+ F(P,Q)&=(1-v)T_P(C)+(1+v)T_P(D).
+ \end{aligned}
+\]
+We will need
+\[
+             T_P(i)>1/62\quad(\lambda_i=0),\qquad F(P,Q)>1/31.     \tag{15}
+\]
+
+\lead{Consequence of (15).} Suppose every position has mean contact at most $125/124$. Fix a tight pair $P$ and put $q_i=(1/62-T_P(i))/p_i$. Then $q_i<0$ at any zero coordinate. At an active pair $Q$,
+\[
+ 2p_Cp_D(q_C+q_D)=(p_C+p_D)(1/31-F(P,Q))<0 .
+\]
+Consequently $\sum_i\mu_i p_i q_i<0$. To see this, add a sufficiently small positive multiple of $p$ to $q$ while retaining all those strict signs. Subtracting a sufficiently small positive multiple of the perturbed vector from $p$ preserves feasibility. Minimality makes its weighted inner product with $p$ nonpositive. Undoing the perturbation makes it strictly negative. But
+\[
+           \sum_i\mu_i p_i q_i=1/62-\sum_i\mu_i T_P(i)\ge0
+\]
+by the two row means. Hence there are no tight pairs and all contacts exceed $\rho$.
+
+\lead{Zero coordinates.} Call a contact strong if it exceeds $5/3$, weak otherwise. For any triangle of weak contacts $i,j,l$, (4) gives
+\[
+        f(i,j,l)=2(i+j+l)-\min(i,j,l)>5 .                            \tag{16}
+\]
+Exchange $A,B$ to have $u\ge0$. At $\lambda_i=0$ write $a=w_{Ai},\ b=w_{Bi}$. Then $a,b\ge s$, $a\ge(\rho+s-X)/2$, $b\ge(\rho+s+X)/2$. If $a$ is strong,
+\[
+ T_P(i)\ge (1-u)2/3+(1+u)(-21/40+7u/4)\ge17/120
+\]
+since this quadratic increases on $u\ge0$. If $b$ is strong,
+\[
+ T_P(i)\ge -1/3+5u/3+(71/180)(19/20-9u/2)\ge1/54 .
+\]
+With both weak, $s+2a+2b>5$ gives
+\[
+ T_P(i)>(1-u)(1-s)/2-21u/20
+ \ge71(1-s)/180-3(\rho-s)/10\ge71/3600.
+\]
+All three lower bounds exceed $1/62$.
+
+\nxt{12\quad Two tight pairs}
+We now prove the second comparison in (15). Use the local scalars
+\[
+ \begin{gathered}
+ r=u+v,\quad n=uv,\quad B_0=(u-v)(X-Y),\quad E=b+c-s-t\ge0,\\
+ p=(1-u)(1-v),\qquad q=(1+u)(1+v).
+ \end{gathered}
+\]
+Here $q$ is only a corner coefficient. Each corner coefficient is at least $31/50$ and $|n|\le1/20$. We have
+\[
+ B_0\ge -n/12,\qquad B_0\ge(u-v)^2-n/8,\qquad
+ B_0\ge7(u-v)^2/2\ \text{if } n\le0 .                              \tag{17}
+\]
+Indeed $2B_0=(9-s-t)(u-v)^2+(t-s)r(u-v)$. Use $2|rw|\le aw^2+r^2/a$ for $w=u-v$ with $a=12,8$ respectively, and $r^2=w^2+4n$. For the third inequality expand $B_0=(9/2-s)(u^2-n)+(9/2-t)(v^2-n)$.
+
+Substitute the lower bounds (14) for $b,c$ and charge the surplus $E$ at any price $\ell$ no greater than either off-diagonal coefficient. Then
+\[
+ F\ge p(a-1)+q(d-1)+(1-n)(s+t-2)+B_0+\ell E .                      \tag{18}
+\]
+
+\lead{Opposite strong contacts.} Orient these as $a\le d$, and put $D=d-a$,
+$g=a+d+(s+t+b+c)/2-4$. By (13),
+\[
+                  g>1/132+D/3,\qquad g>(1+5D)/31 .
+\]
+For $\ell=1/2$ we can use either form
+\[
+ \begin{aligned}
+ F&\ge g+rD+n(a+d-s-t)+B_0\\
+  &=(1+n)g+rD+4n-2n(s+t)-nE/2+B_0 .
+ \end{aligned}                                                      \tag{19}
+\]
+If $D\le41/200$ and $n\ge0$, use $a+d-s-t\ge43/30$ and (17) in the first form. For $n\le0$ use $(1+5D)/31\le1$ in the second and $5n+7(u-v)^2/2\ge8r^2/25$. In either case
+\[
+       F>1/31+5D/31+rD+8r^2/25\ge1/31 ,
+\]
+since the last three terms sum to
+\[
+             (25D+16r)^2/800+D(5/31-25D/32)\ge0
+\]
+by $41/200<32/155$. Section 13 completes the case of opposite contacts.
+
+\nxt{13\quad Separated contacts and a single strong entry}
+Suppose first $D\ge41/200$ in (19) and $n\le0$. Then $B_0\ge-14n$, $r\ge-U$ and $(1+n)/3+r>0$. Thus
+\[
+ F>(1+n)/132+((1+n)/3+r)D-10n
+   \ge1/132+451/18000>1/31 .
+\]
+For the middle inequality take $D=41/200$, use $r\ge-U$ and drop the nonnegative term $n(1/132+41/600-10)$.
+
+For $n\ge0$ and $D\ge6/5$, (18) gives $F\ge(4/3)(1+n)+(31/50)(6/5)-2-n/12>1/31$. If $n\ge0$ and $41/200\le D\le6/5$, the first form of (19) gives
+\[
+                F>1/132+(q-2/3)D+5n/4+n(2-s-t).
+\]
+For $r\ge-U$ the slope is at least $11/90$. Otherwise $u,v$ are negative and $s+t\le2\rho+7r/2<6/5$. The last two terms then total at least $2n$. We have
+\[
+                  2n+(q-2/3)D\ge451/18000 .
+\]
+Indeed check $D=41/200,6/5$, inserting $n\ge-Ur-U^2$ from $(u+U)(v+U)\ge0$. The remaining affine expressions are minimized at $r=-U,-2U$ respectively. This settles opposite strong contacts, and hence any three or four strong entries.
+
+\lead{Exactly two, adjacent.} By interchanging the tight pairs if needed, put them in $a,b$. The weak triangle $(t,c,d)$ gives $c+d>5/2-t$. Thus
+\[
+ (1-v)c+(1+v)d \ge(1-2(\rho-t)/7)(5/2-t)\ge31/20.
+\]
+It follows that $F\ge(1-U)4/3-(1+U)9/20>1/31$.
+
+\lead{A single strong contact.} Put it in $a$. The weak triangles $(s,b,d),(t,c,d)$ give $2d+b+c+s+t>5$. For $r+2n\le0$ take $\ell=(1-n)/2$ in (18). With $H=h+E/4$ we have $H\ge5/12$ and $d\ge5/2-2H$ since $d\le5/3$. Substitution gives coefficient $-2(r+2n)\ge0$ on $H$, so $F\ge1/6+5n/2+B_0\ge1/6$ by (17).
+
+If $r+2n\ge0$, take $\ell=q/2$, allowed since $3u,3v\le1$. Then $J=d+E/2$ satisfies $2J+4h\ge5$ and $J\ge h+(X+Y)/2$. The two affine lower bounds in $h$ are minimized jointly at their intersection, yielding
+\[
+                6F\ge1-5r+5n+2(X+Y)(r+2n)+6B_0 .                  \tag{20}
+\]
+
+\nxt{14\quad Weak triangles and the contact floor}
+To finish (20) for $n\ge0$, use $u(r+2n)=u^2+n(1+2u)\ge0$ and similarly for $v$. As $r\ge0$ here, $2(X+Y)(r+2n)\ge7r^2$. Also $5n+6B_0\ge4n+(u-v)^2=r^2$ by (17). For $n\le0$ expand $2(X+Y)r\ge7r^2+4n$ and use $4(X+Y)n\ge8n$ and $6B_0\ge21(r^2-4n)$. In both cases
+\[
+           6F\ge1-5r+8r^2=7/32+(16r-5)^2/32 .
+\]
+Thus $F\ge7/192>1/31$.
+
+\lead{Four weak entries.} Put $K=a+b+c+d-4$. For the opposite pairs $(s,t),(a,d),(b,c)$ let their means be $h,h_2,h_3$ and their largest absolute half-difference $D$. Then $h_2,h_3\ge h$ by (14). One of the four triangular faces has $f$-value at most $f(h,h_2,h_3)-D$. To see this, choose the smaller member in every pair. This selects either a face or a star. In the first case each decrease lowers $f$ by at least the decrease. In the second, let $e$ be the smallest half-difference. Lower all three means by $e$ and raise the entry for that smallest difference by $2e$, forming a face after the remaining decreases. The first operations decrease $f$ by at least $5e-4e=e$, and the remaining decreases add at least $D-e$. By (16),
+\[
+                       D<K+h-1 .
+\]
+With contacts fixed, $F$ is affine in each of $u,v$ on $[-U,U]^2$. The constraints $h_2,h_3\ge h$ and the face estimate are invariant under reversing either pair, so it suffices to check $u=v=U$. There
+\[
+ \begin{aligned}
+ F&=(1-U^2)K+2U^2(a+d-2)-2U(a-d)\\
+  &>(1-U^2-4U)K+4U(1-U)(1-h)\\
+  &>(1-5U^2)(1-h)\ge(1-5U^2)/20>1/31 .
+ \end{aligned}
+\]
+Here $1-U^2-4U>0$ and $K>1-h$. This completes (15).
+
+\lead{A row with large mean.} If all means were at most $125/124$, Section 11 would give all contacts above $\rho$. For contacts $x\ge y\ge z$ and common intersection $H$, (4) now gives $H\le x+y+z-57/20$. In its first alternative use $y,z\ge\max(\rho,H)$ and $x>(5+H)/3$. In the second use $z\ge\rho$.
+
+Fix a row $A$ in the list and draw independent $B,C$ from the law. With $p_a$ the probability of including point $a$ and $p_a^2\ge p_a/2-1/16$, the normalized expectation satisfies
+\[
+  9/40\le\frac1M\sum_{a\in A}p_a^2
+       =\EE|ABC|\le3\cdot125/124-57/20=27/155<9/40 .
+\]
+The lower bound uses the mean on $A$ and $|A|\le4$. This contradiction proves the assertion at scale $M$. \hfill$\square$
+
+\nxt{15\quad One list against every distribution}
+Restore ordinary cardinalities and $b=(250m+1)/248$. The maximum support mean is independent of the normalization. For each $\delta<1/250$ with $\delta\ge0$ it exceeds $125(m+\delta)/124$. Taking the limit after the maximum gives the weak bound $b$. There is no assumption of resistance at the enlarged scale.
+
+For positive matching mass $W$ on finitely many rows, divide the weights by $W$ to obtain a law. Every point has inclusion probability at most $1/W$, hence each row has mean at most $k/W$. This yields $bW\le k$. The assertion extends to arbitrary matchings by taking finite subsums.
+
+\lead{The list argument.} Fix $N\ge1$ and choose a list $F_1,\ldots,F_N$ minimizing the sum of contacts over ordered distinct positions. A nonempty set of possible costs in the natural numbers has a least element even for infinite $\HH$. Write $L$ for the uniform law on the list and $c_L(A)=\sum_j|A\cap F_j|/N$. Exchanging position $i$ with any $A\in\HH$ cannot lower its off-diagonal score, since the total would fall by twice the decrease. Thus
+\[
+  \sum_{j\ne i}|A\cap F_j|\ge\sum_{j\ne i}|F_i\cap F_j|,\qquad
+  c_L(A)+k/N\ge c_L(F_i).                                           \tag{21}
+\]
+Choose $i$ whose full mean is at least $b$ and delete that position. The remaining list has total contact at least $Nb-k$ with every row of $\HH$. For $N=372$,
+\[
+              372b-k\ge371m+3/2 .
+\]
+Integrality gives Theorem 2. At $N=371,m=186,k=744$ the ceiling of $Nb-k$ equals $370m$, so this calculation alone cannot shorten the list by one with a strictly positive margin.
+
+\lead{Stability.} For a second finitely supported law $\mu$ with inclusion vector $p$ set $e(\mu)=\EE|A\cap B|=\sum_a p_a^2$ and $J=\sum_a p_a p_{N,a}$. Averaging (21) gives both $J+k/N\ge b$ and $J+k/N\ge e(L)$. Therefore
+\[
+          \|p-p_N\|_2^2=e(\mu)+e(L)-2J\le e(\mu)-b+2k/N .
+\]
+This proves (2). Letting $N$ grow yields (1). The sums have finite support. The choice of list precedes the choice of $\mu$, with no dependence on the number of its positions. \hfill$\square$
+
+\nxt{16\quad Rational covers and support reduction}
+\lead{Covers from multiplicities.} In the shortened list of Section 15 let $d_a$ count occurrences of point $a$. For $N$ with $Nb>k$ give each point weight $d_a/(Nb-k)$. This rational cover works on all of $\HH$, with mass at most
+\[
+                     \frac{(N-1)k}{Nb-k}.                           \tag{22}
+\]
+At $N=186k$ a slightly looser denominator is also useful. Indeed
+\[
+           N(250m+1)-248k-250m(N-1)=250m-62k\ge2m .
+\]
+Thus $248d_a/(250m(N-1)+2m)$ already gives mass strictly below $124k/(125m)$ on at most $(186k-1)k$ points. Letting $N$ grow in (22) gives the upper bound $k/b$ for the infimum.
+
+\lead{Pruning.} If a finite cover of cost $c$ on $n$ points has $n>kc$, take a smallest weight $t$. Then $kt<1$ since $nt\le c$. Replace $w_a$ by
+\[
+                        \frac{(w_a-t)_+}{1-kt}.
+\]
+Each row lost at most $kt$ before rescaling. The mass becomes $(c-nt)/(1-kt)\le c$ and at least one coordinate can be deleted. At $t=0$ only a decrease in support is asserted. Iteration terminates with $n'\le kc'$ at the new cost $c'\le c$. This elementary observation only requires the rank bound.
+
+\lead{Integral support at the endpoint.} For an explicit precision $R\ge1$ take $a=250m+1$, $d=248k$, $N=d+1+(R+k)d^2$ and $D=Na-d$. After pruning (22) we have $cD\le Nd$. In particular
+\[
+            r(ac-d)D\le rd^2<D\qquad(r=R,k).
+\]
+It follows that $R(ac-d)<1$ and
+\[
+                an'\le akc<kd+1,\qquad n'\le\floor{kd/a}=s .
+\]
+The support bound holds for every requested precision. Infinitely many points may occur across these constructions. The next step removes this dependence on the precision.
+
+\nxt{17\quad Attainment on an infinite family}
+By $k\le4m$, $s<4k$. Embed each pruned support into the same set $I$ of $4k+1$ labels, padding the weight vector with zeroes. A row is represented by the image of its trace on the support. Every cover of this system of traces gives a cover of the original family by restriction to the image and pullback, without increasing the cost.
+
+There are only finitely many systems of subsets of $I$. Among those admitting a rational cover and allowing every such cover to be lifted to $\HH$ at no greater cost, choose the least rational cover cost. The systems just constructed are available.
+
+\lead{Rational minima.} For clarity we justify the finite minimum used here. On a nonempty finite system of rational linear equalities and inequalities with nonnegative objective on the feasible set, start at a rational feasible point. If it is not optimal among rational points, extend a segment towards a better one until the objective is $-1$. This gives an infeasible point preserving all equalities. From any feasible point move towards it up to the first tight inequality that would be violated, allowing travel of length zero. The cost cannot increase. On each nonempty such face make that inequality an equality. Induct on the number of remaining inequalities. The least of the face minima works. All points and parameters in this argument can be kept rational.
+
+For the weighted quadratic minimum of Section 10 one can use the same induction over rational data. Project the origin in the weighted inner product onto the affine space of the equalities. This is rational by elimination in linear equations. If the projection is infeasible, the segment leading to it meets a tight face at no greater cost. The feasible case immediately gives the minimum. These arguments explain the two rational minimizations in the formal proof.
+
+\lead{Global minimality.} The least cost $c_0$ across trace systems satisfies $R(ac_0-d)<1$ for every positive integer $R$ by Section 16. Thus $ac_0\le d$. Pull back and prune again. Any rational competitor of finite support with lower cost would also fit on $I$ after pruning, giving a contradiction. This proves attainment among such competitors.
+
+For any real cover of finite total mass, keep only the finitely many coordinates of weight at least $\delta>0$ with $k\delta<1$. Division by $1-k\delta$ restores coverage. Round up the retained weights to rationals at total additional cost at most $\delta$. Then let $\delta$ decrease to zero. The attained rational minimum is therefore the real minimum too. This proves Theorem 3. \hfill$\square$
+
+\nxt{18\quad Preserving both costs and the six-row minimum}
+Say that $\mathcal R\subseteq\HH$ represents queries of budget $s$ if, whenever some row avoids $Z$ with $|Z|\le s$, so does a member of $\mathcal R$. A finite such family exists for each finite $s$. In a nonempty family take one row $A$. For each $x\in A$ recurse at depth $s-1$ on rows missing $x$, stopping at depth zero with one row. A query meeting $A$ at $x$ is answered in that branch after deleting $x$ from the query. The empty family needs no rows. The resulting size is at most $(k+1)^s$.
+
+Choose a minimal such family inside this finite one. For each of its rows $A_i$ some $Z_i$ of size at most $s$ misses $A_i$ and meets all the other rows in the family. By the set-pairs inequality of Bollob\'as [5],
+\[
+                \sum_i\binom{|A_i|+s}{s}^{-1}\le1,\qquad
+                |\mathcal R|\le\binom{k+s}{s}.                       \tag{23}
+\]
+Indeed in a random order of the finite union, the events that $A_i$ precedes $Z_i$ are disjoint, since there are points of both cross intersections for distinct indices. Their probabilities are at least the displayed summands. The formal proof counts by deletion of the first point.
+
+\lead{Simultaneous transfer.} Take $s=\floor{k^2/b}$. For any $S$ of size at most $s$ and $A\in\HH$, apply the query property to $S\sm A$. It gives $B\in\mathcal R$ with $B\cap S\subseteq A\cap S$. Hence every nonnegative cover on $S$ of the representative family covers all of $\HH$. By Section 16 every finite rational competitor of cost at most $k/b$ can be pruned to fit in this size. For larger budgets Theorem 3 already supplies a cover. Thus exactly the same rational budgets are feasible in both families, and their real optima agree by truncation.
+
+The support of the optimal cover hits all rows, so $\tau\le s$. All smaller integral hitting tests are preserved, giving $\tau(\mathcal R)=\tau(\HH)$. Finally adjoin the rows of any prescribed minimizing six-list. A smaller minimum in the resulting family would also be smaller in $\HH$. The same family of at most
+\[
+                        \binom{k+s}{s}+6
+\]
+rows therefore preserves $P_7$, the chosen minimum $q$, both transversal numbers and all veto decisions through budget $s$. The argument includes repeated labels and $q=0$.
+
+\nxt{19\quad Lower bounds from two choices of heavy points}
+We now use integer parameters $k\ge1$ and $0\le T\le k$, $k$-uniform rows, $P_7$ and $\tau>T$. We drop the earlier assumption involving $m$. Let
+\[
+           \lambda=4T-3k,\qquad M=\omega(V)=1+v
+\]
+for a fractional cover on a finite ground set $V$.
+
+\lead{Theorem 4.} If $\lambda\ge2$ and $4/5\le v\le1$, then
+\[
+ (668-540v)(\lambda-1)+3(5v-4)
+                  \le(1682-1365v)(kv-T).                              \tag{24}
+\]
+For every cover, if $D\ge0$ is an integer and $5k\le6T+D$, then
+\[
+             \boxed{\quad2853k\le1450kM+754D+696.\quad}                \tag{25}
+\]
+To compare, the bounds from [3, Theorem 4] are
+\[
+ \begin{array}{ll}
+ (4v+2)T\le(5k+1)v & (0\le v\le4/5),\\
+ 13T\le (6+5v)k+2 & (4/5\le v\le1).
+ \end{array}                                                         \tag{26}
+\]
+For $v>4/5$ in (24) the second bound becomes strict, since $kv\ge T$ and
+\[
+ \frac{1682-1365v}{668-540v}=\frac52-\frac{3(5v-4)}{668-540v}.
+\]
+In particular at $\liminf T/k\ge5/6$ we gain $2/2175$ over $59/30$.
+
+\lead{The first choice.} Take $L$ consisting of $T$ heaviest points and let $\mu$ be the least of their weights. Choose a response $A$ missing $L$, and put $Y=A\cup L$ and $w=\max_{F\in\HH}|F\sm Y|$. We have $1\le k\mu$ and $T\mu\le v$. Write
+\[
+ S=k-1/\mu,\quad E=v/\mu-T,\quad W=S+E,\quad x=kv-T .
+\]
+Thus $S,E\ge0$ and $W=x+(1-v)S\le k-T/v$. For $U\subseteq A$ let $d(U)=\sum_{i\in U}(1-\omega_i/\mu)$. The estimate [3, (19)] gives
+\[
+ p+d(F\cap A)\le E+d(A)\le W,\qquad p=|F\sm Y|.                       \tag{27}
+\]
+Indeed $\omega(F\cap L)\le\mu|F\cap L|+\omega(L)-T\mu$. Use the other two parts of $F$, bounding its exterior weight by $M-\omega(Y)$. In particular $w\le W$.
+
+\nxt{20\quad Changing the slope of the first estimate}
+Here is the input from [3, Lemma 5] for an anchor $A\subseteq Y$ with $|Y|=k+T$. For any row $F$ let $u=|A\sm F|$ and $p=|F\sm Y|$. If an integer $\eta\ge1$ satisfies
+\[
+              k+p\le2u+\eta,\qquad 2u\le k+p+w+\eta ,
+\]
+then $\lambda\le2w+\eta$. The conclusion of [3, (6)] also gives $2\lambda\le5w+2$.
+
+Take $\rho=7(5v-4)/10$ and $z=S\rho/2$. We need
+\[
+                    T-k+3W+1\le T\rho .
+\]
+Indeed $2k+1\le8T/3$, $W\le k-T/v$ and $\rho+3/v\ge11/3$. The last comparison follows from $105(105v^2-194v+90)=(105v-97)^2+41$.
+
+Order $A$ by increasing deficiency and take a prefix $I$ of size $B$ with
+\[
+             |2B-d(I)-(k+E/2-z)|\le1 .
+\]
+Each increment is in $[1,2]$, and $W\le k/4$ puts the target between the extreme scores. Also $2B\le k+W+1\le2T$. Veto $I$ and $T-B$ points of $L$. For the response $F$ set $U=F\cap A$, $f=|U|$, $\ell=|F\cap L|$. Then $B\le u=p+\ell$, $\ell\le B$ and (27) gives $B-\ell\le E+d(I)$ by bounding $d(A)\le d(I)+d(U)+u-B$.
+
+Let $J$ be the intersection of $A$ with a row attaining $w$, and $R=W-w$. Then $d(J)\le R$, $|J|\ge k-T-w$. Since $f\ge k-B-w$, the slope inequality gives $B-|J|-f\le T\rho$ and $k-B+f\ge T(1-\rho)$. Take a deficiency threshold $h$ separating $I$ from its complement, with $h=0$ if $I$ is empty. For $hT\le S$,
+\[
+ d(I)-d(J)-d(U)\le h(B-|J|-f)\le S\rho.
+\]
+For $hT>S$ use $d(I)-d(U)\le S-h(k-B+f)\le S\rho$.
+
+Thus $k+p-2u\le k-2B+E+d(I)\le E/2+z+1$ and $2u-k-p-w\le2B-k+R-d(U)\le E/2+z+2R+1$. Taking $\eta$ the larger defect or one, whichever is greatest, gives
+\[
+       \lambda-1\le2W+(E+\rho S)/2
+                  =\tfrac52 x-\tfrac3{20}(5v-4)S .                   \tag{28}
+\]
+
+\nxt{21\quad A second charge on the same weights}
+We prove
+\[
+ 16(\lambda-1)+1\le 39W+4S=39x+(43-39v)S .                            \tag{29}
+\]
+If $\lambda\le2w+1$ this follows from $W\ge w$ and $\lambda\ge2$. Otherwise set
+\[
+ \eta=\lambda-2w-1\ge1,\qquad B=\floor{(k+\eta)/2}.
+\]
+Using $2\lambda\le5w+2$ and $13T\le11k+2$ from (26) gives
+$B\le T$ and $4T\le4(k-T)+9(T-B)$. Indeed $10B\le5k+\lambda-1$, and $9(5k+\lambda-1)\le10(4k+T)$ by $13T\le11k+2$.
+
+Let $I$ and $Z$ be sets of respectively $T-B$ and $k-T$ heaviest points of $L$, with independent tie choices. For $J(U)=\omega(U)-\mu|U|$, $U\subseteq L$, comparison with average excess on $L$ yields
+\[
+                    4J(L\sm Z)\le9J(I).                              \tag{30}
+\]
+Veto $I$ and $B$ points of $A$. For a response $F$ we have $B\le u\le B+p$ and $2u\le k+p+w+\eta$. If $k+p\le2u+\eta$, Section 20 gives $\lambda\le2w+\eta$, impossible. Thus $k+p>2u+\eta$ and
+\[
+                         p\ge2(\lambda-1)-4w .                       \tag{31}
+\]
+
+Apply [6, Theorem 1] with $Y'=Y\cup F$ of size $k+T+p$ and the veto $Z\subseteq Y'$. The anchor $A$ avoids $Z$. There is a row $G$ missing $Z$ such that $g=|G\sm Y'|$ satisfies $2\lambda\le3p+8g$. Write $m'=\omega(G\sm Y')$. Since $L\sm F$ contains $I$,
+\[
+ M\ge2-\mu|A\cap F|+\mu|L\sm F|+J(I)+m',\qquad
+ 1\le\mu(k-g)+J(L\sm Z)+m'.
+\]
+For the latter bound, only $L\sm Z$ contributes excess inside $Y'$. Rearranging gives $\mu p+J(I)+m'\le\mu W$ and $\mu g\le\mu S+J(L\sm Z)+m'$. By (30), $4g\le4S+9(W-p)$. Now
+\[
+ 2\lambda\le3p+8S+18(W-p)\le78W+8S-30(\lambda-1)
+\]
+by (31). This proves (29). Multiply (28) by $20(43-39v)$ and (29) by $3(5v-4)$ and add to obtain (24).
+
+\nxt{22\quad An endpoint and the deletion of quadruples}
+\lead{Proof of (25).} For $4/5\le v\le1$, $\lambda\ge2$, put $P=668-540v$, $N=1682-1365v\ge317$. Then $725P-292N=236(30v-29)$. By (26), $29k-30kv\le13D+12$. As $0\le\lambda-1\le k$, it follows from (24) that
+\[
+              292(\lambda-1)\le725(kv-T)+13D+12.
+\]
+Use $6T\ge5k-D$ to get (25). For $\lambda\le1$ and $v\ge4/5$, $k\le2D+3$ gives $243k\le754D+696$ if $D\ge1$. At $D=0$, $k=3$ would require $3\le T\le2$, so $k\le2$. For $v\le4/5$ the first bound of (26) gives $10k\le(4v+2)D+6v+10kv$ and hence (25) by $4v+2\le26/5$. For $v\ge1$ it is immediate. \hfill$\square$
+
+\lead{Theorem 5.} Start with any six rows of degree at most four, counting positions. Remove the set $Q$ of degree-four points and restrict attention to rows avoiding it. Repeat in this residual family, allowing any eligible six-list at each step. After $n$ steps let $Z$ be the union of the removed sets. If $|Z|\le T$ and $5k\le6(T-|Z|)+D$ with integer $D\ge0$, then
+\[
+             1450k\,4^n(2-M)\le47k+754D+696 .                        \tag{32}
+\]
+Indeed the total of the six row weights is at most $3M+\omega(Q)$, by the counting argument of [7]. It is at least six. Consequently
+\[
+                  2-\omega(V\sm Q)\ge4(2-M).
+\]
+Each restriction preserves coverage of the remaining rows. Induction gives $2-\omega(V\sm Z)\ge4^n(2-M)$. The final family retains $P_7$ and resists any veto of size $T-|Z|$, by adding $Z$ to that veto. Apply (25) to obtain (32).
+
+For $k\to\infty$ with $\liminf T/k\ge5/6$ and $q=o(k)$ take a minimizing list and $n=1$. Then $D=\max(0,5k-6(T-q))=o(k)$ and
+\[
+                    \liminf \tau^*\ge\frac{11553}{5800}.
+\]
+At $q=0$, a single list already forces $M\ge2$, even without $P_7$. Only the growth argument in the next section needs the existence of further lists.
+
+\nxt{23\quad When the minimum must increase}
+For $3/4\le y\le11/13$ put
+\[
+           G(y)=\min\{2y/(5-4y),(13y-6)/5\}.
+\]
+Suppose $|Z|\le T$, $\delta\ge1/k$ and $y\le(T-|Z|)/k+\delta$. Applying [3, (25)] to the residual family in Theorem 5 gives
+\[
+             4^n(2-M)\le1-G(y)+4\delta .                              \tag{33}
+\]
+In particular if $q=o(k)$ and $\liminf T/k\ge y$, a single step gives $\liminf\tau^*\ge(7+G(y))/4$.
+
+\lead{Growth.} Fix integers $n,h\ge0$ with $nh\le T$ and $k\le2(T-nh)$. If $y\le(T-nh)/k+\delta$ and $4^n(2-M)>1-G(y)+4\delta$, then after some $j<n$ steps costing at most $jh$, the residual minimum is strictly greater than $h$. Indeed at every such stage [4] gives a six-list of maximum degree at most four, since the residual budget is at least $k/2$. Choosing lists of minimum cost would otherwise reach $n$ and contradict (33). We have made no assumption of invariance of $q$ under restriction.
+
+\lead{A restriction on individual weights.} Let $Y$ have at most $k+T+c$ points. Assume $2\le\lambda$, $0\le c<\lambda$ and that every row has weight at most $b'$ outside $Y$. For integers $c,r\ge0$ suppose
+\[
+   r+2c+T\le k,\qquad 4r+31c+9\lambda\le2k .
+\]
+Then more than $r$ points in $Y$ have weight greater than $t$ whenever $t\ge0$ and
+\[
+                  (4k-\lambda+c-1)t<4(1-b').
+\]
+If there were at most $r$ such points, veto all of them. The projection estimate [6, Theorem 6] gives a response with at least $(\lambda-c+1)/4$ points outside $Y$, of total weight less than one.
+
+For $T/k\to3/4+\varepsilon$ with $0<\varepsilon<1/32$, $c=o(k)$ and $b'=o(1)$, take $r=k-T-2c$. If also every interior weight is at most $(M+o(1))/(k+T)$, this forces $\liminf M\ge(7/4+\varepsilon)/(1-\varepsilon)$. The hypothesis on the interior weights is essential to this deduction.
+
+
+\nxt{24\quad Passing from a zero minimum to a positive one}
+Continue with the uniform hypotheses of Section 19. For any six positions $R$, let $d_R(x)$ count the positions containing $x$. Put
+\[
+             e(R)=\sum_x\max(d_R(x)-3,0).
+\]
+This is the number of degree-four points if all degrees are at most four. The expression is different from the sum weighted by $d_R(x)$ in [10].
+
+\lead{Theorem 6.} Suppose $\HH$ admits a fractional cover of mass $M$. If $h\ge0$ is an integer satisfying
+\[
+                 3k+8h\le4T,\qquad 3k(M-2)\le2h,                      \tag{34}
+\]
+there is a set $X$ of $h$ points such that $\HH_X=\{F\in\HH:F\cap X=\varnothing\}$ has
+\[
+ \begin{split}
+ \tau(\HH_X)&>T-h,\qquad 4(T-h)-3k\ge4h,\\
+ \tau^*(\HH_X)&\le2-h/(3k),\qquad
+ e(R)\ge h\quad\text{for every six-list in }\HH_X .
+ \end{split}                                                         \tag{35}
+\]
+In particular $\HH_X$ inherits $P_7$ and has a six-row minimum $q_X\ge h$ irrespective of the original minimum.
+
+\lead{Proof.} Take the $h$ heaviest points as $X$, and $\mu$ the maximum weight remaining. Resistance gives $\tau(\HH_X)>T-h$, so $k\mu\ge1$. Also $\omega(X)\ge h\mu$. The restricted cover has mass at most $M-h/k$. Counting weights on the positions of $R$ gives
+\[
+ 6\le\sum_i\omega(R_i)\le3(M-\omega(X))+e(R)\mu .                     \tag{36}
+\]
+Consequently $e(R)\ge3h-3k\max(M-2,0)\ge h$. The residual budget is at least $k/2$, so [4] supplies a six-list of maximum degree at most four. This proves all assertions. \hfill$\square$
+
+For $T/k\to3/4+\varepsilon$ with $\varepsilon>0$ and $M\le2+o(1)$ take $h=\floor{(4T-3k)/8}$. The normalized excess over $3/4$ left in the residual budget is at least $\varepsilon/2-o(1)$ and $q_X/k\ge\varepsilon/2-o(1)$. The fractional cost there is at most $2-\varepsilon/6+o(1)$. A counterexample of small fractional cost would therefore yield one with a linear positive minimum.
+
+\nxt{25\quad A common region for every row}
+Suppose $M=2+\delta$ with $\delta\ge0$. If $R$ has six positions and maximum degree at most three, write $P_R=\{x:d_R(x)=3\}$. For any $n$ such lists let $S$ be the intersection of their $P_R$.
+
+\lead{Theorem 7.} For every $F\in\HH$,
+\[
+ \omega(V\sm S)\le3n\delta,\qquad
+             |F\cap S|\ge T-(3n+1)k\delta.                             \tag{37}
+\]
+If $3n\delta<1$ then $|S|(1+\delta)\ge T(2+\delta-3n\delta)$.
+For $\delta=0$, provided one such list exists, the positive support $S_+$ of $\omega$ lies in every $P_R$ simultaneously and satisfies
+\[
+  2T\le|S_+|\le 2k,\qquad
+  |F\cap S_+|\ge T,\qquad
+  |S_+\sm R_i|\ge T,\qquad \omega(R_i)=1
+\]
+for each row $F$ and every position of every such list.
+
+\lead{Extending a veto.} For any $U$ with $|U|\le T$, take $A$ missing $U$ and add its $T-|U|$ heaviest points to $U$. The new veto has a disjoint response of weight at least one. Since $\omega(A)\ge1$ this gives
+\[
+                 T-|U|\le k(M-1-\omega(U)).                            \tag{38}
+\]
+In particular if $M-1-\omega(U)\le a$ with $a\ge0$, then $T-|U|\le ka$ regardless of $|U|$.
+
+\lead{Proof of Theorem 7.} Counting on $R$ gives
+$\sum_i\omega(R_i)+\omega(V\sm P_R)\le3M$. Sum the losses outside the $n$ sets to get the first bound of (37). Since $\omega(F\cap S)\ge1-3n\delta$, (38) gives the second. If $3n\delta<1$, $S$ has weight greater than $M-1$. Hence $|S|>T$, and its $T$ heaviest points have weight at most $M-1$. Comparison with average weight gives the asserted size bound.
+
+At $\delta=0$ every list attains equality in the count, so $S_+\subseteq P_R$ and all six weights are one. Apply (38) to $F\cap S_+$ and $S_+\sm R_i$, both of weight at least one. The two parts for $F=R_i$ have total size at least $2T$. Finally $3|P_R|\le6k$. A degree-three point need not have a complementary partner. The theorem does not assert that every point of the support belongs to a covering pair. \hfill$\square$
+
+\nxt{26\quad An exchange graph after deleting heavy points}
+Fix any integer $0\le h\le T$. Choose $X$ as in Section 24, independently of any lists. Use the rows missing $X$ as vertices of the following undirected graph. Join $A,B$ if there exist five rows $F_1,\ldots,F_5$ missing $X$ for which
+\[
+            e(F_1,\ldots,F_5,A\cup B)\le3h .                        \tag{39}
+\]
+The union occupies one position and need not be a row. Its degree at a point is the maximum of the two degrees obtained with $A$ and $B$ separately. For $h=0$ the two six-lists therefore both have maximum degree at most three. For positive $h$, two lists of maximum degree at most four with a common five-position part suffice if their two numbers of quadruples sum to at most $3h$.
+
+\lead{Theorem 8.} Let $M=2+\delta$, $\delta\ge0$. Every radius-$n$ ball has a transversal in its centre of size at most
+\[
+                         l=\floor{3nk\delta}+1
+\]
+whenever $l\le k$. If $r$ such balls cover the graph then $h+rl>T$. For $\delta=0$, each connected component has a common point, even when its diameter is unbounded, and there are at least $T-h+1$ components.
+
+\lead{Proof.} The upper estimate in (36) applies to (39) without a rank condition on its union, since every position avoids $X$. Its left side, the sum of the six weights, is at least $5+\omega(B)+\omega(A\sm B)$. Consequently
+\[
+                         \omega(A\sm B)\le3\delta .
+\]
+Along a path of length at most $n$, sum these losses to get $\omega(A\sm G)\le3n\delta$ from its initial row $A$ to its final row $G$. The $l$ heaviest points of $A$ have total weight at least $l/k>3n\delta$. They must meet every such $G$. Adjoin $X$ to the union of the transversals, giving the inequality by resistance.
+
+At exact mass two any positive point of the centre survives every finite path. At most $T-h$ components would thus give a transversal of size at most $T$, including $X$. \hfill$\square$
+
+\nxt{27\quad Five positions and the scope of the reduction}
+Let five positions of maximum degree at most three have triple set $P$. They weigh at least five and at most $2M+\omega(P)$. Thus
+\[
+ \omega(P)\ge5-2M,\qquad
+ |P|\ge T-3k(M-2)\quad\text{if }M\ge2 .                               \tag{40}
+\]
+The second statement follows from (38). If $M<2$ then $5-2M>M-1$, giving $|P|>T$. Comparing the weight of the $T$ heaviest points of $P$ to their average now gives
+\[
+                     |P|(M-1)\ge T(5-2M).
+\]
+In particular a five-position lower bound survives at $q=0$ and mass two. For $q>0$ the elementary estimate $|P|\ge T+q$ follows by choosing a sixth row missing as many points of $P$ as the veto allows. Its degree-four set consists precisely of the points of $P$ hit by that row.
+
+\lead{The residual minimum.} The proof of (35) actually gives $q_X\ge3h$ when $M\le2$. The inequality is strict if $M<2$, or if $M=2$ and $\omega(X)>h\mu$. The same bounds hold for $e(R)$ without a maximum-degree assumption. This controls the minimum \emph{after} a choice of heavy points. It gives no positive lower bound for the original minimum at $M=2$.
+
+\lead{A limitation of the graph.} If $|V|=2k$, a six-list as in (39) has $6k+|A\sm B|$ incidences on at most $2k-h$ points. Its excess is at least $3h+|A\sm B|$. Thus distinct vertices cannot be adjacent in this setting. Theorem 8 requires an additional argument producing enough exchanges to yield an integral improvement. No failure of $P_7$ is assumed in this calculation.
+
+\lead{Arbitrary ground sets.} For lower bounds requiring only resistance, one can take a finite representative family at budget $T$ as in Section 18 and append any specified finite set of rows. Restrict a cover to their finite union. Equations (36)--(40) also apply directly to summable weights and finite rows. The heavy sets exist since a summable family with positive supremum attains its maximum. The zero-mass tail can be padded when needed. This extension and the passages to limits are written arguments.
+
+\nxt{28\quad Verification and provenance}
+\lead{Dependencies.} The three-row, product and column arguments and (A) in Section 6 come from [1]. Its mean-intersection estimate followed earlier fractional restrictions [8]. In this paper (B) uses both orientations of a common block. Its use in the potential, the integer margin, the single list, and the simultaneous transfer in Section 18 give Theorems 1--3. The set-pairs inequality itself is classical [5]. Theorem 4 draws on the centred estimate [3] and the exterior bound [6], whose projection argument follows [9]. The weighted six-row count in [7] precedes the deletion in Theorem 5. Theorems 6--8 use direct counting and resistance. The crossing from a zero to a positive minimum in (35) still leaves those positive minima to exclude. For covers of larger mass even (34) need not hold.
+
+\lead{Lean 4.36.0.} The accompanying \texttt{verify.py} checks the compiler commit, pins source dependencies by digest, recompiles all modules in a fresh directory, compares the local axiom reports, invokes \texttt{leanchecker} and tests deliberately altered statements. The checks allow the usual axioms of propositional extensionality, classical choice and quotient soundness. The negative tests exercise the proofs. Their failure does not show that the stronger statements are false.
+
+The first group through \texttt{DualComplete} verifies the geometry and the rational potential. The group from \texttt{DualMargin} through \texttt{DualEnergy} establishes the integer and finite rational bounds, including \texttt{optimalEndpoint} for competition against every finite rational cover. The representative modules culminate in \texttt{DualPreserve} and its theorem \texttt{simultaneous}. The \texttt{Threshold} modules from \texttt{ThresholdTilt} onwards prove the finite inequalities in Sections 19--23 over rational weights. \texttt{CommonShift} gives (34)--(35), \texttt{CommonIntersection} and \texttt{CommonTight} give the common region, and \texttt{CommonSeparation} gives the obstruction to covering by balls. \texttt{CommonFive} handles (40).
+
+\lead{Analytic scope.} For a fixed finite family, real laws are limits of rational ones on the same support. Their energy and maximum support mean are continuous there. Cover weights subject to rational linear constraints, including either closed mass interval in (26), can likewise be approximated inside those constraints. For instance intersect with a large rational box and use rational vertices. For a finite matching one may also round down. These continuity arguments, real truncation and the stated asymptotic consequences are written proofs. Independent finite tests are in \texttt{check.py}.
+
+\nxt{29\quad Contributions and references}
+Fernando Moreno Ruiz directed the project. OpenAI Codex and its native agents developed the proofs, wrote the paper, formalized the finite arguments and performed the checks. The parallel work included the changed orientation, the rational potential and its margin, exact finite minimization, the set-pairs argument and the two heavy-point tests. The coordinating work included the variable-rank estimates, the empirical law, transfer of both optima, the common support and the exchange graph. Different Codex runs cross-checked the calculations.
+
+Claude Code with Opus 5.6 and Opus 5.5 joined the earlier exploratory discussions on products and local configurations recorded in [1]. Opus 5.5 also assisted earlier project work acknowledged in [7]. There was no new Opus run for this paper. No independent human verification or claim of absolute priority is made.
+
+\heading{References}
+{\small
+\refitem{1}{F. Moreno Ruiz, project lead. \href{https://github.com/f3rnandomoreno/erdos-644-transversal-bounds/blob/aa85a5a05c1003f61716f79df604576ce22fc5df/energy.tex}{Mean intersections and fractional transversals for property $(7,2)$}. See the four-edge inequality and the contributions paragraph.}
+\refitem{2}{T.~F. Bloom. \href{https://www.erdosproblems.com/644}{Erd\H os Problem 644}, question (i).}
+\refitem{3}{F. Moreno Ruiz, project lead. \href{https://github.com/f3rnandomoreno/erdos-644-transversal-bounds/tree/561a7ac0a2f26d42fd44610e3f90d0e263462d6b/centered-replies}{Centred replies in the seven-edge problem}, Lemma 5 and Sections 14--17.}
+\refitem{4}{F. Moreno Ruiz, project lead. \href{https://github.com/f3rnandomoreno/erdos-644-transversal-bounds/tree/9ba0e4ca13d16beaf997c67ac5c176006c08f3a3/pressure}{Six positions and pressure on four rows}, Sections 1--2.}
+\refitem{5}{B. Bollob\'as. \href{https://doi.org/10.1007/BF01904851}{On generalized graphs}. \emph{Acta Mathematica Academiae Scientiarum Hungaricae} \textbf{16} (1965), 447--452.}
+\refitem{6}{F. Moreno Ruiz, project lead. \href{https://github.com/f3rnandomoreno/erdos-644-transversal-bounds/tree/32466fadc96c0b5ef243424e6c2aeb33c6bbbada/exterior-veto}{Exterior points after a veto}, Theorems 1 and 6.}
+\refitem{7}{F. Moreno Ruiz, project lead. \href{https://github.com/f3rnandomoreno/erdos-644-transversal-bounds/tree/97d64dd6845f43943abc05a61f8d2a4049091225/anchors-v2}{Four anchors in dense intersecting families}, Section 5.}
+\refitem{8}{Plasma AI. \href{https://github.com/plasma-ai/erdos/blob/3a9c2e48d1d96fb54e1bc157b6ad85f916a11cf1/wiki/research/erdos_644/structural_reductions.md}{Structural reductions for Erd\H os 644}, fractional restrictions.}
+\refitem{9}{OpenAI Codex, project directed by L. L\'opez Sanz. \href{https://github.com/llopez-s/erdos-644-adaptive/blob/7d6fbd8122009cc50d1ac05be72ea4edf771a2f8/projection/paper.tex}{Projected traces and prescribed intersections}, Sections 1--4.}
+\refitem{10}{F. Moreno Ruiz, project lead. \href{https://github.com/f3rnandomoreno/erdos-644-transversal-bounds/tree/4f5d1976eb86ae6ff05358adb7d76dc30d934ddf/live-contacts}{Live points and six-row contacts in the seven-edge problem}, Theorem 3.}
+}
+
+\end{document}
