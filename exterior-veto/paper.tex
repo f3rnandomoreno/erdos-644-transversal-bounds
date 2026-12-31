@@ -1,0 +1,459 @@
+\input{style}
+\newcommand{\shorttitle}{Exterior points after a veto}
+\newcommand{\nxt}[1]{\newpage\heading{#1}}
+\newcommand{\KK}{\mathcal K}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\ee}{\mathcal E}
+\newcommand{\tc}{\mathcal T}
+\begin{document}
+\startpaper{Exterior points after a veto}{If every seven rows admit a two-point cover but no $T$ points cover the whole family, how far must its rows extend beyond a set of $k+T$ points? We bound this loss even after a prescribed veto. Near $T=3k/4$ we use a projection argument to exhibit a subfamily with both large exterior traces and large transversal number. We also obtain a bound for every distant pair.}
+
+\heading{1\quad Statements}
+Let $\HH$ be a family of $k$-element sets (rows), $k\ge1$, on any ground set. Assume $P_7$: every list of seven rows, allowing repetitions, can be hit by at most two points. All budgets and counts are nonnegative integers. Suppose each set of at most $T$ points, called a veto, has a disjoint row in $\HH$, called a reply. One may take $T=\tau(\HH)-1$. Put
+\[
+  d=k-T,\qquad \lambda=4T-3k,\qquad \eta=k\bmod2 .
+\]
+Then $d\ge0$. Otherwise veto one row to get two disjoint rows, bisect each as evenly as possible, and request four replies to the unions of a half of each. Each union has size at most $k+1\le T$. Any pair meeting both initial rows misses one reply. Assume henceforth $\lambda\ge2$.
+
+\lead{Theorem 1.} Let $|Y|\le k+T+c$ with $c\ge0$. Take any veto $Z$ of size $r\le d$ and put $z=|Z\sm Y|$. There is one reply $G$ to $Z$ such that, writing $w=|G\sm Y|$, for every $A\in\HH$,
+\[
+ \boxed{\quad 2\lambda+2\,\mathbf{1}_{\{w>0\}}\le
+  3(c+z)+\min\{|A\sm(Y\sm Z)|,w\}+8w .\quad} \tag{1}
+\]
+The indicator contributes two precisely when the reply leaves $Y$. In particular $9w\ge2\lambda-3(c+z)$, even if $Y$ contains no row.
+
+\lead{Theorem 2.} Given $A,B\in\HH$ with $|A\cap B|\le d$, there are rows $C,D$ such that $A\cap B\cap D=\varnothing$ and
+\begin{align}
+ 6T &\le k+2|A\cup B\cup C|+\eta, \tag{2}\\
+ 29T+2&\le 6k+9|A\cup B\cup D\cup C|+3\eta . \tag{3}
+\end{align}
+These tests include the case of six rows with every point in at most three positions. The next page gives the stronger conclusions near $3k/4$. The universal bound remains open.
+
+\nxt{Near the three-quarter threshold}
+Let $c\ge0$, $|Y|\le k+T+c$, $Z$ be a set of $v$ points and $z=|Z\sm Y|$. Put $C=c+z$. No row of $\HH$ is required to lie in $Y$.
+
+\lead{Theorem 6 \enspace (projected replies).} Under the hypotheses of Section 1, suppose
+\[
+  C<\lambda,\qquad v+2C\le d,\qquad 4v+31C+9\lambda\le2k .
+\]
+Then there exists $G\in\HH$ disjoint from $Z$ with
+\[
+             \boxed{\quad C+4|G\sm Y|\ \ge\ \lambda+1 .\quad}
+\]
+If $c=0$, $8\lambda\le k$ and $Z\subseteq Y$, this applies to every $v\le d$. With $8\lambda+12c\le k$ and $c<\lambda$, the rows leaving $Y$ by more than $r=\floor{(\lambda-c)/5}$ points have transversal number greater than $r$, allowing vetoes anywhere.
+
+\lead{Theorem 7 \enspace (growth).} Suppose $23\lambda\le k$. Given $A,B\in\HH$ with $|A\cap B|=d-t$ and $t\ge0$, one can choose $C',D\in\HH$ so that, writing $\rho=|A\cup B\cup C'\cup D|-k-T$,
+\[
+ 8\rho\ge 2\lambda+2+3\max\{\lambda-\eta,\ t+|A\cap B\cap D|\}.
+\]
+This gives a larger union than (3) at large margins, but the triple need not be empty. With a fifth row we can keep the empty triple and force a union of size at least $k+T+(8\lambda+5-3\eta)/12$. Section 14 gives the choices.
+
+\lead{Theorem 8 \enspace (supports).} If $\HH$ is supported on $N$ points and $32N\le58k+9$, then $5T\le 2k+N$. We still require $\lambda\ge2$. Section 15 treats a support applying only to the replies after a veto. For the fixed-pair model of Plasma AI at rank $10m$ we obtain $5T\le38m$ for every $P_7$ subfamily, without a lower bound on the margin.
+
+\lead{Role in Problem 644(i) [14].} A violation of the proposed asymptotic upper bound allows $T/k$ arbitrarily close to $3/4$ from above on a subsequence. Thus the restrictions near that threshold apply to the universal question. The missing step is to force an upper bound on the transversal number of the exterior rows for some small $Y$, or to use their required size to contradict $P_7$ in another way. We give precise thresholds in Section 13.
+\nxt{2\quad Restoring the original rows}
+We use two budgets. A subfamily $\KK\subseteq\HH$ supplies replies to every veto of size at most $t\le T$. Fix a set $S$ of size at most $n$. Suppose
+\[
+             |F\sm S|\le e\quad (F\in\KK) .
+\]
+The four final replies will come from $\HH$ with the original budget $T$.
+
+\lead{Strictness for three rows [1].} If $A,G,F$ have empty common intersection and $x=|A\cap G|$, then
+\[
+           2d<x<2T-k \quad\Longrightarrow\quad |A\cup G\cup F|>2T.
+\]
+Indeed, colour each point of the union by a row missing it. A covering pair uses two colours. Bisect each of the three classes as evenly as possible, giving its larger half the upper label in its column, breaking ties arbitrarily,
+\[
+ \begin{array}{c@{\qquad}ccc}
+                    &1&2&3\\ \midrule
+ \text{Larger or tied}&12&13&23\\
+ \text{Other}&34&24&14
+ \end{array}
+\]
+and form four vetoes, one per index. Any labels from different columns share an index. If the union size is $u$ and $a$ classes are odd, each veto has size at most $(u-a)/2+\min(a,2)$. This suffices for $u<2T$ or $u=2T$ with all classes even. At equality $F$ has $2T-2k+x>0$ private points, and $2T-k>x$ points lie outside $F$, so one other row also has a private point. The two private points can change the parities of two distinct pairs of classes, allowing all three sizes to be even. In each case four replies contradict $P_7$.
+
+\lead{Lemma 3.} Let $U\subseteq A\cap S$, $V\subseteq G\cap S$, where $A\in\HH$, $G\in\KK$ and $|U|=k-p$, $|V|=k-e$. Write $j=|U\cap V|$. For $h\ge0$ suppose
+\[
+  2T\le n+e+h,\qquad k+t<n+e+h,\qquad
+  n+p+2e+h+j\le 2T+t .
+\]
+Then $j\le 2d+e$. The inequality is strict if $e>0$.
+
+\lead{Proof.} Put $J=A\cup G$. Since $U\cup V\subseteq J\cap S$,
+\[
+ j\le x\le j+p+e,\qquad |J\cup S|+x\le n+p+e+j .
+\]
+Thus $x\le t$ and $k+x<2T$. Veto $A\cap G$ together with as many points of $S\sm J$ as fit in budget $t$. The reply $F\in\KK$ satisfies
+\[
+ |J\cup F|\le \max\{2k-x+e,\ |J\cup S|+x+e-t\}.
+\]
+The first term covers exhaustion of $S\sm J$, the second a full veto. If $j>2d+e$, or $j=2d+e$ with $e>0$, both terms are at most $2T$, contrary to strictness. \hfill$\square$
+
+\nxt{3\quad Positive exterior allowance}
+Assume the setup of Section 2, $n=k+t+C$, $C\ge0$, with
+\[
+             2T\le k+t+C+e,\qquad 2T\le k+t+2e .
+\]
+Let $A\in\HH$ have at most $p\le e$ points outside $S$.
+
+\lead{Lemma 4.} If $e>0$, then
+\[
+                         2\lambda+2\le3C+p+8e . \tag{4}
+\]
+
+\lead{Proof.} If $e\ge k$, (4) follows from $\lambda\le k$. Otherwise consider all $(k-e)$-subsets of $F\cap S$ for $F\in\KK$, called traces. Every veto of size at most $t$ has a disjoint trace. Set
+\[
+ a=2T-k-C-3e,\qquad m=2d+e,\qquad R=C+e,\qquad \delta=e-p .
+\]
+The trace length is $l=k-e=a+m+R$, with $a+R\le t$. Suppose (4) fails. This gives
+\[
+             2a+\delta\ge2m+R-1,\qquad a\ge m
+\]
+since $\delta\le R$. In particular $e<k$. Take $U\subseteq A\cap S$ of size $l+\delta$. Lemma 3 with $h=0$ has two consequences. A contact of $U$ with a trace that is at most $a+\delta$ is strictly less than $m$. A contact of two traces that is at most $a$ is also strictly less than $m$.
+
+\lead{First veto.} Veto $a+\delta$ points of $U$, then use the remaining places within $S\sm U$, up to budget $t$. A disjoint trace $W$ has contact $x=|U\cap W|$ in $[m,m+R]$. Indeed at most $a+R$ points remain available outside $U$ while only $m+R$ remain available in it. Thus $x\ge a+\delta+1$, giving
+\[
+                    x+t\ge 2(m+R).
+\]
+
+\lead{Second veto.} Keep a block of $a+\delta$ points of $U\sm W$ and one of $a$ points of $W\sm U$. Both fit by $x\le m+R$. Veto the rest of $U\cup W$ at cost $2(m+R)-x\le t$. Fill the veto as far as possible in $S\sm(U\cup W)$. At most $(l+R-2a-\delta)_+$ points remain available there. For a disjoint trace $V$ put $u=|U\cap V|$ and $v=|W\cap V|$. Then
+\[
+                 u+v\ge\min\{l,2a+\delta-R\}\ge2m-1 .
+\]
+The contacts lie in the two blocks, giving $u,v<m$, a contradiction. \hfill$\square$
+
+\nxt{4\quad The endpoint with no exterior}
+\lead{Lemma 5.} Suppose every row of $\KK$ lies in $S$, $|S|\le k+t+C$ and $2T\le k+t$. Then
+\[
+                              2\lambda\le3C . \tag{5}
+\]
+\lead{Proof.} Suppose $2\lambda>3C$. If $C=0$, increase it to one, permissible since $\lambda\ge2$. Put
+\[
+ a=2T-k-C,\quad m=2d,\qquad k=a+m+C,\qquad t\ge a+C.
+\]
+We have $2a>2m+C$. Lemma 3 with $p=e=h=0$ says that every intersection of rows in $\KK$ of size at most $a$ has size at most $m$. This time equality at $m$ is possible.
+
+\lead{Widening the interval.} If two rows $U,W$ of $\KK$ have intersection size $x$ with
+\[
+                     x\le m+C,\qquad x+t\ge2(m+C), \tag{6}
+\]
+we can use the second veto in Section 3 with two equal blocks of size $a$. The two contacts are at most $m$, but their sum is at least $\min\{k,2a-C\}>2m$. Thus (6) is impossible. In particular every intersection of size at most $m+C$ has size at most $m$. Otherwise $x>a$, implying (6).
+
+\lead{Closing the interval.} Take any $U\in\KK$. Leaving $b$ points in $U$, vetoing the rest, then filling the veto outside $U$ as before gives $W\in\KK$ with $b-C\le x\le b$, provided $k-b\le t$. If $a=m+1$ then $C=1$. Take $b=m+C$ to obtain (6).
+
+If $a\ge m+2$, leave $b=m+C+1$ points. The wider interval forces $x=m+C+1$. We must have $x>a$. Veto $a$ points of $U\cap W$ and fill the remaining places outside $U\cup W$ within $S$. A disjoint reply has both contacts at most $k-a=m+C$, hence at most $m$. The available points outside the union number at most
+\[
+                (k+t+C-(2k-x)-(t-a))_+=C+1 .
+\]
+The two contacts therefore sum to at least $k-C-1=a+m-1>2m$, a contradiction. \hfill$\square$
+
+The two-block step follows the centred dump of [2]. The final veto in the common intersection is what permits $t$ all the way down to $2T-k$, independently of $C$.
+
+\nxt{5\quad The cost of the veto}
+\lead{Proof of Theorem 1.} We have $r\le d\le T$. Take
+\[
+ \KK=\{F\in\HH:F\cap Z=\varnothing\},\quad
+ t=T-r,\quad S=Y\sm Z,\quad C=c+z .
+\]
+Adjoining $Z$ to a veto of size at most $t$ gives the reply property of $\KK$. Also $|S|\le k+t+C$ and $2T\le k+t$. Choose $G\in\KK$ maximizing $w=|G\sm Y|$, possible even for infinite families since the sizes lie in $\{0,\ldots,k\}$. Every $F\in\KK$ has $F\sm S=F\sm Y$. If $w=0$, use (5). Otherwise set $e=w$ and, for each $A\in\HH$, use $p=\min\{|A\sm S|,w\}$. Apply Lemma 4 with $A$ when it realizes the minimum, otherwise $G$. This proves (1) with a single choice of $G$. \hfill$\square$
+
+\lead{A restriction on transversals.} Suppose $A\subseteq Y$ is a row. If $Z$ meets every row with more than $e$ points outside $Y$ and $r\le d$, then
+\[
+         2\lambda\le 3(c+z)+\min\{|A\cap Z|,e\}+8e .
+\]
+Indeed $w\le e$. A veto point in $Y\sm A$ contributes nothing here. For any $r\le d$ with $3c+3r<2\lambda$, the rows satisfying
+\[
+            8|G\sm Y|\ge 2\lambda+2-3c-3r
+\]
+have transversal number greater than $r$, since $3z+|A\cap Z|\le3r$.
+
+\lead{Linear resistance.} Put $\Delta=2\lambda-3c>0$. Assume $6T\le5k+2$. Then $\lambda\le2d+2$ and $\floor{\Delta/6}\le d$. Every veto of size at most $\floor{\Delta/6}$ leaves a row with $9w\ge\Delta/2$, or $8w\ge\Delta/2$ if $Y$ contains a row.
+
+Consequently, if $T/k\to3/4+\varepsilon$ for a fixed $0<\varepsilon<1/12$, then for every $Y$ of size at most $k+T+o(k)$, rows with at least $(4\varepsilon/9-o(1))k$ exterior points have transversal number at least $(4\varepsilon/3-o(1))k$. The width improves to $(\varepsilon/2-o(1))k$ if $Y$ contains a row. Any putative violation of the asymptotic three-quarter bound permits the choice of such a budget $T$ on a subsequence. It would suffice to find one such $Y$ whose escaping rows admit a smaller transversal.
+
+\lead{Anchored comparison.} With $Z=\varnothing$, $A\subseteq Y$ and positive maximal loss $w$, [7] gives $2\lambda\le4c+5w+2$. Formula (1) gives $2\lambda\le3c+8w-2$. The new upper bound on $2\lambda$ is smaller when $3w<c+4$, and larger when $3w>c+4$.
+\nxt{6\quad Retaining a prescribed pair}
+\lead{Proof of Theorem 2.} The centred reply estimate [7, Theorem 2, \texttt{SharpPair.wide}] gives a row $C$ with
+\[
+        4T\le3k+2(d-|A\cap B|)+2|C\sm(A\cup B)|+1 .
+\]
+Thus for $Y=A\cup B\cup C$ and $c=|Y|-k-T$ we have $2c\ge\lambda-1$. Since $\lambda\equiv k\pmod2$, we have $2c\ge\lambda-\eta$, proving (2). The row $C$ need not avoid $A\cap B$.
+
+Apply (1) with $Z=A\cap B$, so $z=0$, $r\le d$. Write $D$ for the reply, $w=|D\sm Y|$, $u=|Y\cup D|$ and $\rho=u-k-T=c+w$. This gives
+\[
+        2\lambda+2\,\mathbf{1}_{\{w>0\}}\le3c+9w .
+\]
+If $w>0$ then $9\rho\ge2\lambda+2+6c\ge5\lambda+2-3\eta$. If $w=0$, then $9\rho\ge6\lambda\ge5\lambda+2$. Substitution gives (3). The empty triple is $A,B,D$. \hfill$\square$
+
+\lead{Comparison.} Every $A$ has a distant partner by vetoing $T$ of its points. For the maximum $N$ of four-row unions through $A$ with empty first triple, [1] gives a leading lower bound of $14\lambda/27$ on $N-k-T$ in its first range. An intermediate argument combining the balanced construction and two-block estimate in [1] gives
+\[
+    23(N-k-T)\ge12\lambda+10 \quad\text{if }119T+18\le95k.
+\]
+It is recorded in \texttt{ExteriorFour.lean}. The leading coefficient $5/9$ in (3) is larger, applies to each prescribed distant pair, and needs no upper range restriction. At $\lambda=5,7,9,11$ the intermediate integer estimate for $N$ can be stronger by one.
+
+\lead{An integer comparison.} For $k=1000$, $T=777$ we have $\lambda=108$. Here are lower bounds on the excess of the union over $k+T$. These are scalar comparisons, with no assertion that a family realizes these parameters.
+\[
+ \begin{array}{lcc}
+ \toprule
+ \text{Source} &\text{Required excess}&\text{Fixed data}\\ \midrule
+ \text{Confinement [1]} &57& A\\
+ \text{Balanced intermediate estimate} &57& A\\
+ \text{Shared interval without strict gain} &60& A,B\\
+ \text{Theorem 2} &61& A,B\\ \bottomrule
+ \end{array}
+\]
+The third line uses $9\rho\ge5\lambda-3$, obtained by using only $9w\ge2\lambda-3c$ and $2c\ge\lambda-1$. The last line uses $9\rho\ge5\lambda+2$ at even rank.
+
+\lead{Scope.} Let $q$ count the fewest points of degree four among lists of six rows of maximum degree at most four. If $q>0$, the four-row bound in [8] would give $47T+9q+2\le42k+3\eta$. The more specific six-row analysis of [7] already gives $66T+10q\le57k+9$ under $6T\le5k+1$, with a stronger leading restriction on $q$ above the three-quarter threshold. At $q=0$ the required upper bound from [8] is unavailable. The usefulness of (3) there is its requirement on every distant pair.
+
+\nxt{7\quad Distinct exterior points}
+Write $b=\ceil{k/2}$. The balanced split of [10] gives a complementary condition with a larger internal veto budget. Assume $\lambda\ge2$ and $r+b\le T$. For any row $A$ and prescribed $b$-set $L\subseteq A$ there are replies $U,V$ to $Z$ missing $L,A\sm L$ respectively, with
+\[
+  2T< k+b+c+z+|A\sm(Y\sm Z)|+|(U\cup V)\sm(A\cup Y)| . \tag{7}
+\]
+If we first choose $A$ avoiding $Z$, then $A,U,V$ have empty common intersection, all three avoid $Z$, and
+\[
+             2T< k+b+c+z+|(A\cup U\cup V)\sm Y|.
+\]
+Thus one counts distinct exterior points, including when several rows share such a point.
+
+\lead{Proof.} Fill $J$ from $(Y\sm Z)\sm A$ up to size $T-r-b$, or exhaust this set if smaller. For the balanced split apply [10] with common veto $Z\cup J$. It gives $U,V$ with the required omissions and $|A\cup U\cup V|>2T$. For clarity, request $U$ first. In odd rank use the spare point in the second veto on $U\sm A$. By the colouring proof in Section 2 only equality needs attention. There would be $2T-k>b$ points outside $A$. If $A$ had no private points, the two contacts would fill their respective halves. Both replies would then have private points. As in Section 2, private points in two different rows allow all classes to be made even, a contradiction. Thus $A$ has a private point and neither reply can have one. Hence $U\sm A=V\sm A$, contradicting the spare point in odd rank. In even rank the common outside part and both contacts, of sizes $2T-k,2d,2d$, are even. So is the remaining part of $A$, and all classes could be made even.
+
+Outside $A$, the points of the union that are in $Y$ number at most
+\[
+ \big(|(Y\sm Z)\sm A|-(T-r-b)\big)_+
+ \ \le\ b+c+z+|A\sm(Y\sm Z)|.
+\]
+This gives (7). When $A$ avoids $Z$, its loss equals $|A\sm Y|$, proving the last assertion. \hfill$\square$
+
+\lead{Comparison of budgets.} The upper endpoint $T-b=d+\floor{\lambda/2}$ can exceed the range in Theorem 1. Within the range of Theorem 1 the maximizing reply $G$ can itself be used as $A$ in (7). This specifies two further replies and counts their new exterior points after excluding $G$.
+
+\nxt{8\quad Supports and exceptional rows}
+\lead{A support after removal of exceptional rows.} Suppose $Z\subseteq Y$, $|Z|\le d$, $|Y|\le N$ and all replies to $Z$ lie in $Y$. Then
+\[
+                           k+T\le N,\qquad 11T\le3(k+N). \tag{8}
+\]
+Indeed $Y$ has at least $T$ points, since otherwise vetoing $Y$ gives a contradiction. Extend $Z$ to $T$ points there and count a disjoint reply. Now use $c=N-k-T$ in (1). When $k+T\le N$ and the replies instead have at most $e$ points outside $Y$, add $9e$ on the right, or $8e$ if a row lies in $Y\sm Z$. The number of exceptional rows is unrestricted.
+
+\lead{Prior support estimates.} With $Z=\varnothing$, $N\le2k$, the leading term $3(k+N)/11$ is already in [2], whose stated bound gives $11T\le3(k+N)+10$. The size checks in [2] also extend past $2k$. Formula (8) sharpens the integer constant under $\lambda\ge2$ and permits interior vetoes. Dropping that margin gives $11T\le3(k+N)+2$ on a genuine support, using $2\lambda\le2$ directly. The complete family of $(4m+1)$-sets on $7m+2$ points has $P_7$ for $m\ge1$ by [5, Section 7] and $T=3m+1$, attaining the last constant. In particular [2] already gives the leading coefficients $9/11$ at $N=2k$ and $69/88$ at $N=15k/8$.
+
+\lead{A transfer using [3].} Keep the setup of Lemma 3 with $n=|S|=k+t+C$, $2T\le n$ and $k>e$. If two traces as in Section 3 meet in exactly $j=\floor{(k-C-2e)/2}$ points, then
+\[
+                     \lambda\le C+4e+1 . \tag{9}
+\]
+Otherwise $j>2d+e$ and $n+3e+h+j\le2T+t$ for $h=0$ when $C+e>0$, $h=1$ otherwise. Lemma 3 with $p=e$ gives a contradiction.
+
+Every $(k+C)$-subset of $S$ contains a trace by vetoing its complement. Apply the projection lemma and sufficient range of [3] at rank $k'=k-e$, excess $r'=C+e$ and $m'=n-k'=t+C+e$. Its hypothesis $4m'\ge3k'+5r'+2$ becomes $4t+2e\ge3k+C+2$, and the prescribed size is precisely $j$. Thus if $120(C+e)+48\le11(k-e)$,
+\[
+                \lambda\le C+4e+1
+                \quad\text{or}\quad 4t+2e\le3k+C+1 .
+\]
+At $t=T$ this yields (9). This comparison uses the analytic sufficient range of [3]. The Lean proof checks the conditional transfer. Our independent integer range in Sections 11--12 uses only the combinatorial lemma of [3], formalized here in full.
+
+\nxt{9\quad The fixed-pair example}
+Use the construction of Plasma AI [4] at rank $k=10m$, $m\ge1$. Let $X,Y_0,P,Q$ be disjoint, with sizes $9m,9m,m,m$. Set $U=X\cup Y_0$. Allow any subfamily of the $k$-subsets of $U$, together with either, both or neither of
+\[
+                      L=X\cup P,\qquad R=Y_0\cup Q .
+\]
+This is the fixed-pair example of [4], distinct from its critical construction at ratio $5/7$. The full fixed-pair family has $\tau=8m+1$. The two references together with five further rows always have a two-point cover. Plasma AI already gives a seven-row obstruction for even $m$.
+
+\lead{The internal deletion.} Take one point of $X$ and one of $Y_0$ as $Z$, with $N=18m$. Every row avoiding $Z$ is contained in $U$. Under $P_7$,
+\[
+                              11T\le84m. \tag{10}
+\]
+Otherwise $T\ge2$ and $\lambda\ge2$ by integrality. If $d\ge2$, use (8). For $d<2$, the residual rows still resist all vetoes of size $T-2$ inside $18m-2$ points. Counting a disjoint row forces $T\le8m$, hence $d\ge2m$ after all. At $m=3n$ this rules out $T=23n-1$ for every $n\ge12$. More generally any rank $30n$ example at this $T$ with $n\ge12$ must, for every set $U$ of size $54n$ and every internal veto of size $r$ with $r\le7n+1$, have a reply with $9|G\sm U|\ge n-9$.
+
+\lead{Earlier bounds.} The points of $P\cup Q$ have degree at most one. For any subfamily with a base row, take it as the anchor and put $c=8m+1-\tau$. The anchored estimate [5] with no unrestricted exterior and $s=\ceil{(35k)^{1/3}\log k}+1\le k$ gives
+\[
+              \tau\le \frac{23m}3+\frac s2+\frac76 .
+\]
+The condition on $s$ holds for large $m$. The anchored estimate [6, (13)] has the same leading coefficient, and [6, (6)] gives $54m/7+o(m)$ without an anchor. Thus the anchored estimates alone exclude the full example asymptotically but meet the leading ratio $23/30$ of the trimmed family in [13].
+
+\lead{A stronger comparison.} The subfamily avoiding $Z$ lives on $18m-2$ points. The support theorem of [3] applied there, then adding $Z$ to the cover, gives $\tau\le2+\ceil{38m/5}$. This is asymptotically stronger than (10). Section 15 improves the integer bound for every subfamily. If a reference is present, the six vetoes in [13] give $\tau\le\ceil{15m/2}+\mathbf1_{\{m\equiv2\pmod4\}}$. Each veto meets both references, so any replies must be bases. For $L$, partition $X$ as evenly as possible among the four stars of $K_4$ and $Y_0$ equally among its three perfect matchings. At each edge veto the corresponding two star classes and the matching class. Every star meets every star and matching, so a pair using $X$ misses some reply. If the pair meets $L$ only through $P$, it needs another point in all six replies, impossible since the vetoes cover $U$. The same argument applies to $R$.
+
+\nxt{10\quad Projection by three incidence counts}
+We give a counting proof of the prescribed-intersection lemma of L.~L\'opez Sanz and OpenAI Codex [3, Section 2]. The choices are the same as in their random partition. Here we retain the original sets until the very last count.
+
+\lead{Projection lemma [3].} Let $\mathcal B$ be a family of $\ell$-subsets of an $n$-point set $S$, and suppose every $(\ell+R)$-subset contains a member, $\ell+R\le n$. For integers $0\le i<\ell$, $R\le b\le n-\ell$, set
+\[
+  M=n-\ell-b,\quad D=\ell+R-b-i,\quad
+  P=\sum_{j=0}^{R-1}\binom Mj,\quad Q_0=\binom MD .
+\]
+If $0\le D\le M$ and
+\[
+            \binom{\ell+R}R P < Q_0\binom bR ,                 \tag{11}
+\]
+two members of $\mathcal B$ have intersection of size $i$.
+
+\lead{The first count.} For each $(\ell+R)$-set $U$, distinguish one witness $X\in\mathcal B$ contained in $U$. Of its $\binom{\ell+R}b$ subsets $B$ of size $b$, at least $\binom{\ell}{b-R}$ contain all $R$ points of $U\sm X$ for some witness. Call these incidences successful. Since
+\[
+ \binom{\ell+R}b\binom bR
+       =\binom{\ell+R}R\binom{\ell}{b-R},
+\]
+summing (11) in this form selects one $B$ with
+\[
+ P\cdot\#\{\text{remaining }U\} < Q_0\cdot\#\{\text{successful }U\}.       \tag{12}
+\]
+The remaining sets are exactly those containing $B$.
+
+\lead{Two more counts.} Attach to each remaining $U$ its $i$-subsets $I$ in $U\sm B$. Every $U$ has the same positive number of choices. Thus for some fixed $I$, inequality (12) persists among the sets that allow $I$. Now attach to each such $U$ all $(\ell-i)$-subsets $Q$ of $S\sm U$. Their number is constant and positive since $M-D=n-\ell-R-(\ell-i)\ge0$. Fix $Q$ preserving (12) once more.
+
+The disjoint sets $I,Q,B$ now leave $M$ points in $L=S\sm(I\cup Q\cup B)$. Each $D$-subset $J$ of $L$ yields the remaining set $U=I\cup B\cup J$. By (12) the number of successes exceeds $P$. Distinct successes give distinct traces $J=X\cap L$ with $I\subseteq X$ and $Q\cap X=\varnothing$.
+\nxt{11\quad Shattering and an integer range}
+\lead{Completing the projection lemma.} A family shatters a set $W$ if each subset of $W$ occurs as a trace on it. By the Sauer--Shelah lemma [11,12], the successful traces from Section 10 shatter some $R$-set $W\subseteq L$. Indeed the number of shattered sets is at least the number of traces, and at most $P$ subsets of $L$ have size below $R$. Shattering passes to subsets.
+
+For completeness, to prove the counting form, split at a point and remove that point to get two families $\mathcal A_0,\mathcal A_1$. Each set shattered by their union remains shattered. Every set shattered by their intersection gives a further shattered set by adjoining the point. Induction from the empty ground set and inclusion--exclusion prove the claim.
+
+Take $Y\in\mathcal B$ inside $I\cup Q\cup W$. Since $|Q|=\ell-i$,
+\[
+                 0\le i-|I\cap Y|\le|W\cap Y|.
+\]
+Choose $Z'\subseteq W\cap Y$ of size $i-|I\cap Y|$. Shattering supplies $X\in\mathcal B$ containing $I$, avoiding $Q$ and meeting $W$ precisely in $Z'$. Now $X\cap Y$ is the disjoint union of $I\cap Y$ and $Z'$. This proves the lemma, including $R=0$.\hfill$\square$
+
+\lead{A sufficient integer test.} Write $N'=\ell+R$. Suppose
+\[
+ R\le b,\qquad N'+4R\le4b+4,\qquad 10R\le M,\qquad 2R\le D\le M-2R.
+\]
+We claim (11). The first two inequalities imply
+\[
+ \binom{N'}R\le4^R\binom bR ,
+\]
+by multiplying $(N'-j)/(b-j)\le4$ over $0\le j<R$. Ratios of successive coefficients of order $M$ are at least two up to index $R$, and at least four from index $R$ to $2R$. Hence
+\[
+ \sum_{j<R}\binom Mj<\binom MR,\qquad
+ 4^R\binom MR\le\binom M{2R}\le\binom MD,
+\]
+where the last comparison uses symmetry and unimodality. These bounds prove the strict inequality (11). For $R=0$ its left side vanishes.
+
+In the application $R$ is the actual excess of the support over the trace length and veto budget together. Keeping this quantity allows a short support without adding any points.
+\nxt{12\quad The upper endpoint of the excluded interval}
+\lead{Proof of Theorem 6.} Put $\KK=\{F\in\HH:F\cap Z=\varnothing\}$, $t=T-v$, $S=Y\sm Z$, $n=|S|$, $C=c+z$. Thus $n\le k+t+C$, $2T\le k+t$, and $\KK$ admits every veto of at most $t$ points. Suppose the conclusion fails. All replies in $\KK$ have at most $e=\floor{(\lambda-C)/4}$ exterior points. We have
+\[
+ 4e+C\le\lambda,\qquad 2\lambda+5C+1\le k,\qquad
+                   4t\ge k+41C+40e .                         \tag{13}
+\]
+The middle inequality follows from $4v+31C+9\lambda\le2k$ and $\lambda\ge2$. For the last, $4t=3k+\lambda-4v\ge k+31C+10\lambda$.
+
+Take all $\ell=k-e$ element traces on $S$ of rows of $\KK$. Since $\ell>0$, vetoing $\min\{n,t\}$ points of $S$ proves $n\ge\ell+t$. Define
+\[
+ R=n-\ell-t,\quad h=\mathbf1_{\{C+e=0\}},\quad i=2T-k-C-3e-h .
+\]
+Then $0\le R\le C+e$ and every $(\ell+R)$-subset contains a trace by vetoing its complement. For (11) choose
+\[
+ b=C+e-1+\ceil{(k+C)/4},\quad M=t+R-b,\quad D=\ell+R-b-i.
+\]
+To check Section 11, use $k+C+4(C+e)\le4b+4\le k+C+4(C+e)+4$. It gives $b\ge R$, $\ell+5R\le4b+4$ and, by (13), $M\ge10R$. Further,
+\begin{align*}
+ \ell-i&=2d+C+2e+h,\\
+ 4(D-2R)&\ge k-2\lambda-5C+4h,\\
+ M-D-2R&\ge d-v+\lambda-3C-4e-h\ge0 .
+\end{align*}
+For the last step use $v+2C\le d$ and (13), treating $C=e=0$ separately. Also $0\le i<\ell$, since $i=2d+e+\lambda-C-4e-h$ and $d>0$.
+
+Thus two traces meet in exactly $i$ points. Apply Lemma 3 with $p=e$, $h$ as above and support bound $k+t+C$. Its last inequality holds with equality since $k+t+C+3e+h+i=2T+t$. But
+\[
+                     i-(2d+e)=\lambda-C-4e-h
+\]
+is nonnegative for $e>0$ and positive for $e=0$. This contradicts the strict and weak conclusions respectively.\hfill$\square$
+\nxt{13\quad Resistance and successive choices}
+\lead{Vetoes anywhere.} Let $r+c<\lambda$. If $35r+31c+9\lambda\le2k$, each veto of at most $r$ points leaves a row $G$ satisfying
+\[
+                  4|G\sm Y|\ge\lambda-c-r+1.                  \tag{14}
+\]
+Indeed $C\le c+r$ and $v\le r$, so both price restrictions of Theorem 6 hold. For the length restriction, $4(v+2C)\le12r+8c\le k-\lambda$. If $22\lambda\le k$, the price bound holds over the full interval $c+r<\lambda$.
+
+\lead{Two choices of $r$.} If $8\lambda+12c\le k$, use $r=\floor{(\lambda-c)/5}$. The rows with more than $r$ points outside $Y$ have transversal number exceeding $r$. If $31\lambda+29c\le3k$, take $r=\floor{(\lambda-c)/3}$. Now the rows with $6|G\sm Y|>\lambda-c$ have transversal number greater than $r$. Both follow by substitution into (14).
+
+If $T/k\to3/4+\varepsilon$ for a fixed $0<\varepsilon<3/124$ and $c=o(k)$, the second choice gives width $(2\varepsilon/3-o(1))k$ and transversal number at least $(4\varepsilon/3-o(1))k$. The first choice gives a common threshold approaching $4\varepsilon k/5$. Neither requires an anchor.
+
+\lead{Successive internal vetoes.} Start from $Y$ with $|Y|\ge k+T$. Set
+\[
+              g(Y)=(k+T+\lambda-|Y|)_+ .
+\]
+For $Z\subseteq Y$ of size $v$, suppose $v+2\lambda\le d+2$ and $4v+40\lambda\le2k+31$. Then some reply $G$ to $Z$ gives
+\[
+              4g(Y\cup G)\le3g(Y),
+\]
+strictly when $g(Y)>0$. Indeed when positive, $c=|Y|-k-T\le\lambda-1$ and Theorem 6 applies with $z=0$. Hence $4|G\sm Y|\ge g(Y)+1$. When $g(Y)=0$ any reply suffices.
+
+The veto can be chosen anew after each step. After $j$ steps the remaining deficit is at most $(3/4)^jg(Y)$. In particular it vanishes once $4^j>3^j g(Y)$, by integrality. The Lean proof gives the one-step statement for every current veto and the iterated assertion with a fixed veto.
+\nxt{14\quad A fourth row and a fifth row}
+\lead{Proof of Theorem 7.} Take the distant pair $A,B$ of Section 6, writing $I=A\cap B$ and $t=d-|I|$. Choose $C'$ by (2), and put $Y=A\cup B\cup C'$, $c=|Y|-k-T$. Then $c\ge t$ and $2c\ge\lambda-\eta$. We seek $D$ such that, with $\rho=c+|D\sm Y|$,
+\[
+  8\rho\ge5\lambda+2-3\eta,\qquad
+  8\rho\ge2\lambda+2+3(t+|I\cap D|).                           \tag{15}
+\]
+If $8c\ge5\lambda+2-3\eta$, take any reply $D$ to $I$. Indeed $5c\ge2\lambda+2$ since $\lambda\ge2$, $\eta\le1$ and $c$ is integral, so both comparisons follow.
+
+Otherwise $8c\le5\lambda+1$. Then $c<\lambda$ and $2c\le d$ since $23\lambda\le k$. Choose $Z\subseteq I$ of size $v=\min\{|I|,d-2c\}$. Then
+\[
+ 4v+31c+9\lambda\le k+8\lambda+23c\le2k .
+\]
+Indeed $8\lambda+23c\le(179\lambda+23)/8\le23\lambda$ for $\lambda\ge5$. At $\lambda=2,3,4$ the respective upper bounds on $c$ are $1,1,2$ by $8c<5\lambda+2-3\eta$ and parity. Theorem 6 now gives $D$ missing $Z$ with
+\[
+ 4\rho\ge\lambda+1+3c,\qquad
+ t+|I\cap D|\le t+|I|-v\le2c .
+\]
+Together with $2c\ge\lambda-\eta$, these are (15).\hfill$\square$
+
+\lead{Preserving the empty triple.} Under $40\lambda\le2k+31$ choose $D,C$ by Theorem 2, so $D\cap I=\varnothing$. Apply Section 13 with $Z=\varnothing$ to $Y=A\cup B\cup D\cup C$. Write $c=|Y|-k-T$ and $\rho_5=|Y\cup E|-k-T$ for the fifth row $E$. By (3), $9c\ge5\lambda+2-3\eta$. If $c<\lambda$ then $4\rho_5\ge\lambda+1+3c$. Otherwise $\rho_5\ge\lambda$. In either case
+\[
+  12\rho_5\ge8\lambda+5-3\eta,\qquad
+  44T+5\le12k+12|Y\cup E|+3\eta .
+\]
+\nxt{15\quad A sharper bound for a support}
+\lead{Theorem 8, including a veto.} Let $Z$ have size $v\le d$ and let $|Y|+|Z\sm Y|\le N$. Suppose every reply to $Z$ lies in $Y$. If
+\[
+           4v+32N\le58k+9,\qquad 5v+9N\le17k+1 ,
+\]
+then $5T\le2k+N$. At $v=0$ the first numerical restriction suffices, using $\lambda\ge2$.
+
+\lead{Proof.} Use $\KK,S,t$ from Section 12. Since $\KK$ is supported on $S$, vetoing $\min\{|S|,t\}$ points gives $|S|\ge k+t$. Thus $C=N-k-T\ge0$, with $|S|\le k+t+C$. Suppose $5T\ge2k+N+1$, so $C<\lambda$.
+
+Apply the proof of Section 12 directly with $e=0$. Its numerical checks need only
+\[
+           v+2C+T\le k,\qquad 2\lambda+5C+1\le k,\qquad
+                   k+41C\le4(T-v) .                           \tag{16}
+\]
+For the first inequality, use $5v+9N\le17k+1$ and the supposed lower bound for $5T$. For the third, use
+\[
+  4v+41N\le58k+9+9N\le40k+45T .
+\]
+For the middle inequality, $T\le N-k$ yields
+\[
+     2\lambda+5C+1=3T+5N-11k+1\le8N-14k+1 .
+\]
+Since $32N\le58k+9$, this suffices for $k\ge7$. At $1\le k\le6$ the only tuple under the contrary inequality is $(k,T,v,N)=(6,5,0,11)$, where (16) holds as well. The same excluded endpoint contradicts Lemma 3.\hfill$\square$
+
+\lead{Comparison.} In the common support range, [3] gives $5T\le2k+N+1$. Theorem 8 saves a unit on the right, with the additional margin hypothesis and a smaller range. For a genuine support of size at most $N$, dropping the margin gives $5T\le2k+N+1$ directly when $\lambda\le1$.
+
+\lead{The fixed pair of Section 9.} Here $N=18m$, $k=10m$, $v=2$ and $Z\subseteq Y$. Bound (10) ensures $v\le d$. When $5T>38m$, integrality and (10) force $\lambda\ge2$. The numerical restrictions in Theorem 8 hold for every $m\ge1$. Thus $5T\le38m$. At $m=3n$, this excludes $T=23n-1$ already for $n\ge6$. With a reference present the last estimate of Section 9 still has the better leading term.
+\nxt{16\quad Verification and credit}
+\lead{Verification.} In the \texttt{ExteriorPressure} namespace the results \texttt{robust} and \texttt{quartet} prove Theorems 1 and 2. They use \texttt{strict\_lift}, \texttt{mixed}, \texttt{SharedTrace.interval} and \texttt{SharedTrace.price}. The model bounds are checked in \texttt{reference\_bound}, \texttt{no\_reference} and \texttt{at\_thirty}. The analytic sufficient range from [3] appears only in the comparison in Section 8. The combinatorial lemma of [3] is proved locally by \texttt{ExteriorReview.prescribedPair}. It discharges the input \texttt{ProjectInput} using finite sums, subset counts and the Sauer--Shelah lemma in Mathlib.
+
+\lead{Theorem 6.} In the \texttt{ExteriorGrowth} namespace, see \texttt{escaping} for the main estimate and \texttt{resistance\_range} for the subfamily. The consequences are \texttt{internal}, \texttt{equal\_threshold} and \texttt{third\_threshold}. Theorems \texttt{step} and \texttt{grow} concern successive choices. The two versions of the distant-pair estimate are \texttt{priced} and \texttt{five}. The support statements are \texttt{adjusted\_budget}, \texttt{finite\_support} and \texttt{pair\_support}. All these statements begin with the original hypotheses.
+
+\lead{Audit.} The source package contains a dependency manifest and a replay script for Lean 4.36.0. It compiles 17 shared and 34 local modules in order, compares 96 local dependency reports, and runs \texttt{leanchecker} on every local module. Separate tests check that selected changes break the supplied proofs. These tests alone cannot establish that the corresponding statements are false. The asymptotic readings, comparisons with other papers and discussion of research directions are written arguments.
+
+\lead{Contributions.} Fernando Moreno Ruiz directed this research. OpenAI Codex and its native agents developed, wrote, formalized and checked the arguments. One agent obtained the two veto budgets, unequal trace lengths and strict endpoint for positive loss. A second agent introduced the widening step, common veto and prescribed pair in Theorem 2. A further reader developed the upper endpoint test, integer projection range and support refinement during review. The coordinating Codex agent formalized the projection lemma, derived the simultaneous contact cost in (15) and assembled the proofs of successive growth and the five-row bound.
+
+The projection lemma itself is due to the authors of [3]. The centred input is from [7]. Claude Code agents using Claude Opus 5.5 contributed to the earlier almost-core strategy [5] and the small-support approach [9]. This paper reports no new execution of Opus. The technical readers who contributed improvements are credited as such. No independent human review or claim of absolute priority is implied.
+\newpage\heading{References}
+{\normalsize
+\setlength{\parskip}{7pt}
+\refitem{1}{F. Moreno Ruiz, project lead. \href{https://github.com/f3rnandomoreno/erdos-644-transversal-bounds/tree/363e6e30e22150575c917a0c90fd463dc877ac2e/confinement}{Confinement by three rows in the seven-edge problem}, Section 2.}
+\refitem{2}{The erdos644 project, cited as A. Srivastava in [3]. \href{https://github.com/cartiyoungercousin/erdos644/blob/17918477a813cf1ef76d862fb677d8a5fee18fc8/reports/PAPER.tex}{Transversals of uniform families with property $(7,2)$}, Lemma P1, centred dump and main theorem.}
+\refitem{3}{OpenAI Codex, project directed by L. L\'opez Sanz. \href{https://github.com/llopez-s/erdos-644-adaptive/blob/7d6fbd8122009cc50d1ac05be72ea4edf771a2f8/projection/paper.tex}{Projected traces and prescribed intersections}, Sections 1--4.}
+\refitem{4}{Plasma AI. \href{https://github.com/plasma-ai/erdos/blob/3a9c2e48d1d96fb54e1bc157b6ad85f916a11cf1/wiki/research/erdos_644/disjoint_reference_families.md}{Disjoint reference families}, fixed-pair construction.}
+\refitem{5}{F. Moreno Ruiz, project lead. \href{https://github.com/f3rnandomoreno/erdos-644-transversal-bounds/tree/c8bf59e1206832edfeca934a0b121a0c8788502e/cores}{Anchored almost-cores and fractional covers under $P_7$}, Sections 1 and 7.}
+\refitem{6}{Plasma AI. \href{https://github.com/plasma-ai/erdos/blob/3a9c2e48d1d96fb54e1bc157b6ad85f916a11cf1/wiki/research/erdos_644/almost_cores.md}{Almost cores}, equations (6) and (13).}
+\refitem{7}{F. Moreno Ruiz, project lead. \href{https://github.com/f3rnandomoreno/erdos-644-transversal-bounds/tree/561a7ac0a2f26d42fd44610e3f90d0e263462d6b/centered-replies}{Centred replies in the seven-edge problem}.}
+\refitem{8}{F. Moreno Ruiz, project lead. \href{https://github.com/f3rnandomoreno/erdos-644-transversal-bounds/tree/9ba0e4ca13d16beaf997c67ac5c176006c08f3a3/pressure}{Six positions and pressure on four rows}.}
+\refitem{9}{F. Moreno Ruiz, project lead. \href{https://github.com/f3rnandomoreno/erdos-644-transversal-bounds/blob/aa85a5a05c1003f61716f79df604576ce22fc5df/addenda/narrow.tex}{Narrow-support addendum}, contributions and AI use.}
+\refitem{10}{F. Moreno Ruiz, project lead. \href{https://github.com/f3rnandomoreno/erdos-644-transversal-bounds/tree/41ab258edc1b966b13457acb209da6d913295aa7/spreading}{Four rows force a gap in the six-row minimum}, balanced split.}
+\refitem{11}{N. Sauer. \href{https://doi.org/10.1016/0097-3165(72)90019-2}{On the density of families of sets}. \emph{Journal of Combinatorial Theory, Series A} \textbf{13} (1972), 145--147.}
+\refitem{12}{S. Shelah. \href{https://doi.org/10.2140/pjm.1972.41.247}{A combinatorial problem. Stability and order for models and theories in infinitary languages}. \emph{Pacific Journal of Mathematics} \textbf{41} (1972), 247--261.}
+\refitem{13}{F. Moreno Ruiz, project lead. \href{https://github.com/f3rnandomoreno/erdos-644-transversal-bounds/tree/cf38e58c2d8fd105183528ba0b154513aef785ca/two-positions}{Retaining two positions in the seven-edge problem}.}
+\refitem{14}{T.~F. Bloom. \href{https://www.erdosproblems.com/644}{Erd\H os Problem 644}, question (i).}
+}
+\end{document}
