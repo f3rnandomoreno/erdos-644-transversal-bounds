@@ -1,0 +1,306 @@
+\input{style}
+\newcommand{\shorttitle}{Retaining two positions}
+\newcommand{\nxt}[1]{\newpage\heading{#1}}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\NN}{\mathcal N}
+\newcommand{\mass}{\mathsf M}
+\begin{document}
+\startpaper{Retaining two positions in the seven-edge problem}{We isolate a limitation of arguments that seek a short transversal by testing pairs from a six-row list. A restriction of the two-reference construction of Plasma AI has transversal number exactly $23k/30$, satisfies the six-row condition and passes simultaneous live-point tests. It has a sharp threshold for retaining two positions and adding five arbitrary rows. A single reference and six base rows can fail. The example fails the seven-row hypothesis and cannot disprove the three-quarter conjecture.}
+
+\heading{1\quad Statements}
+Rows are sets of size $k$. We allow repetition in lists, and degrees count positions. Write $P_r$ if any list of at most $r$ rows can be met by two points. Write $\tau$ for the least size of a set meeting all rows. For any six-list $R$, put
+\[
+  \mass(R)=\sum_x d_x(d_x-3)_+,\qquad d_x=\#\{i:x\in R_i\}.
+\]
+A list is admissible if all degrees are at most four. The minimum number of degree-four points over admissible lists is denoted by $q$. For $l\ge0$, let $B(l)$ assert that any two distinct positions retained from any six-list of load $\mass\le l$, together with any five further rows, have a two-point cover. The rows at those positions need not be distinct.
+
+\lead{Theorem 1.} For every $n\ge3$, there is a family with
+\[
+ k=30n,\quad\tau=23n,\quad P_6,\quad q=0,\qquad
+ \boxed{B(l)\ \Longleftrightarrow\ l<24n}.
+\]
+The equivalence persists if only admissible source lists are tested. The family fails $P_7$ even with a prescribed position from a load-zero list and six free positions. Section 11 determines the exact cost of detecting this failure with six vetoes fixed in advance.
+
+\lead{Theorem 2.} In the same example, for $3k\le4T$ and $T\le \tau-1$, the conclusions of [2, Theorems 1, 3 and 4] hold in their stated parameter ranges. In particular a common family of live traces can form the transversals of [2, (4)] for every permitted extension while each such transversal uses more than $T$ points. This separates these conclusions from the unresolved step of bounding the cost.
+
+\nxt{2\quad The reference construction and its restriction}
+Take $m=3n$. Let $X,Y,P,Q$ be pairwise disjoint with
+\[
+ |X|=|Y|=9m,\qquad |P|=|Q|=m,\qquad U=X\cup Y .
+\]
+The full family consists of two reference rows $L=X\cup P$, $R=Y\cup Q$, and every $10m$-subset of $U$, called a base. Plasma AI [1] gave this family to show the limitation of a fixed disjoint pair. We will retain the references and just the bases meeting a set $W\subset U$ of size $23n$. We can prescribe that $W$ meets both halves and finitely many specified bases below, by first selecting one point from each and then enlarging to the required size.
+
+\lead{Transversality.} Put $T_0=23n-1$. Any set of at most $T_0$ points leaves at least $10m$ points of $U$, including a point of $W$. Every prescribed subset of the available core of size less than $10m$ extends to a remaining base containing such a point. Thus $\tau>T_0$. Since $W$ itself meets both references and all retained bases, $\tau=23n$. The list $L,L,L,R,R,R$ has degree three everywhere on the ground set, whence $q=0$.
+
+\lead{Omission sets [1].} In a selection of base rows the mask of a point of $U$ is the set of indices missing the point. Each index misses exactly $8m$ points. Failure of a two-point cover using just base rows requires all masks to intersect pairwise, including with themselves. Every mask then has size at least three, since two omission rows cannot cover $18m$ points.
+
+With exactly one reference $L$, failure requires each mask on $X$ to meet every mask on $U$. Masks on $X$ have size at least three, and masks on $Y$ have size at least two, as $8m<9m$. Thus failure needs at least $45m$ omissions. With both references present, each base excludes at most $16m^2$ pairs from $X\times Y$ by the arithmetic-geometric mean inequality. Even five bases exclude fewer than $81m^2$ pairs.
+
+It follows that $P_6$ holds. Without a reference the required $54m$ omissions exceed $48m$. With one, $45m$ exceed $40m$. Any failing seven positions with a reference therefore consist of that reference and six bases. A repetition among the seven would reduce the problem to $P_6$.
+
+\nxt{3\quad A width restriction for one reference}
+Suppose $L$ and six bases have no covering pair. We claim that every one of these bases $F$ satisfies
+\[
+ 3m\le |F\cap X|\le6m. \tag{1}
+\]
+Write $h=|X\cap F|$. On the remaining five base positions consider the masks of points in the following four classes.
+\[
+\begin{array}{c|c|c}
+\text{class}&\text{size}&\text{minimum mask size}\\\hline
+ A=X\cap F&h&3\\
+ B=Y\cap F&10m-h&2\\
+ C=X\sm F&9m-h&2\\
+ D=Y\sm F&h-m&1
+\end{array}
+\]
+These minima follow from Section 2 by deleting the coordinate of $F$. Masks in $A$ meet all masks. Masks in $B$ meet all masks in $C$. The total minimum size is $37m$, leaving only $3m$ further incidences.
+
+\lead{The upper bound.} If $h>6m$ then at least $h-4m>2m$ points of $D$ have singleton masks. A singleton forces all of $A$ to be omitted at its index. Such an index can serve at most $8m-h<2m$ singletons. Therefore two distinct indices both omit all of $A$. Some point of $A$ has mask size three, since at most $3m$ points can exceed their minimum. The union of the three omission sets at its coordinates covers $U$, yet has size at most $24m-h<18m$. This contradiction proves the upper bound.
+
+\lead{The two graphs.} For the lower bound assume $h<3m$. Keep just size-two masks of $B$ and $C$ as edges on the five indices, with multiplicity. Their total weights $\beta,\gamma$ satisfy
+\[
+ \beta\ge 7m-h,\quad\gamma\ge6m-h,\qquad
+ \beta+\gamma\ge16m-2h. \tag{2}
+\]
+Each edge of either graph meets every edge of the other. A $B$-edge requires the corresponding two omissions to cover $X$. A $C$-edge requires their union to cover $F$. Every edge meets every mask in $A$.
+
+If the union of the two graphs is intersecting, its edges form a star or lie in a triangle. In the first case $\beta+\gamma\le8m$, impossible. In the second, unless there is a common vertex, all three edges occur and every point of $A$ is omitted at least twice there. Thus $2(\beta+\gamma)+2h\le24m$, contradicting (2).
+
+\nxt{4\quad Disjoint edges and the two extremes}
+At least one graph now contains two disjoint edges.
+
+\lead{Both graphs do.} The disjoint edges of the second graph must meet both of the first, so they use the same four indices. All size-two masks in $B$ lie in those four indices, as every such mask meets both disjoint edges of $C$. Every larger mask of $B$ also contributes at least twice there. The two disjoint edges of $B$ each force their omission union to cover $X$. Four omissions would thus contain at least $2(10m-h)+18m>32m$ incidences.
+
+\lead{Exactly one graph does.} The other is intersecting and has at most two distinct edges. Indeed each edge must choose one endpoint of each of the disjoint edges, and these choices form a bipartite graph. If only one edge occurs with weight $w$, its two coordinates carry at least $\beta+\gamma+w+h$ incidences, counting $A$. Since $w\ge6m-h$, this exceeds $16m$.
+
+Otherwise the intersecting graph uses edges $12,13$ after relabelling. The only possible edge avoiding 1 in the other graph is 23, and it occurs since that graph has disjoint edges. Write $v$ for its weight and $a$ for the number of points of $A$ omitted at 1. Then
+\[
+ v\ge\beta+\gamma+a-8m\ge8m-2h+a .
+\]
+The two omissions at 2 and 3 cover a set of size at least $9m$ ($X$ for a $B$-edge or $F$ for a $C$-edge). The points giving edge 23 are outside that set and contribute twice. The $h-a$ points of $A$ whose masks avoid index 1 contribute twice inside the set, as they must hit both 12 and 13. Hence
+\[
+ 9m+2v+h-a\le16m,\qquad 3h\ge9m+a .
+\]
+This contradicts $h<3m$ and proves (1).
+
+\lead{Both endpoints, every $m$.} Number six bases from 0 to 5. Partition the halves according to these masks, giving sizes in units of $m$.
+\[
+\begin{array}{c|ccc|cccc}
+\text{half}&X&X&X&Y&Y&Y&Y\\\hline
+\text{mask}&023&124&135&01&25&34&045\\
+\text{size}/m&3&3&3&2&2&2&3
+\end{array}
+\]
+Every index omits $8m$ points. Each $X$-mask meets every mask, and no point meets all six bases. Thus $L$ and the six bases fail. The $X$-widths are $(6,3,3,3,6,6)m$. The same pattern works with the halves reversed. Choose $W$ meeting all twelve bases from these two constructions.
+
+\nxt{5\quad The threshold for two retained positions}
+A six-list with $b$ base positions has $54m+bm$ incidences in $U$. Its capacity at degree three there is $54m$. It follows that
+\[
+ \mass\ge 4\sum_{x\in U}(d_x-3)_+\ge 4bm. \tag{3}
+\]
+If a reference occurs at least four times then $\mass\ge40m$. Thus for $\mass<8m$ the list is either three copies of each reference, or three copies of one reference, two of the other, and a base $F$.
+
+\lead{The one-base case.} For $L,L,L,R,R,F$ we have $\mass=4h$ with $h=|X\cap F|$. If both retained rows are references, equal rows are handled by $P_6$ and distinct ones by the rectangle estimate. If the retained pair is $L,F$, a failure forces $h\ge3m$ by (1). For $R,F$ it forces $10m-h\le6m$, thus $h\ge4m$. Neither is possible when $\mass<8m$. This proves the positive direction of Theorem 1. In fact the two failure thresholds for these particular types of retained pair are $12m,16m$. The examples in Section 4 with the appropriate orientation realize them.
+
+\lead{Failure at equality.} Take the six failing bases of Section 4 for $L$, and let $F$ be any one of them. Choose a base $G$ containing $U\sm F$ and two further units of $m$ points from $F$. Thus $F\cup G=U$ and $|F\cap G|=2m$. Require also that $W$ meet $G$, which costs at most one more prescribed point. Now
+\[
+ L,L,R,R,F,G
+\]
+is admissible. It has degree four on $F\cap G$ and at most three elsewhere. Hence $\mass=8m$. Retain $L,F$ and add the other five failing bases. There is no covering pair. Keeping just $L$ from $L,L,L,R,R,R$ and adding all six bases gives the asserted failure with one retained position.
+
+All the base rows needed for these examples can be retained simultaneously. Choosing one point of each of at most thirteen bases and one of each half uses at most fifteen points. This is less than $23n$ for $n\ge3$.
+
+\nxt{6\quad What can happen at equality}
+If $\mass=8m$, two bases are necessary for failure by Section 5. Equality in (3) means every point of $U$ has degree at least three. In a $3+1$ distribution of references, both bases contain the entire half opposite the repeated reference. This rules out a failing retained reference and base by (1). With a $2+2$ distribution the two bases $F,G$ must have $F\cup G=U$.
+
+We show that retaining both bases cannot fail in either case. In the $3+1$ case any added reference is excluded by (1) or by the rectangle bound. If all five further rows are bases, each point of the common half requires at least three omissions among those five. Every point of the other half needs at least two there. Indeed a single omission would have to contain the entire common half. This requires at least $45m$ omissions, exceeding $40m$.
+
+\lead{Complementary omissions.} Suppose $F\cup G=U$. Put
+\[
+ D=U\sm F,\qquad E=U\sm G,\qquad C=F\cap G
+\]
+of sizes $8m,8m,2m$. They partition $U$. For each further base write $a_i,b_i,c_i$ for the omissions in $D,E,C$. Then
+\[
+ 4a_ib_i\le(8m-c_i)^2\le64m^2-14mc_i .
+\]
+With five further bases all $64m^2$ pairs in $D\times E$ must be excluded for failure. Yet each point of $C$ requires three omissions, so $\sum a_ib_i\le80m^2-(7m/2)6m=59m^2$.
+
+With four further bases and $L$, put $h=|C\cap X|$. All pairs in $D\times E$ meeting $X$ must be excluded. There are at least
+\[
+ 64m^2-(7m+h)^2/4
+\]
+such pairs since $|D\cap Y|+|E\cap Y|=7m+h$. The omission requirements of Section 2 give $\sum c_i\ge4m+h$, so the available area is at most $64m^2-(7m/2)(4m+h)$. The deficit is at least $(7m^2-h^2)/4>0$. The case of $R$ is symmetric. Two further references give a repetition or the rectangle bound.
+
+Thus a failure at equality requires two copies of each reference and two bases covering $U$, with one reference and one base retained. These conditions are necessary. We do not assert that every such choice fails.
+
+\nxt{7\quad One choice for all the live traces}
+We verify Theorem 2 directly. Assume $3k\le4T\le4T_0$. For [2, Theorem 1] also assume $\lambda=4T-3k\ge2$. Fix $A,D$ in the restricted family and prescribe
+\[
+ I\subset A,\quad |I|=5m,\qquad J\subseteq D\sm A,\quad |J|=T-5m
+\]
+whenever possible. Each $A$ has an eligible $D$, by taking a reply to $T$ points of $A$.
+
+Write $a=|A\cap U|$, $b=|D\cap U|$, $h=|A\cap D|$, $\ell=|J\cap U|$. Since $A,D$ are distinct, their intersection lies in $U$. Put
+\[
+ E=U\sm(A\cup J),\qquad Z=U\sm(A\cup D),\qquad
+ z=|Z|=18m-a-b+h .
+\]
+Choose bases $B,C$ whose parts in $A$ are exactly $A_B=(A\sm I)\cap U$ and $A_C=I\cap U$, respectively. Both parts have size from $4m$ to $5m$. Complete the two bases in $E$ so that their union contains $E$. The two capacities $u_B=10m-|A_B|$, $u_C=10m-|A_C|$ each fit since $\ell\le T-5m<8m/3$ and
+\[
+ |E|=18m-a-\ell,\qquad
+ u_B,u_C\le15m-a,\qquad u_B+u_C-|E|=2m+\ell.
+\]
+If $h>0$ and $D\cap A$ is contained in $A_B$, require $Z\subseteq C$. Impose the symmetric requirement when $D\cap A\subseteq A_C$. At most one extra requirement applies. Then $h\le5m$ and at least one of $A,D$ is a base, so $z\le4m$.
+
+First fill the side with this extra requirement, if any, including one point of $W\cap E$ when it exists. Then fill the other, taking all still uncovered points of $E$ and that same marked point. The surplus above permits this. If $W\cap E$ is empty, both parts of $A$ already meet $W$, since $|W|-\ell>5m$. Thus $B,C$ are retained bases.
+
+The first three rows have empty intersection. For $X'=A\cup B\cup C$,
+\[
+ J\subseteq D\sm X',\quad B\cup C=U\sm J,\quad
+ |X'|\ge18m-\ell\ge23m-T>2T.
+\]
+This choice of $B,C$ precedes all subsequent choices of a veto in $D$.
+
+\nxt{8\quad Counting live points}
+A point is live if it is an endpoint of a pair covering $A,B,C,D$. All points in $U\sm D$ are live. Indeed a point of $A_B\sm D$ has any point of $C\cap D$ as partner, and this set has at least $m$ points by sizes inside $U$. The same holds for $A_C$ with $B$. For a point of $Z$ in both bases, use $A\cap D$, nonempty since $z>0$ implies $h>0$. For one in $B$ alone, use $A_C\cap D$, which is nonempty by the priority rule in Section 7. The case of $C$ alone is symmetric.
+
+Every point of $D\cap X'$ is also live. It is in $B$ or $C$ and can be paired with a point of the opposite part of $A$. The loss $\delta$ in [2, Section 2] is therefore zero. Put
+\[
+ b_0=\floor{\lambda/2}=2T-15m,\qquad j=\floor{\lambda/4}.
+\]
+We have $|D\cap X'|+b_0\le 15m-T+b_0=T$. Take any $S$ with $D\cap X'\subseteq S\subseteq D$ and $|S|=\ceil{3k/4}=T-j$. Put $\RR=\{F:F\cap S=\varnothing\}$ within the family. Then $\tau(\RR)>j$ since adjoining $S$ to a transversal of size at most $j$ would contradict $\tau>T$.
+
+Write $Y'$ for all live points outside $D$ and $X_F=F\cap Y'$. Each reply $F$ uses at most
+\[
+ r=\min(\ell,\floor{5m/2})
+\]
+points of $U\cap D$, because it avoids $S$ and $D\cap X'$. Thus $|F\cap(U\sm D)|\ge9m-r\ge13m/2$. For any $F,G,H$ in $\RR$ we get
+\begin{align*}
+ |Y'|&\ge8m,\quad |X_F|\ge13m/2,\\
+ |X_F\cap X_G|&\ge4m,\quad
+ |F\cap G\cap H\cap(U\sm D)|\ge3m/2 .
+\end{align*}
+These imply [2, (1)--(3)] since $q=0$, $b_0<m/3$, $T<23m/3$ and $m\ge9$. The same choice works for every permitted $S$.
+
+\nxt{9\quad The cost of the partners}
+For $V\subseteq Y'$ let $\NN(V)$ consist of the points of $D\cap X'$ that form a covering pair of the four rows with some point of $V$. Fix $F,G$ in $\RR$. Put $V=F\cap G\cap(U\sm D)$. We claim
+\[
+  |V|\ge6m,\qquad |V|>8m-\ell,\qquad |\NN(V)\cap U|\ge6m . \tag{3a}
+\]
+
+\lead{The common trace.} When $D$ is a base, two base replies give $|V|\ge12m-2r$, while a base and a reference give $|V|\ge11m-2r$. Two replying references must coincide, since $S$ meets at least one of the two disjoint references partitioning the ground set. They give $|V|\ge9m-r$. If $D$ is a reference, two bases give $|V|\ge11m-2r$ and the opposite reference contains all of $U\sm D$. In every case
+\[
+ |V|\ge\min(9m-r,11m-2r)\ge6m,\qquad |V|+\ell\ge17m/2 .
+\]
+As $V\subseteq U\sm J$ and each of $B,C$ misses just $8m-\ell$ points there, $V$ meets both bases.
+
+\lead{The partners.} Every point of $A\cap D$ is in one of $B,C$ and has a partner in $V$ from the other. If $V$ avoids $A$ then $z\ge |V|$ gives $h\ge6m$. Otherwise suppose $V$ meets $A_B$, the other case being symmetric. Every point of $(D\cap C)\sm A$ is now a partner. There are at least $5m-z$ such points. Consequently
+\[
+ |\NN(V)\cap U|\ge h+5m-z=a+b-13m\ge6m
+\]
+when at least one of $A,D$ is a base. If $A,D$ are opposite references, $V$ lies in $A$ and meets both bases. Thus $\NN(V)$ contains $D\cap(B\cup C)$, of size $9m-\ell>6m$.
+
+The sets $V,\NN(V)$ are separated by $D$. Hence their union contains at least $12m$ core points. It meets every base and both references. Since $V\subseteq X_F\cap X_G$, the actual set
+\[
+ (X_F\cap X_G)\cup\NN(X_F\cap X_G)
+\]
+does so as well. This proves [2, (4)] and shows why it gives no short transversal here.
+
+\nxt{10\quad The remaining simultaneous conditions}
+The ground set has $2k$ points. If two rows avoid the same veto of size $s$, they have at least $s$ common points. For a six-list in $\RR$, each position $i$ therefore has
+\[
+ E_i=\sum_{x\in F_i}(d_x-3)_+
+ \ \ge\ \sum_{j\ne i}|F_i\cap F_j|-2k\ \ge\ 7k/4 .
+\]
+In particular $5\mass>k$. Take all of $\RR$ as the subfamily required for the contact estimates in [2, Section 2]. Its transversal number is greater than $\lambda/8$ because $j+1>\lambda/4$. We have $9|F\cap G|>5T$ and $25T<18k+9E_i$. This completes the verification of [2, Theorem 1].
+
+\lead{Small load.} If $5\mass\le k$, then $\mass\le2m$, so (3) and Section 5 force three copies of each reference. Their union is the entire ground set. Thus every row meets it in $k$ points, yielding [2, Theorem 3], including the stronger inequality there.
+
+\lead{A prescribed distant pair.} Take any rows $A,B$ with $|A\cap B|\le k-T$. Take any integer $r'\ge0$ with $9r'<4T$. Choose any row $D$ and any $Z'\subseteq D$ of size $T-r'$. The replies have transversal number $>r'$. For every two of them
+\[
+ |F\cap G|\ge T-r'>5T/9,\qquad
+ |F\cap G\cap(A\cup B)|\ge 2T-k-r'>(2T-k)/3
+\]
+since at most $k-T$ points lie outside $A\cup B$ and $4T\ge3k$. The choice $r'=\floor{(7T-5k)/9}$ gives [2, Theorem 4]. This proof works in any ground set of size at most $2k$.
+
+\lead{The strict cutoff for the first union.} In the full base construction the inequality $3T<23m$ cannot be relaxed in Section 7. Suppose $23m\le3T\le24m$. Take a base $A$ split evenly between $X,Y$, with $I$ and $A\sm I$ each meeting both halves. Take another base $D$ containing a prescribed $(T-5m)$-set $J$ outside $A$. Neither of the prescribed replies can be a reference. Their union with $A$ misses $J$ in the core and thus has size at most $23m-T\le2T$.
+
+\nxt{11\quad Six fixed vetoes that detect the failure}
+Consider six sets fixed in advance in $U$. For each, allow an arbitrary disjoint retained base as reply. The least maximum size of these vetoes forcing failure together with $L$, independently of the replies, is
+\[
+ V_m=\ceil{15m/2}+\mathbf 1_{\{m\equiv2\pmod4\}} . \tag{4}
+\]
+Here $m=3n$ with $n\ge3$, so $V_m\le23n-1$. Indeed the first case $n=3$ gives 68, and the margin $23n-1-15m/2=n/2-1$ is at least one thereafter.
+
+\lead{Sufficiency.} Use the pattern of [1]. Partition $X$ as evenly as possible into four classes of star masks on the six coordinates $E(K_4)$. Give the three perfect matching masks $3m$ points of $Y$ each. At an edge veto the corresponding two star classes and its matching class. The largest size is (4), by the four residues of $9m$ modulo four. Stars meet all stars and matchings. All points of $U$ are vetoed somewhere, so a private point of the reference cannot assist a cover either.
+
+\lead{Necessity.} For smaller vetoes, the completion property in Section 2 shows that every $x\in X$ and every $y\in U$ must be vetoed together somewhere. Otherwise each reply could be chosen to meet $\{x,y\}$. As in Section 2, this needs at least $45m$ incidences. Only $m\equiv2\pmod4$ with all loads exactly $15m/2$ remains.
+
+At equality every $X$-mask has size three and every $Y$-mask size two. With $a_i,b_i$ the two veto sizes in each half, we have
+\[
+ 81m^2\le\sum_i a_i b_i
+  = (15m/2)\sum_i a_i-\sum_i a_i^2\le81m^2.
+\]
+Thus $a_i=9m/2$, $b_i=3m$. Choose one $Y$-mask $\{i,j\}$. Every $X$-mask meets it exactly once, since these two coordinates each contain half of $X$. Let $S$ be the half using $i$.
+
+Choose two other coordinates $a,b$. The sets of points of $X$ using both and using neither have the same size, since both coordinates are balanced. Moreover any mask from the first class meets any from the second. They must meet in $i$ or $j$, as a mask from the first class has just one coordinate besides $a,b$. Therefore the two classes still have equal sizes on restriction to $S$.
+
+If $s_a$ counts the points of $S$ using coordinate $a$, this says $s_a+s_b=|S|$. It holds for all pairs among the four remaining coordinates. Using any three of them gives $2s_a=|S|$. Thus $4\mid 9m$, impossible in the outstanding residue class. This proves (4) for fixed vetoes.
+
+\nxt{12\quad How much can be imposed simultaneously?}
+We record three more properties of the same family. These clarify which inputs are still insufficient to deduce a three-quarter bound.
+
+\lead{Four rows.} For any row $A$, choose both references and one more row so that the first three have empty intersection. The union is the entire ground set. For $T\le T_0$, the first escape inequality of [3, Theorem 1] holds, since
+\[
+ 83T+8<27(20m)+15(10m).
+\]
+Here one can repeat the initial row as the fourth.
+
+\lead{An arbitrary proposed support.} Let $A\subseteq Y_0$, where $A$ is a row, $|Y_0|\le k+T+c$, $T\le T_0$ and $c\ge0$. Fix any $I_0\subseteq Y_0$ with $|I_0|\le T_0$. There is a retained base $G$ missing $I_0$ with
+\[
+ G\sm Y_0=U\sm Y_0,\qquad 8m\le T+c+|G\sm Y_0|.
+\]
+Indeed $A$ contains at least $9m$ core points. Hence $U\sm Y_0$ has at most $9m$ points. Extend it to $G$ by Section 2. This also gives
+\[
+ \boxed{\quad 4T+2\le3k+2c+2|G\sm Y_0|.\quad} \tag{5}
+\]
+To see this, use $6T+2\le 46m$ from $3T_0<23m$. In particular, if $Y_0=A\cup B$ with $|A\cap B|\le k-T$ and $2T\ge k$, take $c=k-T-|A\cap B|$ and $I_0=A\cap B$. The same third row avoids the intersection and has the exterior size required by (5). Thus even this simultaneous strengthening of a triple-union test is consistent with the example.
+
+\lead{Fractional number.} Every nonnegative weight giving each row mass at least one gives total mass at least two by the disjoint references. Conversely the constant weight $1/k$ works. Hence $\tau^*=2$ exactly. A necessary lower bound of at most two on the fractional number may be added to these tests without excluding this family.
+
+\lead{Dependency on the global question.} The single-reference test in Section 11 detects failure in this example. In a general family the ability to answer all vetoes gives no specified support $U$ of this size for those replies. A proof using this test must either produce a suitable subfamily with large transversal number, or allow and control the points outside its support. We do not obtain the universal coefficient $3/4$.
+
+\nxt{13\quad Formal scope and provenance}
+\lead{Reading the formal proof.} The accompanying Lean 4.36.0 modules use the definitions of [2]. The same restriction is used for all the tests. In the formal notation $M.W$ denotes the ground set, while the parameter of $M.\mathrm{trim}$ denotes the set called $W$ here. The ground type in the sequence has $60n$ points. The modules also allow relabelling on a larger type.
+
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Claim & Entry point in the formalization\\
+\midrule
+One family and the two thresholds & \texttt{FixedThreshold}, \texttt{joint\_threshold}\\
+Two positions, with or without the cap & \texttt{JointReader}, \texttt{joint\_sequence}\\
+Equality structure & \texttt{SevenReader}, \texttt{rigidity}\\
+Widths and endpoint examples & \texttt{SevenWidth}, \texttt{SevenSharp}, \texttt{SevenMixed}\\
+All live traces, prescribed pairs & \texttt{CompleteBarrier}, \texttt{simultaneous}, \texttt{pair\_main}\\
+Lower bound for fixed vetoes & \texttt{MaskParity}, \texttt{MaskParity.lower}\\
+Matching construction & \texttt{FixedReply}, \texttt{balanced\_masks}\\
+Arbitrary support and veto & \texttt{TrimLimits}, \texttt{trim\_star}\\
+Fractional value & \texttt{JointFraction}, \texttt{fractional}\\
+\bottomrule
+\end{tabular}
+\end{center}
+The principal statements appear in the namespace \texttt{PairBarrier.Data}. The unrestricted-family width witnesses and the restriction step are separate statements. The fractional formalization uses rational weights. The two-line mass proof in Section 12 applies over the reals as well.
+
+\lead{Prior work.} The full family and the assignment of stars and matchings come from [1]. The obstruction here concerns retention from \emph{every} low-load list, all permissible simultaneous live tests in Theorem 2, the exact cost of the fixed-veto test and the equality structure. It differs from retaining one distinguished pair or testing a fixed four-row configuration.
+
+\lead{Credits.} Fernando Moreno Ruiz directed the project. OpenAI Codex and native Codex agents developed and checked the restriction, incidence counts, proofs and examples. The requested configuration was GPT-6.3 Astra Persistent. Earlier work on anchored paths used Claude Code with Opus 5.5 [4]. No independent human review or claim of absolute priority is made.
+
+\heading{References}
+{\small
+\refitem{1}{Plasma AI, Erd\H os 644 research notes. \href{https://github.com/plasma-ai/erdos/blob/3a9c2e48d1d96fb54e1bc157b6ad85f916a11cf1/wiki/research/erdos_644/disjoint_reference_families.md}{Disjoint reference families}, in particular the local condition and the fixed-disjoint-pair relaxation.}
+\refitem{2}{F. Moreno Ruiz, project lead. \href{https://github.com/f3rnandomoreno/erdos-644-transversal-bounds/tree/4f5d1976eb86ae6ff05358adb7d76dc30d934ddf/live-contacts}{Live points and six-row contacts in the seven-edge problem}, Theorems 1, 3 and 4.}
+\refitem{3}{F. Moreno Ruiz, project lead. \href{https://github.com/f3rnandomoreno/erdos-644-transversal-bounds/tree/363e6e30e22150575c917a0c90fd463dc877ac2e/confinement}{Confinement by three rows in the seven-edge problem}, Theorem 1.}
+\refitem{4}{F. Moreno Ruiz, project lead. \href{https://github.com/f3rnandomoreno/erdos-644-transversal-bounds/tree/c8bf59e1206832edfeca934a0b121a0c8788502e/cores}{Anchored almost-cores and fractional covers under $P_7$}, Sections 1--3.}
+}
+\end{document}
