@@ -1,0 +1,362 @@
+\input{style}
+\newcommand{\shorttitle}{Live points and six-row contacts}
+\newcommand{\nxt}[1]{\newpage\heading{#1}}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\KK}{\mathcal K}
+\newcommand{\NN}{\mathcal N}
+\newcommand{\vv}{\mathcal V}
+\newcommand{\HHH}{\mathcal H}
+\newcommand{\ud}{\mathbin{\dot\cup}}
+\newcommand{\ep}{\varepsilon}
+\begin{document}
+\startpaper{Live points and six-row contacts in the seven-edge problem}{Four rows admit a graph whose edges are their covering pairs. After one further row avoids a vertex cover, one can query either side of the remaining graph. This gives a lower bound for each live trace even when the remaining budget is small. We combine it with a five-row estimate and an incidence inequality valid without a degree cap. A single residual family realizes the conclusions for all its replies, even when the minimum number of quadruple points is zero. These are necessary conditions for an obstruction to Erd\H os 644(i).}
+
+\heading{1\quad A common family of replies}
+Let $\HH$ consist of $k$-element sets, called rows, on any ground set. Lists permit repetitions. A pair covers a list if each row contains at least one of its points. We allow equal points. Assume $P_7$, meaning that every list of at most seven rows admits a covering pair. Let $\tau$ be the least size of a set meeting all rows, with value $\infty$ if none is finite. Throughout, $k\ge1$ and $T$ are integers with
+\[
+  \tau(\HH)>T,\qquad 3k\le4T\le4k .
+\]
+Thus every set of at most $T$ points, a \emph{veto}, has a disjoint row, a \emph{reply}. Write
+\[
+ d=k-T,\qquad \lambda=4T-3k,\qquad c=\ceil{k/2},\qquad
+ b=\floor{\lambda/2},\qquad j=\floor{\lambda/4}.
+\]
+On six positions, write $d_x$ for the degree of a point $x$, counting positions. A list is \emph{admissible} if $d_x\le4$ for every $x$. Let $q$ be the smallest number of points of degree four on any admissible list. Such lists exist [1]. Indeed, take a row, replies to its two balanced halves, then duplicate the three rows. There is no common point in the first three.
+
+\lead{Theorem 1.} Suppose $\lambda\ge2$. Given $A,D\in\HH$ with $|D\sm A|\ge T-c$, prescribe any $c$-set $I\subseteq A$ and any $(T-c)$-set $J\subseteq D\sm A$. There exist rows $B,C$ such that
+\[
+  B\cap I=C\cap(A\sm I)=\varnothing,\qquad
+  X=A\cup B\cup C,\qquad J\subseteq D\sm X,\qquad |X|>2T.
+\]
+Every $A$ admits such a $D$, even with $|A\cap D|\le d$. The conclusions on the next page hold together for this one choice of $K=(A,B,C,D)$.
+
+\lead{A second result.} Theorem 4 in Section 12 needs no positive excess $\lambda$. For any prescribed pair $A,B$ with $|A\cap B|\le d$, it produces a subfamily of transversal number greater than $k/36$ in which every two rows have more than $k/6$ common points on $A\cup B$. The choices of replies in the two theorems are separate.
+
+\nxt{2\quad What holds simultaneously}
+Let $L$ be the set of all endpoints of pairs covering $K$. These are the \emph{live} points of $K$. Since $A\cap B\cap C=\varnothing$, we have $L\subseteq X$. Put
+\[
+ Z=L\cap D,\quad Y=L\sm D,\quad \delta=|(D\cap X)\sm L|,\quad m=b+\delta.
+\]
+We have $|Z|+m\le T$. Choose any $S$ with $D\cap X\subseteq S\subseteq D$ and $|S|=\ceil{3k/4}=T-j$. Put $\RR=\{F\in\HH:F\cap S=\varnothing\}$. Then $\tau(\RR)>j$. Write $X_F=F\cap Y$ and, for $W\subseteq Y$, let $\NN(W)$ be all points of $Z$ paired with some point of $W$ in a cover of $K$.
+
+\lead{Live intersections.} For all $F,G,H\in\RR$,
+\begin{align}
+ 2|X_F| &> T+m,\qquad |X_F|\ge2m+1, \qquad |Y|\ge3m+1, \tag{1}\\
+ |X_F\cap X_G|&\ge\max\{m+1,q\},\qquad X_F\cap X_G\cap X_H\ne\varnothing,\tag{2}\\
+ |(F\cap G\cap H)\sm D|&\ge b-j+1.\tag{3}
+\end{align}
+For every such $F,G$ the following set meets \emph{all} rows of $\HH$,
+\[
+ \boxed{\quad (X_F\cap X_G)\ \cup\ \NN(X_F\cap X_G).\quad} \tag{4}
+\]
+If $q>0$ then $|F\cap G\cap(X\sm D)|\ge q+\min(q,b-j)$. Only degree-one points of $K$ can be lost when passing from this last intersection to the live one. Section 6 quantifies this loss and gives a range where the additional payment is live.
+
+\lead{Contacts.} For a six-list $R$ put
+\[
+ E_i=\sum_{x\in R_i}(d_x-3)_+,\qquad
+ M=\sum_i E_i=\sum_x d_x(d_x-3)_+,\qquad u_+=\max(u,0).
+\]
+Every six-list in $\RR$ has $5M>k$. Some $\KK\subseteq\RR$ satisfies $\tau(\KK)>\lambda/8$ and $9|F\cap G|>5T$ for every $F,G\in\KK$. In every six-list in $\KK$,
+\[
+ 25T<18k+9E_i\quad\text{for every }i.
+\]
+In particular $E_i>k/12$. Sections 7--11 give the contact argument.
+
+\lead{Remaining task.} For $T=\floor{(3/4+\ep)k}$ with fixed $0<\ep<1/4$ and large $k$, finding a choice for which (4) has size at most $T$ would suffice for a contradiction. Equations (1)--(3) give lower bounds. The estimates on six-lists do not locate their high degrees inside a prescribed set of live points.
+
+\nxt{3\quad Switching sides after one reply}
+A \emph{cut} of four rows contains an endpoint of every covering pair. First suppose that their first three rows have empty intersection. All endpoints then belong to the union of those three, so the set $L$ of endpoints is finite. Given a cut, discard points outside $L$ and call the result $Z$. Write $Y=L\sm Z$. These definitions include $Z=L\cap D$ from Section 2, since $D$ is a cut.
+
+\lead{Lemma 2.} Let $F\in\HH$ avoid $Z$, let $W=F\cap Y$ and put $N=\NN(W)$. Then
+\[
+  \boxed{\quad 2T<|W|+|N|+\min\{|W|,|N|\}.\quad} \tag{5}
+\]
+If $G\in\HH$ avoids $N$, then $(W\cap G)\cup\NN(W\cap G)$ hits all of $\HH$. If $G$ avoids $W$, then $W\cup(N\cap G)$ hits all of $\HH$.
+
+\begin{proof}
+Every pair covering the four rows and $F$ can be ordered as $(x,z)$ with $x\in W$ and $z\in N$. Given $G$ and any further row $H$, take such a pair covering all seven rows. In the first case $x\in G$, so $H$ meets $(W\cap G)\cup\NN(W\cap G)$. In the second case $z\in G$ and $H$ meets $W\cup(N\cap G)$.
+
+If $2|W|+|N|\le2T$, put $W$ into each of two vetoes and partition $N$ between them as evenly as possible. Both fit. Replies to the vetoes eliminate every possible pair, a contradiction. Interchanging $N,W$ proves $|W|+2|N|>2T$ as well. This uses the product bound [5] even when some pairs in $W\times N$ do not cover the five rows.
+\end{proof}
+
+\lead{Before taking the reply.} For every $U\subseteq Y$ for which $|Z|+|Y\sm U|\le T$, (5) holds with $U,\NN(U)$ in place of $W,N$. Indeed take $F$ avoiding $Z\cup(Y\sm U)$ and use monotonicity. In particular with $t=T-|Z|\ge0$,
+\[
+  2|W|>T+t,\quad |W|>2t,\qquad
+  2|Y|>T+3t,\quad |Y|>3t . \tag{6}
+\]
+For the last two estimates first note that $|Y|>t$, since a reply missing $L$ is impossible. Delete $t$ arbitrary points of $Y$. The first lower bound for $|W|$ is stronger than the second when $3t<T$. This is precisely where a small unused veto budget would otherwise give a weak individual estimate.
+
+\lead{Two replies.} A second reply avoiding $Z$ certainly avoids $N$. This proves (4). Since its partner term lies in $Z$, resistance implies $|X_F\cap X_G|\ge t+1$. The argument uses no rank assumption, no positive minimum and no estimate for degrees on six positions.
+
+\nxt{4\quad Producing the cut and keeping the replies}
+\lead{Prescribed data.} In Theorem 1, use the balanced-half lemma of [2, Section 2] with the same veto $J$ in both requests. For clarity, request $B$ avoiding $I\cup J$ and $C$ avoiding $(A\sm I)\cup J$. When $k$ is odd, $B$ has a point outside $A$, and the second request has room to include one such point. The strict parity conclusion in [2] gives $|X|>2T$. Both replies avoid $J$ and the three rows have empty intersection. A suitable $D$ always exists by requesting a row avoiding $T$ points of $A$.
+
+Since $T-c=d+b$, the containment $J\subseteq D\sm X$ gives
+\[
+ |D\cap X|\le k-(d+b)=T-b,\qquad |Z|+\delta=|D\cap X|.
+\]
+Thus $S$ exists and $t=T-|Z|\ge m$. Equation (6) gives (1). Vetoing $S$ and any further $j$ points proves $\tau(\RR)>j$. Given three replies to $Z$, a pair for the seven rows has one endpoint in $Z$. The other belongs to all three replies and lies in $Y$. This proves the triple assertion of (2).
+
+\lead{A cut with one distinguished row.} For any four rows and any finite cut $V$, even without an empty first triple, we have
+\[
+  |V|+c\ge T+1. \tag{7}
+\]
+Otherwise take one reply to $V$, then replies to $V$ together with the respective halves of the first reply. A covering pair of the seven rows uses a point of $V$, so its partner would lie in all three replies, a contradiction. This is the residual-family argument of [4]. In particular the following set is a cut for $D,F,G,H$,
+\[
+  \bigl(D\cap(F\cup G\cup H)\bigr)\ \cup\ \bigl((F\cap G\cap H)\sm D\bigr).
+\]
+Indeed an endpoint in $D$ either meets another row or forces its partner into all three. For $F,G,H$ avoiding $S$, the first term has size at most $k-|S|=d+j$. Substitution in (7) proves (3). The common live point of (2) need not account for all points counted in (3).
+
+\lead{A range of sizes.} More generally take $S\subseteq D$ of size $T-i$, $0\le i\le b$. Every triple of replies has at least $b-i+1$ common points outside $D$. Every pair has at least $b+1$, since a third reply can avoid $i$ additional points. Applying the same argument twice more gives $b+i+1$ for any single exterior trace and $b+2i+1$ for any finite support of the exterior traces.
+
+\lead{Scale of the estimates.} At $k=1200$, $T=912$ the common veto has size $900$ and $b=24$, $j=12$. Even ignoring $\delta$, each trace in (1) has at least $469$ live points, every pair shares at least $25$ and every triple has at least $13$ common points outside $D$. Within the class of Section 11 the pair intersections have size at least $507$. These are checks on the formulas. No family with these parameters is asserted.
+
+\nxt{5\quad The contribution of a positive minimum}
+If $q>0$ the family is intersecting. Otherwise three copies of each of two disjoint rows would give an admissible list without a quadruple. In any four rows, each point of degree at least two is then live, by pairing it with a point shared by the remaining rows. For $K$ from Theorem 1 we have $D\cap X=Z$. All points of degree three lie in $Z$, and degree four is impossible. Two replies $F,G$ avoiding $Z$ complete $K$ to an admissible six-list. Its quadruples are exactly the doubles of $K$ in $F\cap G$. These are live and outside $D$, which proves $|X_F\cap X_G|\ge q$ and finishes (2).
+
+\lead{Five-row estimate.} For any five rows $A,B,D,F,G$, suppose $F,G$ avoid $D\cap(A\cup B)$ and $|A\cap B\cap F\cap G|<q$. Then
+\begin{align}
+ q+T\ \le\ &|(A\cap B)\cap(D\cup F\cup G)|+|D\cap F\cap G|\notag\\
+           &+|F\cap G\cap(A\cup B)|. \tag{8}
+\end{align}
+To see this, on $A,B,F,G$ let $C_4,C_3,C_2$ denote the sets of points of degrees exactly $4,3,2$. Row $D$ avoids $V=C_4\cup C_3$. Every reply $R$ to $V$ completes these five rows to an admissible list. Its quadruples are $C_4$ and $D\cap C_2\cap R$. Thus each such reply pays at least $q-|C_4|>0$ points of $D\cap C_2$. We obtain
+\[
+ q+T\le |C_4|+|V|+|D\cap C_2| .
+\]
+When $|V|\le T$, veto $V$ and up to $T-|V|$ points of $D\cap C_2$. When $|V|>T$, use $R=D$. In the displayed bound the right side is exactly the right side of (8). Each point of $C_4$ is counted twice, each triple once, and the only doubles that $D$ can meet belong to $A\cap B$ or $F\cap G$.
+
+\lead{Applying the estimate twice.} For $F,G\in\RR$ put $h=|D\cap F\cap G|\le d+j$. If both $A\cap B\cap F\cap G$ and $A\cap C\cap F\cap G$ have size at least $q$, these disjoint sets give at least $2q$ common live points. Otherwise apply (8) with $P=B$ or $C$ in place of $B$, as appropriate. Since $|A\cap P|\le c$,
+\[
+ |F\cap G\cap((A\cup P)\sm D)|\ge q+T-c-h\ge q+b-j .
+\]
+This proves the assertion after (4) for all $q>0$. The distinction between $X\sm D$ and $Y$ matters only at degree one on $K$.
+
+\nxt{6\quad Two vetoes and the loss of live points}
+Keep the assumptions of Theorem 1 and $q>0$. Fix any integer $0\le v\le\min\{T-|Z|,d\}$. Enlarge $Z$ inside $D$ to a set of size $T+v$. Divide the new points as equally as possible between two sets $U,V$, each already containing $Z$. Each of the two reply families has transversal number greater than
+$\floor{(T-|Z|-v)/2}$. For any replies $F$ to $U$ and $G$ to $V$, we have $h=|D\cap F\cap G|\le d-v$.
+
+Write $y=|X_F\cap X_G|$ and, for $P\in\{B,C\}$, put
+\[
+  w_P=|(A\cap P)\sm(D\cup F\cup G)|,\qquad
+  l_P=|(F\cap G\cap((A\cup P)\sm D))\sm L|.
+\]
+Set $e_B=k\bmod2$, $e_C=0$. Either $y\ge2q$, or for at least one $P$,
+\[
+ y+l_P\ge q+b+v+e_P+w_P .\tag{9}
+\]
+Indeed use the two cases of Section 5 with $|A\cap P|\le c-e_P$ and retain the saving $w_P$ in (8). Thus the extra payment above $q$ is at least $\min(q,b+v)$ before projecting to $Y$. The shortfall from this guaranteed lower bound after projection is at most $\max_P(l_P-e_P-w_P)_+$. For the common veto $S$ the same comparison holds with $b-j$ in place of $b+v$, since $h\le d+j$. Even without loss, $q+\min(q,b-j)$ exceeds $b+1$ precisely when $q\ge j+2$. Here $\delta=0$ by Section 5. The correction $\delta$ in (2) can matter when $q=0$.
+
+\lead{A range without this loss.} Put $\rho=3d-q$. Assume $a=|A\cap D|\le d$ and $2\rho+(k\bmod2)<d$. Choose $I$ to contain $A\cap D$. Then $A\cup B\subseteq L$ and
+\[
+ y\ge q+\ceil{\lambda/2}+v+
+ \floor{k/2}-|(A\cap B)\cap(D\cup F\cup G)|.\tag{10}
+\]
+Here are the details. By [1, Theorem 2] and [2, Theorem 2],
+\[
+ |X\cup D|\le k+T+\rho,\qquad \lambda<2\rho.
+\]
+It follows that $q>\floor{k/2}$, $a\ge d-\rho$, $|X|\le k+c+\rho$, and the part of $X$ outside $A\cup D$ has size at most $a-d+\rho\le\rho$. Both $|A\cap C|$ and $|B\cap C|$ are at least $\floor{k/2}-\rho$. Since $A\cap C$ and $A\cap D$ lie in $I$, their intersection has size at least $d-2\rho-(k\bmod2)>0$. Also $B\cap C$ misses $A$, so at least $\floor{k/2}-2\rho>0$ of its points lie in $D$. A point of $A$ can now pair with a point of $B\cap C\cap D$, and one of $B$ with a point of $A\cap C\cap D$. Since $|A\cap B|<q$, (8) applies with $P=B$. This proves (10).
+
+\nxt{7\quad A three-row inequality}
+The contact conclusions depend on an incidence estimate for \emph{arbitrary} six-lists. We give its full proof. The first step is the triangle argument of [3] with the actual budget $T$. For three rows $A_1,A_2,A_3$ let $P_i=A_j\cap A_l$ for $\{i,j,l\}=\{1,2,3\}$. Write $p_i=|P_i|$, $\sigma=\sum p_i$, $J=\bigcap A_i$ and $h=|J|$. For $0\le g\le125T$ put $G=g/75$. Then
+\[
+ 3\max p_i>G+h\qquad\text{or}\qquad 2\sigma-\min p_i>G+2h .\tag{11}
+\]
+Suppose both fail. Since $h\le\min p_i$, we have $3\min p_i\le G$ and $\sigma\le G$. The union $V=\bigcup P_i$ has size $\sigma-2h\le3G/5\le T$, using $5\sigma/3\le G+2h$. Also $G\le5T/3\le3T-k$, each $p_i\le T$, and
+\[
+ k+\sigma\le3T,\qquad k+2p_i+2p_j+p_l\le3T+2h. \tag{12}
+\]
+Veto $V$ and add $(2p_i+k-2T-|A_i\cap V|)_+$ private points of $A_i$ for each $i$. They exist since $p_i\le T$. If two supplements were positive, then $p_i+p_j>4T-2k+2(p_l-h)\ge4T/3$ by $|A_i\cap V|=p_j+p_l-h$. Yet $2(p_i+p_j)\le G+2h-p_l\le4G/3$. A lone positive supplement makes the total $3p_i+k-2T-h\le T$. In a reply $D$, the sets $X_i=D\cap A_i$ are disjoint, with sizes $x_i$ satisfying $2p_i+x_i\le2T$.
+
+Every covering pair now belongs up to order to $J\times D$ or some $P_i\times X_i$. We put both points of each pair together in at least one of three vetoes, each containing $J$. Place unused points of $D$ in the free spaces.
+
+\lead{No overflow.} If $p_i+x_i\le T$ for each $i$, use $P_i\cup X_i$ separately. The total including unused points is $k+\sigma\le3T$.
+
+\lead{Two overflows.} If $p_i+x_i>T$ and $p_j+x_j>T$, use $P_i$ with $T-p_i$ points of $X_i$, and similarly for $j$. Put $V$ and all remaining points of $D$ in the third veto. Its capacity follows from (12).
+
+\lead{Only $i$ overflows.} Orient $j,l$ so $p_j+p_l-h+x_j\le T$. If both orientations failed, adding those failures and $p_i+x_i>T$ would contradict (12). Put $f=(p_j+p_l-h+x_j+x_l-T)_+\le x_l$. Use $P_j\cup P_l$, all of $X_j$, and all except $f$ points of $X_l$ in the first veto. The last two take $P_i$ each. If $f>0$ also put $P_l$ and the remaining $f$ points of $X_l$ in the second.
+
+\nxt{8\quad From three rows to six}
+If $f=0$, the last two vetoes can hold $X_i$ by $2p_i+x_i\le2T$ and the total is at most $k+2p_i+p_j+p_l-h\le3T$ by (12). If $f>0$ the first veto is full and the total is $k+2p_i+p_j+2p_l-2h\le3T$. The second veto fits before adding any of $X_i$, since the third already has $p_i$ points and $p_i+x_i>T$. Thus the last two have space for $X_i$. Replies to the three vetoes contradict $P_7$, proving (11).
+
+\lead{Theorem 3.} Let $U$ be the union of an arbitrary six-list $R$ and $M$ its total excess as in Section 2. If $5M\le k$, then every $A\in\HH$ satisfies
+\[
+  240|A\cap U|+120k+15M>2\min(125T,108k). \tag{13}
+\]
+In particular $32|A\cap U|+2M>9k$. On an admissible list $M=4q_R$, where $q_R$ counts its quadruples. Thus for $20q_R\le k$ we have $32|A\cap U|+8q_R>9k$. Every list of maximum degree three forces $|A\cap U|>9k/32$.
+
+\lead{Normalization.} For the proof set
+\[
+ g=\min(125T,108k),\qquad \alpha=g/(150k)\in[5/8,18/25],\quad
+ \beta=2\alpha/3,\quad e=M/(4k)\le1/20.
+\]
+Write $a=|A\cap U|/k$, $r_i=|A\cap R_i|/k$, $x_{ij}=|R_i\cap R_j|/k$, $h_{ij}=|A\cap R_i\cap R_j|/k$, $w_{ij}=r_i+r_j-h_{ij}$ and $m_{ij}=a-w_{ij}$. Suppose (13) fails, so
+\[
+ a\le(5\alpha-2-e)/4<\beta .\tag{14}
+\]
+Apply (11) to $A,R_i,R_j$. Its first branch must use $x_{ij}$, since $r_i,r_j\le a$. If $x_{ij}$ were the least contact in the second branch, we would have $x_{ij}+2w_{ij}>2\alpha$ despite $x_{ij},w_{ij}\le a$. Thus
+\[
+ x_{ij}>\beta+h_{ij}/3\qquad\text{or}\qquad
+ x_{ij}>\alpha-a+\min(r_i,r_j)/2+m_{ij}. \tag{15}
+\]
+
+\lead{Incidence counts.} Fix distinct $i,j$ and let $K'$ contain the four remaining indices. Put $S'=\sum_{l\in K'}r_l$, $M_i=\sum_{l\in K'}m_{il}$, $v=\sum_{x\in A}(d_x-3)_+/k$, and $C=\sum_{u<v'} x_{uv'}$. Then
+\begin{align}
+ \sum_{j'\ne i}x_{ij'}&\le2+e,\qquad C\le6+2e-a+S'-v, \notag\\
+ M_i&\ge a-r_i-v,\qquad M_i\ge2(a-r_i)-m_{ij}-v. \tag{16}
+\end{align}
+
+\nxt{9\quad The possible sizes of row contacts}
+For the first bound of (16) sum $d_x-1$ on row $i$. The total of $(d_x-3)_+$ on any set is at most $M/4$. For the second, let $N_{12}$ count points of degree one or two. Summing $\binom{d_x}{2}$ gives $C=6+2e-N_{12}/k$. Every point of $A\cap U$ of degree at least three has at least $d_x-2=1+(d_x-3)_+$ occurrences in $K'$. Thus $S'\ge a+v-N_{12}/k$. For the last two bounds a point of $(A\cap U)\sm R_i$ of degree at most three misses at least one of $K'$ and at least two if it belongs to $R_j$. Each higher degree loses at most $(d_x-3)_+$ of these omissions.
+
+Put $\gamma=\alpha-2/5-e/5$. Each row has a neighbor with $5x_{ij}\le2+e$ by (16). Since $(2+e)/5<\beta$, the second branch of (15) gives $w_{ij}-\min(r_i,r_j)/2>\gamma$. Consequently the smaller endpoint is \emph{low}, with $r<2(a-\gamma)$, and the larger is \emph{high}, with $r>2\gamma-a$. These classes are disjoint since $3a\le4\gamma$ by (14). Every position has a class and at least one position is high.
+
+\lead{Four consequences of (15).}
+\begin{enumerate}
+\item For two low endpoints, $x_{ij}>\beta$. Indeed
+$w_{ij}-\min(r_i,r_j)/2\le3(a-\gamma)\le\alpha/3$
+by (14) and $\alpha\le18/25$.
+\item For high $i$ and low $l$,
+$x_{il}>\alpha-a+r_l/2+m_{il}/3$.
+In the first branch of (15) the excess over this right side is at least
+$(2a+r_i-\alpha-r_l/2)/3>\gamma-\alpha/3>0$.
+\item For high $i$ and any $j$, $x_{ij}>\alpha-(a+r_i)/2$. The first branch uses $a+r_i>2\gamma$. For the second use
+$2w_{ij}-\min(r_i,r_j)\le a+r_i$. If $r_j\le r_i$ this follows from $w_{ij}\le\min(a,r_i+r_j)$. Otherwise use $2r_i\ge a$.
+\item If $r_i\le r_j$, then
+$x_{ij}>\min\{\beta+(2r_i-a)/3,\alpha-a+r_i/2\}$,
+since $h_{ij}\ge2r_i-a$.
+\end{enumerate}
+
+\lead{One high position.} Choose it as $j$ and take $i$ low. Each low $l$ has four low neighbors, so $r_l/2<2+e-4\beta-\alpha+a$. Adding ten low-low and five mixed contacts gives $C>10\beta+5\alpha-5a+S'/2$. By (16) and the four bounds on the sum $S'/2$ this gives
+\[
+ 26\beta+9\alpha<14+6e+8a.
+\]
+Inequality (14) now gives $49\alpha<30+12e$, impossible for $\alpha\ge5/8$, $e\le1/20$.
+
+\nxt{10\quad Completing the contact argument}
+\lead{At least three high positions.} Choose $i$ with the smallest high contact $r=r_i$. Use item 4 for two other high positions and item 3 for the remaining three. Since $r\le a$, the sum of the five contacts is strictly greater than
+\[
+ \min\{2\beta+3\alpha-7a/3,\ 5\alpha-4a\}\ge2+e.
+\]
+The first lower bound follows from (14) and $17\alpha\ge10+5e$, the second from (14) alone. This contradicts (16).
+
+\lead{Exactly two high positions.} Let $i,j$ be high with $r=r_i\le s=r_j$. Sum the six low-low and eight mixed contacts using items 1 and 2, retaining the omissions at both high positions. By (16),
+\[
+ x_{ij}+(M_i+M_j)/3<6+2e-12\alpha+7a-v. \tag{17}
+\]
+In the first branch of (15), $h_{ij}=r+s+m_{ij}-a$ and $M_i+M_j\ge2a-r-s-2v$ make the left side greater than $\beta+a/3-2v/3$. This is at least the right side by (14) and $13\alpha\ge8+e$. In the second branch use $M_i\ge2(a-r)-m_{ij}-v$ and $M_j\ge0$ to obtain a strict lower bound $\alpha-a/2-v/3$. This too is at least the right side by (14) and $29\alpha\ge18+e$. This proves Theorem 3.
+
+\lead{Arbitrary replies.} Suppose $S\subseteq D$ and all six rows avoid $S$. Since $|D\cap U|\le k-|S|$, Theorem 3 gives
+\[
+ k<5M\qquad\text{or}\qquad 32|S|<23k+2M .\tag{18}
+\]
+In particular $|S|\ge117k/160$ forces $5M>k$, proving the first assertion about six-lists in Section 2. At $|S|=\ceil{8k/11}$ the reply family has transversal number greater than $k/44$ and every six-list satisfies $22M>3k$, hence $\max E_i>k/44$.
+
+\lead{What the load does not imply.} For a fixed finite set $P$, let $B$ count the distinct points in $P$ of degree at least four on this list. Put $W=\sum_{x\notin P}d_x(d_x-3)_+$. Each point contributes at most $18$, so when $5M>k$,
+\[
+   k<5(18B+W).
+\]
+Thus $W\le k/10$ would force $B>k/180$. This additional condition has not been established for the live points of an arbitrary earlier list. Nor does (18) produce an admissible list among the replies.
+
+\nxt{11\quad Extracting a subfamily with large pair intersections}
+Take $S\subseteq D$ with $s=|S|\le T$, put $u=k-s$, and suppose $9u\le5T$. Split the replies to $S$ into two classes according as $2|D\cap F|\le u$ or $2|D\cap F|\ge u$, permitting ties in both. If both classes had transversals of size at most $\floor{(T-s)/2}$, their union with $S$ would hit $\HH$ in at most $T$ points. Thus some class $\KK$ satisfies $\tau(\KK)>\floor{(T-s)/2}$.
+
+For $F,G\in\KK$ let $r=|D\cap F|$, $r'=|D\cap G|$, $h=|D\cap F\cap G|$, $w=r+r'-h$ and $x=|F\cap G|$. Here we use actual cardinalities. We have
+\[
+ w\le u,\qquad w-\min(r,r')/2\le3u/4.
+\]
+In the lower class use $w\le r+r'$ and $r,r'\le u/2$. In the upper class use $w\le u$ and $r,r'\ge u/2$. Apply (11) with $g=125T$. In the first branch $r,r'\le u\le5T/9$ forces $9x>5T$. In the second, $x$ cannot be the least contact because then $x+2w>5T/3$ while $x+2w\le3u$. Thus $x+w-\min(r,r')/2>5T/6$. We obtain
+\[
+ 9x>5T\qquad\text{or}\qquad 12x+9u>10T.
+\]
+If $27u\le10T$, both imply $9x>5T$. This applies to Section 2, where $u=\floor{k/4}$, and $\tau(\KK)>\floor{j/2}=\floor{\lambda/8}$. For every position of every six-list in $\KK$,
+\[
+ 5\bigl(\floor{5T/9}+1\bigr)\le
+ \sum_{l\ne i}|R_i\cap R_l|=\sum_{x\in R_i}(d_x-1)\le2k+E_i.
+\]
+This completes the proof of Theorem 1. Under a degree cap of four, summing gives $25T<18k+6q_R$, hence $q_R>k/8$. This is a restriction on such a list, without any conclusion that it attains the global minimum.
+
+\lead{A larger class when no earlier veto is prescribed.} Taking $s=k-\floor{10T/27}$ gives $\tau(\KK)>(37T-27k)/54$, with the same contacts. Indeed $T-s>(37T-27k)/27-1$ and $\tau(\KK)\ge (T-s+1)/2$. At $s=\ceil{7k/10}$ we instead have $\tau(\KK)>k/40$, $x>2k/5$ and $E_i>0$ at every position. The class in either variation need not be the one selected in Theorem 1.
+
+\nxt{12\quad A bound on the union of two prescribed rows}
+A second choice of replies gives a lower bound linear in $k$ for every pair of replies on a prescribed support, including at $\lambda=0$.
+
+\lead{Theorem 4.} Let $A,B\in\HH$, $P=A\cap B$, $p=|P|\le d$, $U=A\cup B$ and $0\le9r\le7T-5k$, with $r$ integral. There is a row $D$ and a set $Z\subseteq D$ of size $T-r$ such that \emph{every} two replies $F,G$ to $Z$ satisfy
+\[
+  \boxed{\quad 3\,|F\cap G\cap U|>2T-k.\quad} \tag{19}
+\]
+The family of replies has transversal number greater than $r$ and contains a class $\KK$ of transversal number greater than $r/2$ with $9|F\cap G|>5T$ for every $F,G\in\KK$. With $r=\floor{(7T-5k)/9}$, the two transversal numbers exceed $k/36$ and $k/72$, respectively, while (19) gives $|F\cap G\cap U|>k/6$. The veto and the class here may differ from those in Theorem 1.
+
+\lead{When a row meets little of $U$.} Suppose a row $D$ avoids $P$ and $|D\cap U|\le T-r$. Enlarge $D\cap U$ arbitrarily to a $(T-r)$-set $Z$ inside $D$. For two replies $F,G$ let $E$ consist of the points $y\in F\cap G\cap U$ that can pair with some $x\in Z$ to cover $A,B$. Put $e=|E|$.
+
+Order a covering pair of $A,B,D,F,G$ as $(x,y)$ with $x\in D$. If $x\in Z$, then $y$ belongs to both replies and must lie in $U$, since $D$ misses $P$. Hence $y\in E$. If $x\notin Z$, then $x$ misses $U$ and $y\in P$. As $d+r+p\le T$, take a sixth row avoiding $(D\sm Z)\cup P$. Adding any seventh row proves that $Z\cup E$ is a transversal. Thus $|Z|+e>T$.
+
+For $e\le T$ choose $S\subseteq Z$ with $|S|=T-e$. A reply to $S\cup E$ excludes the possibility $x\in S$. By adding an arbitrary seventh row we see that $(D\sm S)\cup P\cup E$ is a transversal. Counting gives
+\[
+    2e+k+p>2T+|P\cap E| . \tag{20}
+\]
+The inequality is immediate for $e>T$. If $|D\cap A|+e\le T$ we may include $D\cap A$ in $S$. We can then replace $E$ in the second transversal by $E\cap A$, as $x$ misses $A$. There is an analogous choice for $B$. If both are possible, adding the two bounds gives
+\[
+   3e+2k+2p>4T+|P\cap E|. \tag{21}
+\]
+
+\nxt{13\quad Getting the same bound in all cases}
+Write $u=\floor{(2T-k)/3}$. If $p\le u$, (20) gives $e>u$. If $p>u$ and both $|D\cap A|,|D\cap B|\le T-u$, then $e\le u$ would allow (21). But $p\le k-T$ implies $4T-2k-2p\ge6T-4k\ge2T-k$. Thus again $e>u$.
+
+\lead{Choosing the row.} Fix a $(T-r)$-set $Z_0\subseteq A$ containing $P$. This is possible since $p\le d$ and $d+r+p\le T$. For any reply $D$ to $Z_0$, $|D\cap A|\le d+r\le T-u$. The preceding argument works if some such $D$ satisfies
+\[
+ |D\cap U|\le T-r\qquad\text{and}\qquad
+ \bigl(p\le u\ \text{or}\ |D\cap B|\le T-u\bigr).
+\] Otherwise use $Z=Z_0$ and $A$ as the row containing it. Every reply to $Z$ then has at least $T-r+1$ points of $U$ or, when $p>u$, at least $T-u+1$ points of $B$.
+
+Two replies of the first kind meet on $U$ in at least
+$3T-2k+p-3r+2$ points, by counting inside the common support $U\sm Z$ of size $2k-p-T+r$. This is greater than $u$ since $9r\le7T-5k$. Two of the second kind meet in at least $2T-k-2u+2>u$ points of $B$. In the mixed case the common support gives at least $3T-2k+p-2r-u+2>u$, using $p>u$. This proves (19). In the case of Section 12 the set $Z\cup E$ is always a transversal. In the mixed case we claim just the intersection bound. Finally $27(k+r)\le37T$ by the choice of $r$ and $3k\le4T$. Apply Section 11 to the row containing $Z$ to obtain the stated class.
+
+\lead{Two further choices.} For a pair of globally least overlap $p$, take $r=\floor{(3T-2k)/9}$. In the first case, either (21) applies or $e>p+r$, since both $D$-contacts are at least $p$ and sum to at most $T-r$. In the latter case (20) gives $3e>2T-k+r$. In the other branch, where \emph{every} row avoiding $P$ has more than $T-r$ points on $U$, the first count above applies. Thus a common veto guarantees
+\[
+  3|F\cap G\cap U|>\min(6T-4k,\,2T-k+r) .
+\]
+For an arbitrary pair with $p\le d$ one can instead ask for $2|F\cap G\cap U|>2T-k-p$ whenever $k+p+r\le2T$ and $6r\le4T-3k+3p+3$. Use (20) whenever possible and otherwise the count for two replies of the first kind. When all replies are of the first kind, the same support count gives $5T+2p-4k-5r+3$ for the triple intersection on $U$. When this is positive $Z\cup(F\cap G\cap U)$ meets all rows. We do not assume that positivity in general.
+
+\nxt{14\quad More than one class of live traces}
+The argument with a single cut admits a second form. Fix any four rows $K$, let $V$ be their points of degree at least three, and $M_2$ their doubles. Choose three finite sets $U_1,U_2,U_3$ such that each covering pair of doubles lies together in at least one $U_i$. One can group doubles according to the three splits of four indices into two complementary pairs. Let $Y'$ consist of all live points outside $V\cup U_1\cup U_2\cup U_3$. This set may be infinite if the four rows share a point.
+
+Let $\mathcal P_i$ be the family of traces $F\cap Y'$ of actual replies to $V\cup U_i$. For any three replies, one of each kind, $P_7$ gives a covering pair. If both endpoints had degree below three on $K$, they would be complementary doubles and the assigned reply would miss both. Hence some endpoint has degree at least three. All three replies miss it and must contain the other endpoint. This proves that every triple of traces, one per class, meets. In particular for replies $G,H$ to the last two requests,
+\[
+   (V\cup U_1)\ \cup\ (G\cap H\cap Y')
+\]
+is a transversal of $\HH$. This remains true if the first class is empty.
+
+When all classes are nonempty, write $p_i=\tau(\mathcal P_i)$. These numbers are finite since the intersection of two traces from the other classes hits the first. Cyclically,
+\begin{align*}
+ p_1&\ge\max\{1,T+1-|V\cup U_1|\},&
+ |B_2\cap B_3|&\ge p_1\quad(B_i\in\mathcal P_i),\\
+ |B_1|&\ge p_2+p_3-1,&
+ |R|&\ge p_1+p_2+p_3-2
+\end{align*}
+for every finite support $R$ of $\mathcal P_1$. The first bound follows by adjoining a transversal to the veto. For the third, choose a trace of $\mathcal P_2$ missing up to $p_2-1$ points of $B_1$ and apply the second bound with indices permuted. Finally ask $\mathcal P_1$ to miss up to $p_1-1$ points of $R$.
+
+\lead{What a single cut can test.} A cut for four rows contains either a whole row, the union of the three pairwise intersections of some triple, or a set of the form in Section 4 with one distinguished row. Indeed, if no row is contained, every triple intersection is contained. Otherwise one could pair a point in that intersection outside the cut with a point of the fourth row outside the cut. From each pair of opposite edges of $K_4$ at least one corresponding pair intersection is contained. Otherwise two points outside the cut could be paired. The eight choices give a triangle or a star. In the star case add the opposite triple intersection. Conversely all these sets are cuts. These are the twelve maximal intersecting families of omission masks on four indices, counted in [6, Proposition 1.2]. A triangle is the star with distinguished row $A$ and other rows $B,C,C$. Using one row four times gives the row itself. The reduction concerns one cut at a time.
+
+\linespread{1.00}\selectfont\setlength{\parskip}{2pt}
+\nxt{15\quad Verification and scope}
+\lead{Logical dependencies.} The upper bounds for unions from [1] and the positive-minimum gap in [2] enter only the last part of Section 6. The prescribed choice in Theorem 1 uses the strict balanced-half lemma in [2]. The degree-three conclusion of Theorem 3 uses none of the positive-minimum inequalities. Points live for four rows may cease to be live on six. Theorem 4 has most force on larger ground sets. On at most $2k$ points any replies to any such $Z$ satisfy $|F\cap G|\ge T-r$ and $|F\cap G\cap U|\ge T-r-p$, already sufficient by counting.
+
+\lead{Relation to previous work.} See [7, Section 6] for two vetoes after five rows. The product argument in (5) has a direct precursor in [5, equation (12)] for references with connected bipartite disjointness graph. Here the viable pairs need only be contained in the product. The neighbor set changes after the next reply. The residual intersection argument and the induced subgraph test are in [4]. In [8, Proposition 4] the endpoint sets are already updated after each reply, giving the $|W|+2|N|$ orientation of (5) in the applicable marked-row case. We claim no priority for those methods.
+
+\lead{Formal checks.} The package replays Lean 4.36.0 with pinned Mathlib from fresh sources. \texttt{Simultaneous.main} includes the quantifiers over prescribed sets and all permitted extensions. \texttt{Partners} proves (4)--(6), \texttt{FiveCost} proves (8), and \texttt{LiveGain} and \texttt{UniversalGain} give (9)--(10). The contact proof is in \texttt{Triangle}, \texttt{Contact}, \texttt{Cluster} and \texttt{Optimal}. \texttt{PairAll.main} proves the last choice in Theorem 4. The replay checks axiom reports, runs \texttt{leanchecker} and rejects seven modified proofs. Those negative checks do not establish sharpness.
+
+\lead{Credits.} Fernando Moreno Ruiz directed this research. OpenAI Codex and its native agents developed, reviewed and formalized the arguments and prepared the paper. The project requested GPT-6.3 Astra Persistent. The parallel work covered the incidence proof, the five-row estimates, both choices for distant pairs, and projections onto live points. Earlier work used Codex GPT-6.3 Astra. Claude Code agents using Opus 5.6 and 5.5 joined the earlier exploratory discussions of products and local configurations for [3]. No independent human review is claimed.
+
+\heading{References}
+{\small
+\refitem{1}{F. Moreno Ruiz, project lead. \href{https://github.com/f3rnandomoreno/erdos-644-transversal-bounds/tree/9ba0e4ca13d16beaf997c67ac5c176006c08f3a3/pressure}{Six positions and pressure on four rows}, Theorems 1--2.}
+\refitem{2}{F. Moreno Ruiz, project lead. \href{https://github.com/f3rnandomoreno/erdos-644-transversal-bounds/tree/41ab258edc1b966b13457acb209da6d913295aa7/spreading}{Four rows force a gap in the six-row minimum}, Lemma 3 and Theorem 2.}
+\refitem{3}{F. Moreno Ruiz, project lead. \href{https://github.com/f3rnandomoreno/erdos-644-transversal-bounds/blob/c8bf59e1206832edfeca934a0b121a0c8788502e/energy.tex}{Energy manuscript}, triangle lemma and four weak cross contacts.}
+\refitem{4}{Plasma AI, Erd\H os 644 research notes. \href{https://github.com/plasma-ai/erdos/blob/3a9c2e48d1d96fb54e1bc157b6ad85f916a11cf1/wiki/research/erdos_644/six_row_exchanges.md\#L319-L340}{Six-row exchanges}, after (9), and \href{https://github.com/plasma-ai/erdos/blob/3a9c2e48d1d96fb54e1bc157b6ad85f916a11cf1/wiki/research/erdos_644/structural_reductions.md\#L112-L135}{Structural reductions}, graph relaxation.}
+\refitem{5}{Plasma AI, \href{https://github.com/plasma-ai/erdos/blob/3a9c2e48d1d96fb54e1bc157b6ad85f916a11cf1/wiki/research/erdos_644/helly_and_chromatic_reduction.md\#L469-L500}{Helly and chromatic reduction}, equation (12).}
+\refitem{6}{A. E. Brouwer, C. F. Mills, W. H. Mills and A. Verbeek. \href{https://pure.tue.nl/ws/portalfiles/portal/3616706/712995865240929.pdf\#page=3}{Counting families of mutually intersecting sets}, \emph{Electron. J. Combin.} 20(2), P8 (2013), Section 1 and Proposition 1.2.}
+\refitem{7}{F. Moreno Ruiz, project lead. \href{https://github.com/f3rnandomoreno/erdos-644-transversal-bounds/tree/aa85a5a05c1003f61716f79df604576ce22fc5df/anchors}{Four-anchor obstruction}, Section 6.}
+\refitem{8}{F. Moreno Ruiz, project lead. \href{https://github.com/f3rnandomoreno/erdos-644-transversal-bounds/blob/c8bf59e1206832edfeca934a0b121a0c8788502e/selection/selection.md\#L182-L225}{Selecting and extending six edges}, Sections 6--7.}
+}
+\end{document}
