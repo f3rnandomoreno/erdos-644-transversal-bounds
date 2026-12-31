@@ -1,0 +1,175 @@
+\input{style}
+\newcommand{\shorttitle}{Confinement by three rows}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\newcommand{\exc}{\mathbin{\dot\cup}}
+\newcommand{\parttitle}[1]{\newpage\heading{#1}}
+\begin{document}
+\startpaper{Confinement by three rows in the seven-edge problem}{Suppose every seven or fewer rows in a $k$-uniform family have a two-point transversal, yet the family has no transversal of size at most $T$. A local upper bound on unions of four rows forces three rows to contain almost all of every row. We use this implication twice. It gives a lower bound for four-row unions through any prescribed row. An exchange that retains private points then sharpens the necessary condition on a positive six-row minimum. Both arguments are formalized in Lean~4.}
+
+\heading{1\quad Two necessary conditions}
+Here $k,T$ are integers. Write $P_7$ for the local hypothesis above. The two points may coincide. A \emph{row} belongs to a family $\HH$ of $k$-element sets on any ground set. A transversal meets every row and $\tau$ is its minimum size, taken as infinite if none is finite. A \emph{veto} of at most $T$ points has a disjoint row, called a \emph{reply}. Throughout,
+\[
+ P_7,\qquad \tau(\HH)>T,\qquad 3k+2\le4T\le4k,\qquad
+ d=k-T,\quad \lambda=4T-3k .
+\]
+Lists may repeat rows. Degrees count positions. A six-row list is admissible if every degree is at most four. Let $q$ be the least number of degree-four points over all admissible lists. The minimum exists [1]. For instance, take three rows of empty common intersection and repeat the three positions. Such rows exist by splitting a row in half and taking a reply to each half.
+
+\lead{Theorem 1.} For each $A\in\HH$ there are $B,C,D\in\HH$ with $A\cap B\cap C=\varnothing$ and $u=|A\cup B\cup C\cup D|$ satisfying
+\[
+ 83T+8<27u+15k\quad\text{or}\quad 47T+4<16u+7k .\tag{1}
+\]
+If $59T+20\le51k$, the first inequality always holds for these rows.
+
+\lead{Theorem 2.} If $q>0$ and $5T<4k$, then
+\[
+ 67T+13q+4<60k\quad\text{or}\quad 15T+4q<14k .\tag{2}
+\]
+In particular,
+\[
+ \boxed{\quad q>0,\quad 73T+16\le58k\quad\Longrightarrow\quad
+ 67T+13q+4<60k .\quad}\tag{3}
+\]
+For $T=\floor{(3/4+\varepsilon)k}$ and $0<\varepsilon<13/292$ fixed, this gives
+$q\le(3/4-(5+2/13)\varepsilon)k+O(1)$. The previous coefficient of $\varepsilon$ was $5$ [2]. Theorem~1 applies also at $q=0$. Smaller positive minima and the zero case remain open. No universal upper bound on $\tau$ is improved here.
+
+\parttitle{2\quad Empty triples and a local bound}
+We give the ingredients from [1,2] and the extra strictness needed below. Let $F,G,R$ have empty common intersection. Colour each point in their union by a row missing it, breaking ties arbitrarily. A covering pair of the three rows must have both points in the union, with distinct colours.
+
+\lead{Colouring [2--5].} The union has size at least $2T$. At equality no such colouring has all three class sizes even. Indeed, bisect the classes as evenly as possible. Within each class label its larger half (either half if tied) and the other half by the corresponding column.
+\[
+\begin{array}{c@{\qquad}ccc}
+\toprule
+\text{Class} &1&2&3\\ \midrule
+\text{Larger or tied half}&12&13&23\\
+\text{Other half}&34&24&14\\ \bottomrule
+\end{array}
+\]
+For each index take all points whose label contains it. For union size $n$ and $a$ odd classes these four sets have size at most $(n-a)/2+\min(a,2)$. This is at most $T$ when $n<2T$, or when $n=2T$ and $a=0$. Four replies would contradict $P_7$, since any two labels from distinct classes share an index.
+
+\lead{Strictness.} If two different rows have private points (points belonging to just that row), the union exceeds $2T$. At equality, a private point can move between the other two colours. The two available moves change the parities of two distinct pairs of classes. They generate every even parity pattern, so all three sizes could be made even. In particular, writing $x=|F\cap G|$,
+\[
+  2d<x<2T-k \quad\Longrightarrow\quad |F\cup G\cup R|>2T .\tag{4}
+\]
+At equality $R$ would have $2T-2k+x>0$ private points. Also $2T-k>x$ points would lie outside $R$, giving a private point of $F$ or $G$.
+
+\lead{Two inputs.} By [2, Theorem 1], each $A$ starts a quartet with an empty first triple and union size $u>3T-\ceil{k/2}$. We recall the construction next. We also use [1, Theorem 2]. For $q>0$, any quartet with fewer than $q$ common points has union size at most $4k-2T-q$. Consequently $10T+2q<9k$ [2, Theorem 2].
+
+\lead{Balanced split [2].} Let $c=\ceil{k/2}$. Choose a reply $B$ to $T$ points of $A$, and $J\subseteq B\sm A$ of size $T-c$. Split $A$ into parts of sizes $c,k-c$. Veto each part together with $J$, obtaining $U,V$. For odd $k$ use the spare point in the second veto on $U\sm A$. Then $A,U,V$ have empty intersection. At equality $|A\cup U\cup V|=2T$, the part outside $A$ has size $2T-k>c$. If $A$ has no private point, the two contacts fill their allowed halves and each of $U,V$ has a private point, impossible. Otherwise $U\sm A=V\sm A$, contradicting the spare point in odd rank. In even rank the common outside part, the two contacts of size $2d$ and the remaining private points of $A$ all have even size, also impossible. Thus adding $B$ gives the first input.
+
+\lead{Local hypothesis.} Fix $A$. Assume an integer $N$ bounds the union of every $A,F,G,D$ with $A\cap F\cap G=\varnothing$. Set
+\[
+ \rho=N-k-T,\quad h=2\rho-\lambda,\quad
+ s=2T-k-\rho,\quad \ell=T+s-k .
+\]
+The first input gives $h\ge1$. Useful identities are
+\[
+ 2s+h=k,\qquad s-2d=\rho-h,\qquad
+ \ell+h=d+\rho,\qquad 2T+\ell=N-h,\qquad N+s=3T .
+\]
+
+\parttitle{3\quad From four rows to three}
+For the construction suppose $2d+2\le s<2T-k$, $s\le T$, $0\le\ell\le T$ and $2(\ell+h)\le T+2$. Both applications verify these inequalities. Choose $B$ meeting $A$ in at most $d$ points, so both exclusive parts have size at least $T$.
+
+\lead{Outside a pair.} For every $U$ with $x=|A\cap U|\le s$ and every row $D$,
+\[
+ |D\sm(A\cup U)|\le \ell+h-1 .\tag{5}
+\]
+Otherwise take $\ell+h$ of these points and veto them together with $A\cap U$. This costs at most $s+\ell+h=T$. If $x\le s-2$, include also one point from each of $A\sm U$ and $U\sm A$. A reply makes an empty triple with $A,U$ and leaves two private points. If $x\ge s-1$, use (4). In either case the triple has more than $2T$ points. Adding $D$ gives more than $2T+\ell+h=N$.
+
+\lead{First veto.} Take $J\subseteq B\sm A$ of size $\ell$ and disjoint $s$-sets $P,Q$ in $A$. Choose replies $U,V$ to $(A\sm P)\cup J$ and $(A\sm Q)\cup J$. The cost is $k-s+\ell=T$. Their contacts with $A$ are disjoint, so
+\[
+ |A\cup U\cup V\cup J|\ge 2T+\ell=N-h .
+\]
+Each of $U,V$ misses at most $h-1$ further points of $B\sm A$ by (5). Thus $(B\sm A)\cap U\cap V$ contains at least $T-\ell-2(h-1)\ge\ell$ points.
+
+\lead{Second veto.} Choose an $\ell$-set $I$ in that common part. Let $W$ reply to $(A\sm P')\cup I$, where $P'$ is an $s$-set in $A\sm B$. Write
+\[
+ Y=A\cup B\cup W,\qquad e=N-|Y| .
+\]
+We have $A\cap B\cap W=\varnothing$, so $0\le e\le\rho$ and every row has at most $e$ points outside $Y$. Moreover, $Y$ contains $A\cup W$ and $I$ disjointly. Hence
+\[
+ s-\rho\le |A\cap W|\le s .\tag{6}
+\]
+Now $U\sm(A\cup W)$ already contains $I$. Inequality (5) leaves at most $h-1$ points of $U$ outside $Y$. The same holds for $V$. Since $J\subseteq B$,
+\[
+ N-h\le |A\cup U\cup V\cup J|\le |Y|+2(h-1),
+ \qquad e\le3h-2 .\tag{7}
+\]
+The same $I$ works for both old replies. This is what allows us to charge both losses to the same $Y$.
+
+\lead{The pressure input [1].} Here is a derivation for reference. Write $a_+=\max(a,0)$. On any quartet let $S\subseteq H\subseteq L$ be the levels of degree at least four, three and two. Then $u+|S|+|H|+|L|=4k$. Suppose $|S|<q$ and $|S|+|H|+|L|<2T+q$. Veto the levels up to budget $T$ in that order. The reply $F$ misses $S$, since $q\le T$ by [1]. Now the counts of degrees at least four and at least three are
+\[
+ j=|S|+|F\cap H|,\qquad z=|H|+|F\cap L|-|F\cap H| .
+\]
+We have $j\le |S|+(|H|-T)_+<q$ and $j+z\le|S|+|H|+(|L|-T)_+<T+q$, using $|H|\le|L|$. Veto the $j$ quadruples, then as many triples as fit. The sixth row gives an admissible list with at most $j+(z-T)_+<q$ quadruples, a contradiction.
+
+\parttitle{4\quad Proof of Theorem 1}
+Take $N$ to be the maximum in the local hypothesis. It exists since the possible union sizes are integers bounded by $4k$. If both alternatives of (1) fail at $N$, substitution gives
+\[
+ \rho+8\ge14h,\qquad d+4\ge8h .\tag{8}
+\]
+These imply the assumptions on the previous page. For instance $s=2d+\rho-h$, $T=3d+2\rho-h$ and $\ell=d+\rho-h$. Use $Y,A,W,e$ from (6)--(7).
+
+\lead{Forcing a contact.} Put $r=s-e$. The two sets $A\sm W$ and $W\sm A$ each contain an $r$-set. Keep one such block in each, and veto the rest of $A\cup W$. This costs $2k-|A\cap W|-2r\le T$, since $|A\cap W|\ge2d-h$ and $d\ge 2h+2e$ by (7)--(8). Complete the veto to $T$ points of $Y$ outside the two blocks. There is room because $2r\le k$ and $|Y|\ge k+T$.
+
+A reply $G$ misses at most $\rho$ of the two blocks together. Indeed the union of the veto, the blocks and $G$ has size at most $N$ by the local hypothesis for $A,B,W,G$. Thus for one $F\in\{A,W\}$ we have
+\[
+ r-\rho/2 \le x=|F\cap G|\le r .
+\]
+In particular $x\ge2d+e$, since $2r-\rho-4d-2e=\rho-2h-4e\ge0$. Also $x>2d$ even when $e=0$, since $\rho>2h$ by (8). Finally $x<2T-k$.
+
+\lead{Excluding that contact.} Veto $F\cap G$ and up to $T-x$ points of $Y\sm(F\cup G)$, taking as many as possible. A reply $R$ gives an empty triple, so (4) makes its union larger than $2T$. If the whole difference was vetoed, the union has at most $2k-x+e\le2T$ points. Otherwise the $T-x$ extra veto points are disjoint from the triple and lie in $Y$. As $F\subseteq Y$ and both $G,R$ have at most $e$ points outside $Y$, we obtain
+\[
+ |F\cup G\cup R|\le |Y|+2e-(T-x)=k+\rho+e+x\le 2T .
+\]
+This contradiction proves (1). Comparing the two thresholds gives the stated range for its first branch. Applying the four-row bound of [1] to the empty triple also gives, for $q>0$,
+\[
+ 137T+27q+8<123k\quad\text{or}\quad79T+16q+4<71k .
+\]
+We next improve this consequence in the range nearest $3/4$.
+
+\parttitle{5\quad Proof of Theorem 2}
+Take $q>0$ and $5T<4k$. Put $N=4k-2T-q$. It satisfies the local hypothesis by [1]. If (2) fails, the parameters in Section 2 satisfy
+\[
+  \rho=3d-q,\quad h=9k-10T-2q\ge1,\quad
+  \rho+4\ge7h,\quad T+2\rho\le2s .\tag{9}
+\]
+Again the assumptions of Section 3 hold. This time $s=5T-4k+q<q$. Thus any quartet containing a pair of intersection at most $s$ has union at most $N$, whether or not its first three rows have empty intersection.
+
+\lead{Balanced first veto.} Let $c=\ceil{k/2}$ and take $J\subseteq B\sm A$ of size $T-c\ge\ell$. Use the balanced split from [2, Lemma 3 and proof of Theorem 1]. The replies $U,V$ miss $J$ and have disjoint contacts on $A$, with
+$|A\cup U\cup V|\ge 2T+1$. In odd rank the shorter half leaves room to veto one point of $U\sm A$ in the second reply.
+
+As $|U\cup V|\le N-|J|$, at least $2k-N+|J|$ points lie in $U\cap V$, all outside $A$. At most $\rho$ lie outside $A\cup B$, since $|A\cup B|\ge k+T$. This leaves at least $d+|J|-2\rho\ge\ell$ points in $B\sm A$ by (9). Use the same second veto as in Section 3. Inequality (5) now applies to $A,W$, with $U,V$ as the additional rows. Hence
+\[
+ 2T+1+|J|\le |Y|+2(h-1),\qquad 2e+5\le5h .\tag{10}
+\]
+
+\lead{Preserving private points.} In the construction on page 4 take blocks of size $s$ in $A\sm W$ and $W\sm A$. Require them to include all points private to $A$ and $W$, respectively, in $A,B,W$. For $W$ there are at most $\rho$ such points. For $A$ there are at most $T+\rho-|A\cap W|\le T+2\rho-s\le s$, using $A\cap W\subseteq W\sm B$. Thus the blocks fit.
+
+The first cost is at most $T$ since $|A\cap W|\ge2d-h$ and $d\ge2h$ by (9). Complete the veto inside $Y$ as before. A reply $G$ gives one $F\in\{A,W\}$ with $s-\rho/2\le x=|F\cap G|\le s$. By (9)--(10), $x\ge2d+e$ and $2d<x<2T-k$. Apply the final veto of page 4. If every point of $Y\sm(F\cup G)$ is vetoed the earlier contradiction applies. Otherwise let $X$ be the union of the two rows of $A,B,W$ other than $F$, and put $Z=X\cup G\cup R$. If $F=A$, the pair $W,G$ meets in at most $s$ points. If $F=W$, use $A,G$. In both cases $|Z|\le N$. Every point of $Y\sm Z$ is private to $F$ and missed by $G$. Its block therefore loses at most $s-x$ points. The empty triple and the $T-x$ extra veto points lie disjointly in $Y\cup Z$, giving
+\[
+ 2T+1+T-x\le |Y\cup Z|\le N+s-x=3T-x .
+\]
+This proves (2). The thresholds cross at $73T+16=58k$, giving (3).
+
+\parttitle{6\quad Scope, verification and attribution}
+\lead{What changes.} The earlier spreading theorem [2] keeps any prescribed pair meeting in at most $\ceil{k/2}$ points. Theorem~1 here keeps a prescribed first row and sharpens the real-valued threshold in its stated range. Theorem 2 uses the pressure estimate [1] on quartets obtained by exchanging one of three rows for two replies. Its stronger slope comes from protecting the points that would disappear in this exchange.
+
+For a numerical comparison, take $k=13\,000$ and $T=9\,880$. The old strict inequality $10T+2q<9k$ permits positive integers through $9\,099$. Inequality (3) permits them only through $9\,079$. These are scalar tests of the two conclusions. We assert no family with these parameters.
+
+\lead{Antecedents.} The three-colour construction and related distance arguments occur in [3--5]. In particular the pair bound and centred dump in [3] already exploit two exclusive blocks on a specified ground set. Here the three-row set $Y$ is constructed inside an arbitrary family. Rows may have exterior points. Nothing requires projected rows to inherit $P_7$. Almost-core and adaptive arguments in [4,6] motivated checking this distinction.
+
+\lead{Verification.} In the accompanying repository, \texttt{StrictTriple} proves (4), \texttt{Confinement} constructs the two vetoes, and \texttt{PairGap} and \texttt{Extension} prove the first conclusion. \texttt{Balanced}, \texttt{Strong} and \texttt{Slope} give the second. \texttt{Reader} restates the two main ranges using only elementary hypotheses about finite sets. The replay compiles the source of [1,2], checks the axiom reports, runs \texttt{leanchecker} on all eight new modules and rejects four perturbed proofs. The scalar checks are supplementary.
+
+\lead{Credits.} Fernando Moreno Ruiz directed this project. OpenAI Codex and its native agents developed, reviewed and formalized these arguments and prepared this article. The project requested GPT-6.3 Astra Persistent. The agent working on the positive minimum proposed the shared second veto and the private-point exchange. A second agent developed the strict colouring lemma. Earlier work used Codex GPT-6.3 Astra and Claude Opus 5.5, the latter including the almost-core work. No independent human verification or claim of priority is made.
+
+\heading{References}
+{\small
+\refitem{1}{F. Moreno Ruiz, project lead. \href{https://github.com/f3rnandomoreno/erdos-644-transversal-bounds/tree/9ba0e4ca13d16beaf997c67ac5c176006c08f3a3/pressure}{Six positions and pressure on four rows}, Theorems 1--2.}
+\refitem{2}{F. Moreno Ruiz, project lead. \href{https://github.com/f3rnandomoreno/erdos-644-transversal-bounds/tree/41ab258edc1b966b13457acb209da6d913295aa7/spreading}{Four rows force a gap in the six-row minimum}, Sections 2--3.}
+\refitem{3}{The erdos644 project, cited as A. Srivastava in [4]. \href{https://github.com/cartiyoungercousin/erdos644/blob/17918477a813cf1ef76d862fb677d8a5fee18fc8/reports/PAPER.tex}{Transversals of uniform families with property $(7,2)$}, Lemma P1, pair bound and centred dump.}
+\refitem{4}{OpenAI Codex, project directed by L. L\'opez Sanz. \href{https://github.com/llopez-s/erdos-644-adaptive/blob/7d6fbd8122009cc50d1ac05be72ea4edf771a2f8/cores/paper.tex}{Three initial edges and an almost-core bound}, Lemma 2, \href{https://github.com/llopez-s/erdos-644-adaptive/blob/7d6fbd8122009cc50d1ac05be72ea4edf771a2f8/projection/paper.tex}{Projected traces and prescribed intersections}, Section 4, and \href{https://github.com/llopez-s/erdos-644-adaptive/blob/7d6fbd8122009cc50d1ac05be72ea4edf771a2f8/reallocation/paper.tex}{Reallocating queries in a transversal bound}.}
+\refitem{5}{Plasma AI, Erd\H os 644 research notes. \href{https://github.com/plasma-ai/erdos/blob/3a9c2e48d1d96fb54e1bc157b6ad85f916a11cf1/wiki/research/erdos_644/forbidden_distances.md}{Forbidden distances} and \href{https://github.com/plasma-ai/erdos/blob/3a9c2e48d1d96fb54e1bc157b6ad85f916a11cf1/wiki/research/erdos_644/six_row_exchanges.md}{Six-row exchanges}.}
+\refitem{6}{F. Moreno Ruiz, project lead. \href{https://github.com/f3rnandomoreno/erdos-644-transversal-bounds/tree/c8bf59e1206832edfeca934a0b121a0c8788502e/cores}{Anchored almost-cores and fractional covers under $P_7$}.}
+}
+\end{document}
