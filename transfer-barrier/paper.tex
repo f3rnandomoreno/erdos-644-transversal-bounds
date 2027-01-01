@@ -1,0 +1,147 @@
+\input{style}
+\newcommand{\shorttitle}{Support transfer and joint costs}
+\newcommand{\K}{\mathcal K}
+\newcommand{\page}[1]{\newpage\heading{#1}}
+\newcommand{\wt}{\omega}
+\begin{document}
+\startpaper{Support transfer and a lower bound on joint costs}{A six-query argument transfers information from a resistant subfamily to every row of the original family. It forces points outside arbitrary sets, bounds fractional cover costs after deletions and imposes a positive asymptotic lower bound on the normalized comparison cost in [5] at the three-quarter threshold. The universal bound in Erd\H os 644(i) remains open.}
+
+\heading{1. The comparison problem}
+Let $\HH$ consist of $k$-subsets of a finite ground set $V$, with $k>0$. Assume that any at most seven rows can be hit by two points ($P_7$). A family \emph{resists through} $t$ if every set of at most $t$ points misses some row. Assume $\HH$ resists through the integer $T$, with $3k\le4T$ and $T\le k$.
+
+A list of six rows is admissible if each point occurs in at most four positions. Write $D_R,Q_R$ for the sets of points of degrees exactly three and four in a list $R$. Rows and lists may repeat. For nonnegative rational weights $\wt$ write $\wt(E)=\sum_{x\in E}\wt(x)$. Suppose $\wt(E)\ge1$ for every row and $\wt(V)\le2+\delta$, where $\delta\ge0$.
+
+Choose $Z$ consisting of $z=T-\ceil{k/2}$ heaviest points. Let $S$ be any admissible list avoiding $Z$ and put $U=\{x\in Q_S:\wt(x)>0\}$. For any six admissible lists $R_i$ of $\HH$, put
+\[
+ C=\left|U\cap\bigcap_{i=1}^6 D_{R_i}\right|,\quad
+ P=\sum_{i=1}^6\bigl(|Q_{R_i}|+|U\cap Q_{R_i}|\bigr),\quad L=C+P.
+\]
+\lead{Theorem 1.} For every such choice,
+\[
+ \boxed{\quad 3k\le1432L+4608k\delta+576.\quad} \tag{1}
+\]
+Along any sequence satisfying these assumptions with $k\to\infty$ and $\delta=o(1)$, we have $\liminf L/k\ge3/1432$. This is a conditional obstruction to making both costs small. It asserts no existence of a sequence violating the conjecture.
+
+\page{2. Six queries on an arbitrary set}
+Here we need only $P_7$ and a subfamily $\K\subseteq\HH$ resisting through $t$. Let $Y\subseteq V$, $N=|Y|$ and $w=\max_{F\in\K}|F\sm Y|$.
+
+\lead{Lemma 2.} Every $A\in\HH$, including rows outside $\K$, satisfies
+\[
+ 6t\le 2N+|A\cap Y|+12w+7. \tag{2}
+\]
+For any admissible list $R$ of $\HH$ and $q=|Q_R|$,
+\[
+ 36t\le15N+q+72w+42. \tag{3}
+\]
+
+\lead{Proof.} Put $a=|A\cap Y|$. Split $A\cap Y$ as evenly as possible among the four vertices of a complete graph, and $Y\sm A$ among its three perfect matchings. We use the star and matching construction of [2,4]. Each edge requests a row of $\K$ avoiding the parts at its endpoints and the part of its matching. It also avoids the exterior sets $F\sm Y$ of the earlier replies indicated below.
+\begin{center}
+\begin{tabular}{@{}lcccccc@{}}\toprule
+Edge & $01$ & $02$ & $03$ & $23$ & $13$ & $12$\\
+\midrule
+Earlier replies & none & $01$ & $01,02$ & $01,02$ & $02,03$ & $03,01$\\
+\bottomrule\end{tabular}
+\end{center}
+If $2\ceil{a/4}+\ceil{(N-a)/3}+2w\le t$, all queries succeed. Opposite edges have disjoint exteriors. Each star has empty common exterior, since it contains two replies with disjoint exteriors. The three initial replies have pairwise disjoint exteriors.
+
+Take a hitting pair for $A$ and the six replies. If a point lies in $A\cap Y$, it misses the three replies of its star. No point of $Y$ hits all three, since every vertex and every matching occurs there. Neither can an exterior point. Otherwise a point hitting $A$ is exterior. A second point in $Y\sm A$ misses its matching, whose two replies have disjoint exteriors. Two exterior points cannot hit the initial three replies. This contradicts $P_7$.
+
+Thus the integer query bound is at least $t+1$. Multiplying by six and rounding up incurs at most $9+4$ units of slack, giving (2). Sum (2) over $R$. The incidences in $Y$ total at most $3N+q$, proving (3). \hfill$\square$
+
+\page{3. Two consequences independent of joint costs}
+\lead{Avoiding a prescribed set.} Let $X$ have size at most $r\le T$. The family $\HH_X$ of rows avoiding $X$ resists through $t=T-r$, by adjoining $X$ to each query. For every $Y$ and every admissible $R$ in the original family, some $F\in\HH_X$ satisfies
+\[
+ 72|F\sm Y|\ge36(T-r)-15|Y|-q-42. \tag{4}
+\]
+In particular, if $T/k\to3/4$, $|Y|/k\to7/4$, $q=o(k)$ and $r=o(k)$, one can require at least $(1/96-o(1))k$ exterior points. The finite inequality applies also to positive linear $q$.
+
+This can be iterated against adaptive choices of $X$. Fix $r,R$, put $B=(36(T-r)-q-42)/15$, and adjoin the reply to $Y$ at each step. The positive part of $B-|Y|$ falls by a factor at most $19/24$ at each step, by (4). This gives a lower bound on growth. A conflicting upper bound for general families is missing.
+
+\lead{Theorem 3.} Suppose $\K\subseteq\HH$ resists through $1\le t\le k$. If it has a nonnegative fractional cover of total weight $1+u\le2$, then for every original admissible list $R$,
+\[
+ \boxed{72t\le (87k-21t+q+42)u.} \tag{5}
+\]
+This permits a different cover on every residual family. In the regime $t/k\to3/4$, $q=o(k)$, every fractional cover costs at least $1+72/95-o(1)$, including covers of cost above two.
+
+\lead{Proof.} Write $\nu$ for this cover. Take the $t$ heaviest points $J$, let $\lambda$ be their minimum weight and choose $G\in\K$ disjoint from $J$. Set $Y=G\cup J$. Then $1\le k\lambda$ and $t\lambda\le u$. For any $F\in\K$, the mass in $J$ is at most $\nu(J)-(t-|F\cap J|)\lambda$, that in $G$ is at most $|F\cap G|\lambda$, and the remaining mass is at most $1+u-\nu(J)-\nu(G)$. Hence
+\[
+ w\lambda\le(k-t)\lambda+u-1,\qquad wu+t\le ku.
+\]
+The second inequality follows by multiplying the first by $u\ge0$ and using $(1-u)t\lambda\le(1-u)u$ as in [4]. Multiply (3) with $N=k+t$ by $u$ and substitute $wu\le ku-t$ to obtain (5). \hfill$\square$
+
+\page{4. The weight of a deleted set}
+We return to the hypotheses of Theorem 1. The argument uses a deliberately relaxed version of (3). This keeps the final obstruction linear in all parameters.
+
+\lead{Lemma 4.} For any $B\subseteq V$ of size $b$ with $2b+k\le2T$, and any original admissible list $R$ with $q=|Q_R|$,
+\[
+ 576k\wt(B)\le141k+660b+576k\delta+4q+288. \tag{6}
+\]
+
+\lead{Proof.} Restrict the cover to $V\sm B$ and put $u=\wt(V\sm B)-1$. If $u>1$, then $\wt(B)\le\delta$, which suffices. Otherwise apply the frame of Section 3 to $\K=\HH_B$ at $t=T-b\ge k/2$. We have $t\le ku$, so $u\ge1/2$ and $w\le2(ku-t)$. By (3),
+\[
+ 21t\le15k+q+72w+72,\qquad
+ 165t\le15k+q+144ku+72.
+\]
+Use $t\ge3k/4-b$ and $u\le1+\delta-\wt(B)$, then multiply by four. This proves (6). \hfill$\square$
+
+\lead{Existence and charge.} The residual family $\HH_Z$ resists through $\ceil{k/2}$. Take any row there and split it in halves differing in size by at most one. Choose a residual row avoiding each half. The three rows have empty common intersection. Doubling each gives an admissible list. Such a list can also be used for the original comparisons.
+
+Set $m=\wt(Z)$ and let $\mu$ be the largest weight outside $Z$. A row avoiding $Z$ shows $k\mu\ge1$. Every point of $Z$ weighs at least $\mu$. Counting the six row weights in $S$ gives the charge from [5],
+\[
+ 6\le3\wt(V\sm Z)+\wt(U),\qquad 3m\le\wt(U)+3\delta. \tag{7}
+\]
+The rest of the proof works for any $U\subseteq V\sm Z$ satisfying the second inequality. We do not require a minimum choice of $S$ or of any comparison list.
+
+\page{5. Six comparisons, one deletion}
+For a comparison $R_i$ write $D_i=D_{R_i}$, $Q_i=Q_{R_i}$ and let $d_i(x)$ be the degree of $x$. Choose $j$ maximizing $\wt(Q_j)$, and put $B=Q_j$, $a=\wt(B)$ and $b=|B|$. Clearly $b\le L$.
+
+\lead{Proof of Theorem 1.} The sum of the six row weights in comparison $i$ is at least six. Subtracting the baseline $3\wt(V)$ yields
+\[
+ \sum_{d_i(x)\le2}(3-d_i(x))\wt(x)\le\wt(Q_i)+3\delta.
+\]
+Consequently $\wt(U\sm D_i)\le a+3\delta+\mu|U\cap Q_i|$. The part of $U$ missed by none of the six triple sets weighs at most $\mu C$. Add the six losses, use (7), and enlarge the charge to $L$ to get
+\[
+ 3m\le\mu L+6a+21\delta.
+\]
+The excess over $\mu$ on $B$ is at most the entire excess on $Z$, so $a\le m-\mu z+\mu b$. Substitution gives
+\[
+ 3\mu z\le \mu L+3\mu b+3a+21\delta,\qquad
+ 3z\le4L+3ka+21k\delta. \tag{8}
+\]
+If $2b+k>2T$, then $b>k/4$, proving (1). Otherwise use (6) with $R=R_j$ and $q=b$. Since $k\le4z+2$, multiplication of (8) by $192$ gives
+\begin{align*}
+ 144k-288&\le576z\le768L+576ka+4032k\delta\\
+ &\le768L+141k+664b+4608k\delta+288.
+\end{align*}
+Now use $b\le L$ and subtract $141k$ to obtain (1). \hfill$\square$
+
+\lead{Logical scope.} The previous estimate [5] has the term $L/6+4k\delta$ as an error in an upper bound for $T$. At the threshold, (1) prevents this error from being sublinear along any sequence satisfying the hypotheses. Deriving both small costs from a hypothetical fixed excess would itself give a contradiction. No such derivation is supplied here. The constants need not be sharp. No conclusion on question (ii) is claimed.
+
+\page{6. Verification and provenance}
+\lead{Formal statements.} The Lean proofs work with finite rows in a type with decidable equality. The weights are rational. In \texttt{Transfer}, the following declarations give the proof in dependency order.
+
+\begin{center}
+\begin{tabular}{@{}ll@{}}\toprule
+Declaration & Role\\\midrule
+\texttt{blocked}, \texttt{fan} & Seven rows and the six queries\\
+\texttt{support}, \texttt{arbitrary} & Equations (2) and (3)\\
+\texttt{residualCost} & Equation (5) with products expanded\\
+\texttt{transfer}, \texttt{leak} & Relaxed forms for $N=k+t$\\
+\texttt{frameCost}, \texttt{budget} & The linear bound (6)\\
+\texttt{heaviestQuad} & Selection of $j$ and inequality (8)\\
+\texttt{obstruction} & Equation (1) given the order and charge\\
+\bottomrule\end{tabular}
+\end{center}
+
+The prior declarations \texttt{ManyContacts.uniform} and \texttt{ContactWeights.chargedQuad} supply existence and charge. Equation (4), its iteration and the limiting statements are elementary consequences given in prose. The repository includes the pinned Lean environment and a source verifier. Negative tests check that altered proofs fail for the expected reasons. They do not establish optimality.
+
+\lead{Contributions.} Fernando Moreno Ruiz directed the investigation. OpenAI Codex developed the arguments, wrote the paper and Lean proofs, and ran the checks. Native GPT-6 Luna agents examined alternative routes and separately reviewed the obstruction and its constants. Claude Opus 5.5 assisted earlier work on anchors. No new Opus run, independent human verification or claim of absolute priority is implied.
+
+\heading{References}
+\small
+\refitem{1}{\href{https://www.erdosproblems.com/644}{Erd\H os Problems, problem 644}, question (i).}
+\refitem{2}{Plasma AI, \href{https://github.com/plasma-ai/erdos/blob/3a9c2e48d1d96fb54e1bc157b6ad85f916a11cf1/wiki/research/erdos_644/disjoint_reference_families.md\#L47-L90}{Disjoint reference families}, star and matching construction.}
+\refitem{3}{F. Moreno Ruiz, project lead, \href{https://github.com/f3rnandomoreno/erdos-644-transversal-bounds/tree/9ba0e4ca13d16beaf997c67ac5c176006c08f3a3/pressure}{Six positions and pressure on four rows}, admissible lists.}
+\refitem{4}{F. Moreno Ruiz, project lead, \href{https://github.com/f3rnandomoreno/erdos-644-transversal-bounds/tree/561a7ac0a2f26d42fd44610e3f90d0e263462d6b/centered-replies}{Centred replies in the seven-edge problem}, \texttt{StarBlock} and \texttt{WeightProfile}. See also \href{https://github.com/f3rnandomoreno/erdos-644-transversal-bounds/tree/32466fadc96c0b5ef243424e6c2aeb33c6bbbada/exterior-veto}{Exterior points after a veto} for earlier growth estimates.}
+\refitem{5}{F. Moreno Ruiz, project lead, \href{https://github.com/f3rnandomoreno/erdos-644-transversal-bounds/tree/464ea7f3af0c35f31bcd7b0d59d20a9321c1153e/joint-contacts}{Joint contacts in six-row lists}, Theorem 1 and \texttt{MassSix}.}
+\end{document}
