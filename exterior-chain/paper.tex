@@ -1,0 +1,97 @@
+\input{style}
+\newcommand{\shorttitle}{Successive vetoes at the threshold}
+\newcommand{\page}[1]{\newpage\heading{#1}}
+\newcommand{\K}{\mathcal K}
+\begin{document}
+\startpaper{Successive vetoes at the three-quarter threshold}{A six-row list in the original family can force a common exterior point after three adaptive vetoes. The budgets can remain linear at the three-quarter threshold when the list has few degree-four points. The argument applies to nonuniform families and arbitrary finite supports. This is a necessary condition for Erd\H os 644(i).}
+
+\heading{1. A common point after three choices}
+Let $\HH$ be a family of finite sets, called rows. The ground set and the family may be infinite. Suppose any at most seven rows admit a two-point transversal ($P_7$). Assume $\HH$ resists through $T$, meaning that every veto of at most $T$ points has a disjoint row. All budgets and sizes are nonnegative integers.
+
+Fix a list $S$ of six rows in $\HH$ with each point occurring at most four times. Repetitions count. Let $q$ count the points occurring four times. We need no minimality of $q$. Fix any finite set $Y$ of size $N$.
+
+\lead{Definition.} A first row $F$ is good for $u$ if for every veto $I$ of size at most $u$ there exists a row $G$ avoiding $I$ such that for every subsequent veto $J$ of size at most $u$ there exists a row $R$ avoiding $J$ with
+\[
+                  (F\cap G\cap R)\sm Y\ne\varnothing .
+\]
+Each reply must avoid its own veto. The common point can depend on the entire history.
+
+\lead{Theorem 1.} Suppose every row has size at most $k$ and
+\begin{align}
+ k+3+2r+2u&\le2T,\qquad k+3+6u\le2T, \tag{1}\\
+ 159N+q+72k+180r+1008u+186&<468T. \tag{2}
+\end{align}
+Then the good first rows resist through $r$. In particular all three vetoes may be chosen adaptively at the same budget when $r=u$. There is no requirement that $Y$ contain a row.
+
+\page{2. The price of an unsuccessful veto}
+Fix an initial veto $Z$, and put $v=|Z|$, $z=|Z\sm Y|$. Let $\K$ consist of the rows missing $Z$. Only rows of $\K$ need have size at most $k$ for the next assertion. Assume (1) with $r=v$.
+
+\lead{Proposition 2.} If no row of $\K$ is good, then
+\[
+ \boxed{468T\le159N+q+72k+21v+159z+1008u+186.} \tag{3}
+\]
+An internal point of the veto costs $21$ in (3), while an external one costs $180$.
+
+\lead{Proof.} Put $Y'=Y\sm Z$. We have $v\le T$. The family $\K$ resists through $T-v$, since a veto of this size can be extended by $Z$. In particular $\K$ is nonempty. Let $w$ be the largest $|F\sm Y'|$ over $F\in\K$. This maximum exists by the rank bound.
+
+For $F\in\K$, write $a=|F\cap Y|$. The contact inequality [2, Part I, Section 4, \texttt{Escape.contact}] gives
+\[
+ 6T<2N+a+2z+14u+\gamma(a),
+\]
+where $\gamma(a)$ is $0$ for $4\mid a$, $2$ for $a\equiv2\bmod4$, and $3$ otherwise. Its two capacity hypotheses follow from $a\le k$ and (1). It applies because all replies to the same $Z$ fail the two subsequent choices. As $F$ misses $Z$, we have $F\sm Y'=F\sm Y$. Integrality therefore gives
+\[
+                      w+6T\le k+2N+2z+14u+2. \tag{4}
+\]
+Now apply the transfer inequality [3, Lemma 2, \texttt{Transfer.arbitrary}] to $\K$ with $Y'$ and the original list $S$. It gives
+\[
+            36(T-v)\le15(N-v+z)+q+72w+42. \tag{5}
+\]
+Indeed each of the six original rows $A$ satisfies $6(T-v)\le 2|Y'|+|A\cap Y'|+12w+7$, and their total incidence in $Y'$ is at most $3|Y'|+q$. The original rows can meet $Z$. Substituting (4) into (5) gives (3), since $72\cdot2+42=186$. \hfill$\square$
+
+For Theorem 1 take any $v\le r$. Then $21v+159z\le180r$, contradicting (2) if all first replies fail. \hfill$\square$
+
+\page{3. What remains at equality}
+\lead{Corollary 3.} Assume rank at most $k$, $N\le k+T+c$ and $k+3+6u\le2T$. Equal budgets $u$ are possible whenever
+\[
+            231k+q+159c+1188u+186<309T. \tag{6}
+\]
+This follows by substitution in Theorem 1. With $\lambda=4T-3k$ and $\rho=3(k-T)-q$, the same test reads
+\[
+                 159c+1188u+186<\rho+78\lambda .
+\]
+For $k$-uniform families and $3k\le4T\le4k$ one can take the minimizing list of [4], which has $\rho\ge0$. The test accepts any list for which (6) holds.
+
+\lead{A linear budget without strict excess.} If $T\ge3k/4$, $q=o(k)$, and $c=o(k)$, take $u=\floor{\eta k}$ for any fixed $0<\eta<1/1584$. For large $k$, (6) follows from
+\[
+       309T-231k\ge 3k/4,\qquad 1188\eta<3/4 .
+\]
+The capacity assumption also holds. This includes equality $T=3k/4$. More generally, if $\limsup q/k\le\beta<3/4$, the same proof works with $0<\eta<(3/4-\beta)/1188$. These are conditional statements. In particular no sequence with small $q$ at equality is asserted to exist.
+
+\lead{The gain in quantifiers.} For every good $F$, the eligible second rows $G$ resist through $u$ and each has at least $u+1$ points in $(F\cap G)\sm Y$. Otherwise the last veto could contain the entire intersection outside $Y$. Vetoing up to $u$ points of $F\sm Y$ at the second step shows that $|F\sm Y|\ge2u+1$. Large exterior width alone gives no such guarantee about subsequent choices. The earlier sufficient budgets proportional to $\lambda$ in [2, Part I, Section 6] vanish at equality. The extra input here is the degree count of a list that need not survive the first veto.
+
+\lead{Open step.} To derive a contradiction one still needs to prevent these choices for some $Y$ in the stated range or obtain a different global upper bound. The result leaves the universal coefficient $3/4$ open.
+
+\page{4. Checking the reduction}
+\lead{Proof dependencies.} The argument combines two earlier finite inequalities whose Lean statements are valid for arbitrary families of finite rows. In [2] only the contact lemma is used, with the actual size of the intersection in each application. In [3] the transfer argument uses the six original rows one at a time against the same residual family. No fractional cover or hypothesis on joint comparison costs enters the proof.
+
+\begin{center}
+\begin{tabular}{@{}ll@{}}\toprule
+\texttt{ExteriorChain} & Statement checked in Lean 4\\\midrule
+\texttt{residual} & Resistance through $T-v$ after the veto\\
+\texttt{bill} & Proposition 2, including the internal discount\\
+\texttt{chain} & Theorem 1 with three nested choices\\
+\texttt{equal} & Corollary 3 in the form (6)\\
+\bottomrule\end{tabular}
+\end{center}
+The asymptotic and cardinality consequences in Section 3 are given in prose. The accompanying verifier rebuilds the transitive imports from pinned sources in a fresh directory. It replays the local module with \texttt{leanchecker} and checks three deliberately strengthened statements against the existing proofs. Rejection of a changed proof does not show that its coefficient is optimal.
+
+\lead{Contributions.} Fernando Moreno Ruiz directed this research. OpenAI Codex derived the reduction, wrote the article and the Lean proofs, and ran the checks. Native GPT-6 Luna agents explored alternatives and separately reviewed the initial substitution. Codex then removed the internal veto points from the support in (5). Claude Opus 5.5 assisted earlier work on anchors. The star and matching construction underlying the cited results is due to Plasma AI [5]. No independent human verification or absolute priority is claimed.
+
+\heading{References}
+\small
+\refitem{1}{\href{https://www.erdosproblems.com/644}{Erd\H os Problems, problem 644}, question (i).}
+\refitem{2}{F. Moreno Ruiz, project lead, \href{https://github.com/f3rnandomoreno/erdos-644-transversal-bounds/tree/8388f4633e9332320af2eb980d559ea655cff3fe/successive-replies}{Successive replies and common live points}, Part I, Sections 4--6, \texttt{EscapeCut.lean}.}
+\refitem{3}{F. Moreno Ruiz, project lead, \href{https://github.com/f3rnandomoreno/erdos-644-transversal-bounds/tree/8388f4633e9332320af2eb980d559ea655cff3fe/transfer-barrier}{Support transfer and a lower bound on joint costs}, Section 2, \texttt{EscapeLaw.lean}.}
+\refitem{4}{F. Moreno Ruiz, project lead, \href{https://github.com/f3rnandomoreno/erdos-644-transversal-bounds/tree/9ba0e4ca13d16beaf997c67ac5c176006c08f3a3/pressure}{Six positions and pressure on four rows}, admissible minima.}
+\refitem{5}{Plasma AI, \href{https://github.com/plasma-ai/erdos/blob/3a9c2e48d1d96fb54e1bc157b6ad85f916a11cf1/wiki/research/erdos_644/disjoint_reference_families.md\#L47-L90}{Disjoint reference families}.}
+\end{document}

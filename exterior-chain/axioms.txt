@@ -1,0 +1,4 @@
+'ExteriorChain.residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExteriorChain.bill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExteriorChain.chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExteriorChain.equal' depends on axioms: [propext, Classical.choice, Quot.sound]
