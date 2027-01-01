@@ -1,0 +1,1036 @@
+\input{style}
+\newcommand{\shorttitle}{Successive replies}
+\newcommand{\nxt}[1]{\newpage\heading{#1}}
+\newcommand{\Ga}{\Gamma}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\MM}{\mathcal M}
+\newcommand{\NN}{\mathcal N}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\KK}{\mathcal K}
+\newcommand{\BB}{\mathcal B}
+\renewcommand{\labelitemi}{$\bullet$}
+\begin{document}
+\startpaper{Successive replies and common live points}{Suppose every seven rows of a $k$-uniform hypergraph admit a two-point transversal, while its transversal number exceeds $T>3k/4$. We ask how many points can be forbidden, after each preceding reply is known, while keeping a shared point on a prescribed side of a covering pair. We obtain a cost inequality with row-dependent divisions, sharp width thresholds for a separating family and one additional veto under which the surviving rows themselves supply later replies. At fixed positive excess we can choose logarithmically many distinct replies while preserving a common set of polynomial size. The universal three-quarter bound remains open.}
+
+\heading{How the choices fit together}
+\lead{Outside a set.} Parts I and II start with the six queries of the anchored method. Put $\lambda=4T-3k$. If a support of size at most $k+T$ contains a row, we can spend $r$ on the first veto and $b$ on the next two combined when
+\[
+                        2r+4b+\gamma(k)\le\lambda .
+\]
+The first reply works before the division $s+t=b$. In a separate family, almost the whole transversal number can persist on rows with many exterior points even though a two-point veto stops continuation. This family fails the seven-row hypothesis.
+
+\lead{On a covering pair.} Part III prescribes a set $S$ of $\ceil{3k/4}$ points in a row $D$ and keeps three replies disjoint from $S$. Part IV finds an additional set $X$ such that \emph{every} surviving first row has its continuations among the rows avoiding $S\cup X$. With a prescribed extra row $E$ the first reply can be chosen before the four reference rows. Each surviving point and its partner cover those four rows, $E$ and all the replies. Part V charges vetoes to disjoint sets of discarded points. The resulting single family of rows supports every depth with geometric loss.
+
+\lead{Scope.} We use lists, with repetitions. Section, theorem and formula numbers are local to each part. Earlier inputs are cited at their use. Parts IV and V describe the remaining cost. The proof guide and credits are in V.6.
+\newpage\renewcommand{\shorttitle}{I\quad Exterior points}
+\heading{I.1\quad Three successive choices}
+Let $\HH$ be a family of $k$-sets, called rows, on any ground set. Through Section 8 assume $k\ge1$ and $P_7$, meaning that every list of at most seven rows admits a covering pair of points. Rows and points can repeat. The transversal number $\tau$ is the least size of a set meeting all rows, with value $\infty$ if no such finite set exists. Let $T<\tau(\HH)$. A veto of at most $T$ points thus has a disjoint row, called a reply. By [3] we have $T\le k$. Put
+\[
+  \lambda=4T-3k,\qquad d=k-T,\qquad
+  \gamma(k)=\begin{cases}0&k\equiv0\pmod4,\\
+  2&k\equiv2\pmod4,\\3&k\text{ odd}.\end{cases}
+\]
+All budgets are nonnegative integers. For a finite set $Y$, possibly missing every row, write
+\begin{align*}
+ \RR_Y(F,G)&=\{R\in\HH:(F\cap G\cap R)\sm Y\ne\varnothing\},\\
+ \Ga_t(F)&=\{G\in\HH:\tau(\RR_Y(F,G))>t\},\\
+ \cD_{s,t}(Y)&=\{F\in\HH:\tau(\Ga_t(F))>s\}.
+\end{align*}
+We say the costs $(r,s,t)$ hold outside $Y$ when $\tau(\cD_{s,t}(Y))>r$. Each later veto may depend on all earlier choices.
+
+\lead{Theorem 1.} If $|Y|\le k+T+c$ and $Y$ contains a row, then
+\[
+ \boxed{\quad 2c+2r+4s+4t+\gamma(k)\le\lambda
+       \quad\Longrightarrow\quad \tau(\cD_{s,t}(Y))>r .\quad}       \tag{1}
+\]
+For $|Y|\le k+T$ without an anchor, the three equal costs $\floor{(\lambda-2)/13}$ hold whenever $2\le\lambda$ and $6\lambda\le k$.
+
+\nxt{I.2\quad What this asks of a counterexample}
+A row $G\in\Ga_t(F)$ shares at least $t+1$ exterior points with $F$. Otherwise these points meet every possible last reply. Similarly, if $F\in\cD_{s,t}(Y)$, then
+\[
+                         |F\sm Y|\ge s+t+1 .
+\]
+Indeed, if its exterior had size at most $s+t$, veto all but at most $t$ of those points when choosing $G$. In the same way, the union of the possible exterior points across the three choices has size at least $r+s+t+1$. Split a smaller set into three parts and veto them in turn.
+
+\lead{A local sufficient condition for the upper bound.} Fix an anchor in $Y$ with $|Y|\le k+T+c$. Suppose a set $Z$ of $r$ points has the following property. For each reply $F$ to $Z$ there are $s$ or fewer points $U_F$ such that
+\[
+   G\in\HH,\quad G\cap U_F=\varnothing
+       \quad\Longrightarrow\quad |(F\cap G)\sm Y|\le t .        \tag{2}
+\]
+Then $4T<3k+2c+2r+4s+4t+\gamma(k)$. This follows by using $U_F$ in the second choice. One can replace the last inequality in (2) by $\tau(\RR_Y(F,G))\le t$.
+
+For example, partition the rows into classes that each have a transversal of size at most $s$. If rows from different classes share at most $t$ exterior points, use the transversal of the class of $F$. This permits arbitrarily many classes. It makes no assumption that every row has few exterior points.
+
+\lead{Relation to the universal question.} For $T=\tau(\HH)-1$, finding such $Y,Z,U_F$ with $c,r,s,t=o(k)$ in a purported counterexample would suffice for the three-quarter bound. The proof below forces expensive continuations under $P_7$. It supplies no general method of finding the small transversals in (2).
+
+\lead{Multiplicity.} For a finite nonempty subfamily of $N$ rows, the sampling estimate of Plasma AI [10, (1)], used in [2, Section 2], gives
+\[
+         \tau\le \ceil{(35k)^{1/3}\log N}+1 .
+\]
+To see this, sample seven rows with replacement. Some point belongs to at least four positions. For incidence frequencies $p_x$ this gives $1\le35\sum_x p_x^4\le35k(\max_xp_x)^3$. Greedy deletion proves the estimate. Consequently each stage whose cost exceeds $u$ has more than $\exp((u-1)/(35k)^{1/3})$ options. This holds for each surviving history.
+
+\nxt{I.3\quad The six queries}
+We use the four stars of [1,2]. Partition a row $D$ into $D_0,D_1,D_2,D_3$ and $Y\sm D$ into $L_1,L_2,L_3$. Here $D\subseteq Y$. For each edge $ij$ of $K_4$ request a row missing $X_{ij}=D_i\cup D_j\cup L_h$, where $h$ is the matching in this table.
+\[
+ \begin{array}{c|c|c|c}
+ h&\text{edges}&\text{replies}&\text{reserve per edge}\\\midrule
+ 1&01,\ 23&B,\ C&r\\
+ 2&02,\ 13&P,\ Q&2s\\
+ 3&03,\ 12&R,\ S&2t
+ \end{array}
+\]
+Suppose the fixed sets $X_{ij}$ plus their reserves fit in $T$. For any six replies, $P_7$ gives a covering pair of the six rows and $D$. Order it as $(x,y)$ with $x\in D_i$. The point $x$ misses all three rows at star $i$. Their vetoes cover $Y$, so $y$ belongs to all three rows and lies outside $Y$.
+
+Call a triple \emph{live for these queries} if it occupies one of the stars in matching order in some such six replies, with a covering pair $(x,y)$ as above. The possible stars in order are
+\[
+                 BPR,\qquad BQS,\qquad CPS,\qquad CQR .
+\]
+Use this stricter condition in the definition of $\RR_Y(F,G)$, retaining the two later definitions.
+
+\lead{Lemma 2.} Either every reply to $X_{01}$ belongs to the resulting $\cD_{s,t}$, or every reply to $X_{23}$ does.
+
+\lead{Proof.} Otherwise choose failing replies $B,C$. Each has a set of at most $s$ points meeting its eligible second rows. Veto both sets when choosing each of $P,Q$. Consequently each of the four pairs $BP,BQ,CP,CQ$ has a set of at most $t$ points meeting all its live last rows. When choosing $R$, veto the sets for $BP,CQ$. When choosing $S$, veto those for $BQ,CP$. No star is live, a contradiction. \hfill$\square$
+
+The winning first query works before any extra veto is known. Add any $r$ points to that query. Its reply is eligible, proving the required three costs even for the live relation. The witnesses to liveness can depend on the complete triple. We do not obtain a single covering pair valid for all replies.
+
+\nxt{I.4\quad Capacities and an anchor outside the support}
+For a set of size $a$, use classes of sizes $n_i=\floor{(a+3-i)/4}$ for $0\le i\le3$. Let $b_h$ be the larger of the two sums of class sizes in matching $h$. Checking the four residues gives
+\[
+         2\sum_h b_h=3a+\gamma(a),\qquad 2b_h\le a+\gamma(a).
+\]
+If the reserves in matching order are $q_1,q_2,q_3$, one may use
+\[
+                    |L_h|\le T-b_h-q_h .
+\]
+This is possible when the right sides are nonnegative and their sum covers $|Y|-a$. In Section 3, $a=k$, $(q_1,q_2,q_3)=(r,2s,2t)$. The hypothesis in (1) ensures the sum condition, and $T\le k$ ensures the individual ones. This proves the anchored assertion.
+
+\lead{An arbitrary first veto.} Let $Z$ be any set of $v$ points and put $z=|Z\sm Y|$. Suppose every reply to $Z$ lies outside $\cD_{u,u}(Y)$. Take any such reply $A$ and set $a=|A\cap Y|$. Under the two capacity conditions
+\[
+        a+\gamma(a)+2v+2u\le2T,\qquad a+\gamma(a)+6u\le2T           \tag{3}
+\]
+we claim that
+\[
+             \boxed{\quad 6T < 2|Y|+a+2z+14u+\gamma(a) .\quad}      \tag{4}
+\]
+Thus failure of the three costs confines \emph{every} reply to the same veto. Only its exterior part occurs on the right.
+
+\lead{The extra three tests.} Use $Y'=Y\sm Z$ and partition $A\cap Y'$ into four classes of the indicated sizes. The remaining points of $Y'$ are divided among the three matchings. Take reserves $v+u,3u,3u$. Formula (3) gives individual capacities. If (4) fails then, since $|Y'|=|Y|-v+z$,
+\[
+                 2|Y'|+a+2v+14u+\gamma(a)\le6T .
+\]
+This is exactly the sum condition. Request $B,C$ with the extra veto $Z$. The three rows $A,B,C$ are all bad first rows. We shall eliminate common exterior points on the four stars and also on the triples $ABC,APQ,ARS$. These are the seven lines of a Fano plane. See [7, Section 2] for the earlier use of the seven-line test.
+\nxt{I.5\quad The cost of the seven lines}
+For a bad first row $F$ let $U_F$ meet $\Ga_u(F)$ at cost at most $u$. After $G$ misses $U_F$, let $V_{FG}$ meet $\RR_Y(F,G)$ at cost at most $u$. These are actual point sets. Add the following sets to the respective fixed queries, choosing the six replies in the displayed order.
+\[
+ \begin{array}{c|l@{\qquad}c|l}
+ B&Z,\ U_A&C&Z,\ V_{AB}\\
+ P&U_B,\ U_C,\ U_A&Q&U_B,\ U_C,\ V_{AP}\\
+ R&V_{BP},\ V_{CQ},\ U_A&S&V_{BQ},\ V_{CP},\ V_{AR}
+ \end{array}
+\]
+Every set is available when it is needed. Each of the seven triples now has no common point outside $Y$. Every triple contains at least one of $A,B,C$, so it also has no common point in $Z$. In particular no point outside $Y'$ occurs on an entire star. Inside $Y'$ this follows from the fixed vetoes.
+
+Suppose a pair covers the seven rows and order it as $(x,y)$ with $x\in A$. If $x\in Y'$ it misses a star. Otherwise the edges on which it occurs contain no opposite pair, by the three tests through $A$. Pairwise adjacent edges of $K_4$ containing no full star omit a vertex, since any three such edges form a triangle. Thus $x$ again misses a star. The point $y$ would have to meet that entire star, an impossibility. This proves (4).
+
+\lead{Confinement.} Write $w=|A\sm Y|$ and $C_0=c+z$ for $|Y|\le k+T+c$. By (4), every reply to the bad veto satisfying (3) obeys
+\[
+                        \lambda+w\le2C_0+14u+2.                  \tag{5}
+\]
+Consequently the costs $(r,u,u)$ hold without any anchor when $\lambda\ge2c+2r+14u+3$. Indeed a failing first veto would have size $v\le r$, conditions (3) follow from $T\le k$, and (5) contradicts $w\ge0$.
+
+\lead{A contact interpretation.} If a six-list of maximum degree three has union $Y$ of size $2k+e$, then (4) gives
+\[
+  2|A\cap Y|\ge k+3\lambda-4e-4z-28u-4 .
+\]
+This holds for all replies subject to (3) when the veto meets $\cD_{u,u}(Y)$. The extra hypothesis matters. Section 6 shows how to exclude such a veto at a smaller support.
+
+\nxt{I.6\quad Combining the two exterior bounds}
+Let $|Y|\le k+T+c$, $\lambda\ge2$ and $v=|Z|\le d$. Keep $z=|Z\sm Y|$ and $C_0=c+z$. The next tests involve a single prescribed $Z$.
+
+\lead{Theorem 3.} Some reply to $Z$ lies in $\cD_{u,u}(Y)$ under either of the following sets of assumptions.
+\begin{align*}
+  21C_0+126u+17 &\le11\lambda ,                                     \tag{6}\\
+  v+2C_0 &\le d,\qquad 4v+31C_0+9\lambda\le2k,\notag\\
+  9C_0+56u+8 &\le5\lambda .                                        \tag{7}
+\end{align*}
+In particular when $c=z=0$, $8\lambda\le k$ and $56u+8\le5\lambda$, every internal veto of size at most $d$ leaves such a reply.
+
+\lead{Proof.} Suppose every reply is bad. In (6) use Theorem 1 of [3] to choose $A$ with
+\[
+                      2\lambda+2\mathbf1_{\{w>0\}}\le3C_0+9w .
+\]
+Here $w>0$ since $2\lambda>3C_0$. Under (7), the projected-trace argument of [3, Theorem 6], using [4], gives a reply with
+\[
+                        \lambda+1\le C_0+4w .
+\]
+Here $C_0<\lambda$, so $w>0$ again. In either case $a\le k-1$ and $\lambda\ge6u+2$. Since $v\le d$ and $\lambda\le2T-k$, the two conditions (3) follow. Multiplying (5) by nine and using the first lower bound gives $11\lambda\le21C_0+126u+16$. Multiplying (5) by four and using the second gives $5\lambda\le9C_0+56u+7$. Each contradicts its hypothesis. \hfill$\square$
+
+\lead{Equal costs.} For $c=0$, $6\lambda\le k$ and $r=u=\floor{(\lambda-2)/13}$ one has
+\[
+             35r+9\lambda\le2k,\qquad 65u+8\le5\lambda .
+\]
+The first bound implies $3r\le d$. Thus (7) holds for every $Z$ of size at most $r$. This proves the unanchored part of Theorem 1. In the anchored case one can use $\floor{(\lambda-\gamma(k))/10}$ whenever $\lambda\ge\gamma(k)$ by (1).
+
+\nxt{I.7\quad A stable half of one row}
+We next keep the same initial rows as a live four-row projection [5]. This requires a smaller initial support. Let $D\subseteq Y$ be a row. Prescribe $L\subseteq D$ of size $\ceil{k/2}$. Suppose
+\[
+                     |Y|+2v+4u+1\le2T .                            \tag{8}
+\]
+Here $v$ is an enlargement allowance.
+
+\lead{Lemma 4.} One half $X\in\{L,D\sm L\}$ works for \emph{every} enlargement $Y\cup W$ with $|W|\le v$. For each enlargement there is a choice of six fixed queries, with $X$ one of the first matching queries, for which every reply to $X$ admits the two later costs $(u,u)$ with the live condition of Section 3.
+
+\lead{Proof.} First fix a set $Y'\supseteq D$ with $|Y'|+4u+1\le2T$. Split $L$ into two parts as evenly as possible, giving its larger or tied part to $D_0$ and the other to $D_1$. Similarly split $D\sm L$ into $D_2,D_3$. In the notation of Section 4,
+\[
+                 b_2+b_3\le k+1,\quad 2b_2\le k+2,\quad 2b_3\le k+1 .
+\]
+Indeed the two larger classes are $D_0,D_2$, and the two half sizes differ by at most one. Set $L_1=\varnothing$, so the first queries are the two prescribed halves. Split $Y'\sm D$ between $L_2,L_3$ at capacities $T-b_2-2u,T-b_3-2u$. Both are nonnegative by integrality. Their sum suffices. Apply Lemma 2 with first reserve zero.
+
+If neither half works uniformly, choose a failing enlargement $W_1$ for the first half and $W_2$ for the second. Apply the previous paragraph to $Y'=Y\cup W_1\cup W_2$. For the winning half, the same queries and completions also work for the corresponding smaller set $Y\cup W_i$. The original fixed vetoes may be retained, since they still cover that set at each star. For literal partitions one can intersect $L_2,L_3$ with the smaller support, retaining all prior replies. This contradicts the choice of $W_i$. \hfill$\square$
+
+\lead{Order of choice.} One chooses the half before $W$, then one system of queries before the row $F$ replying to the half, then $G$ and $R$ successively. This order will allow the same live projection for all the enlargements.
+
+\nxt{I.8\quad One residual family for both requirements}
+Let $A,D$ be any two rows with $|A\cap D|\le d$. For any given $D$, such an $A$ exists by vetoing $T$ points of $D$. Prescribe halves $I\subseteq A$ and $L\subseteq D$ of size $\ceil{k/2}$. Assume $\lambda\ge2$, $D\subseteq Y$ and (8).
+
+\lead{Theorem 5.} There are a half $X$ as in Lemma 4, two further rows $B,C$ and a set $S\subseteq D$ with
+\[
+ \begin{gathered}
+ B\cap I=C\cap(A\sm I)=\varnothing,\qquad P=A\cup B\cup C,\quad |P|>2T,\\
+      (D\cap P)\cup X\subseteq S,\qquad |S|=\ceil{3k/4}.
+ \end{gathered}
+\]
+For \emph{every} such extension $S$ of $(D\cap P)\cup X$, put $\HH_S=\{F\in\HH:F\cap S=\varnothing\}$. This one family satisfies all the conclusions of [5, Theorem 1]. In addition, for every $|W|\le v$ the live two-step continuation of Lemma 4 at $Y\cup W$ applies to every $F\in\HH_S$.
+
+\lead{Proof.} Choose $X$ by Lemma 4. Since $|D\sm A|\ge T$ and $|X|\le\ceil{k/2}$, choose $J\subseteq (D\sm A)\sm X$ of size $T-\ceil{k/2}$. Apply [5] with $I,J$ to obtain $B,C$ with $J\cap P=\varnothing$ and the stated union size. Now $D\sm J$ contains $(D\cap P)\cup X$ and has size $T-\floor{\lambda/2}\le\ceil{3k/4}$. The theorem of [5] applies to each permitted $S$. Since $X\subseteq S$, Lemma 4 applies as well. \hfill$\square$
+
+\lead{What is simultaneous.} Write $M$ for the set of endpoints of pairs covering $A,B,C,D$ and $N(U)$ for the partners in $D$ of points of $U\subseteq M\sm D$. For $F,G\in\HH_S$ set $U=F\cap G\cap(M\sm D)$. Then
+\[
+  \tau(\HH_S)>\floor{\lambda/4},\qquad U\cup N(U)\text{ meets every row of }\HH .
+\]
+Every three such live traces meet. Each first row also has the new continuations. The later two rows need not belong to $\HH_S$, and their exterior point need not lie in $M$. The bound $|U\cup N(U)|\le T$ remains unproved. All these assertions apply when a six-list has maximum degree three, i.e. the minimum number $q$ of quadruple points among lists of maximum degree at most four is zero.
+\nxt{I.9\quad A separation at zero minimum}
+The next family satisfies strong exterior size tests while failing the successive costs. Part II sharpens the widths. It violates $P_7$. In particular it provides no counterexample to the three-quarter conjecture.
+
+\lead{Theorem 6.} For every $m\ge1$ there is a finite intersecting family with
+\[
+        k=120m,\quad T=92m,\quad \tau=T+1,\quad q=0,\quad\lambda=8m .
+\]
+Deleting any row lowers $\tau$. For every $|Y|\le220m$, the rows leaving $Y$ by more than $5m$ points have transversal number greater than $92m-32$. Yet for an anchored $Y$ of size $212m=k+T$ the costs $(0,2,0)$ fail. In particular (1) detects the failure already at $m=1$.
+
+\lead{The twenty blocks.} Use the six reference sets of [6]. Partition $U$ of size $200m$ into twenty blocks of size $10m$ indexed by the triples of six labels. The special trace $A_i$ consists of blocks whose labels contain $i$. Each has size $100m$ and the union of any two has size $160m$. An ordinary trace is any $108m$-subset of $U$ containing no $A_i$.
+
+Extend each trace $B$ to a single row $B\cup P_B$ using $120m-|B|$ points outside $U$. One may use disjoint private sets $P_B$. More generally we will use just three conditions.
+\begin{enumerate}
+\item The six special exterior sets are pairwise disjoint.
+\item Ordinary traces differing by one exchange have disjoint exterior sets.
+\item For every trace $B$, two or fewer points meet all traces $B'$ with $P_B\cap P_{B'}\ne\varnothing$.
+\end{enumerate}
+Put $P_B=\varnothing$ on invalid $108m$-sets solely to extend the exchange rule to those sets. They do not give rows. The private version satisfies all three. Section 11 gives a version with large degrees and incomparable vertex incidence sets.
+
+\lead{Basic properties.} The core traces intersect pairwise by size or by the special design. The six special rows have maximum degree three. Giving weight $1/(100m)$ to each core point is a fractional cover of weight two, and the six special constraints prove optimality. A six-list of maximum degree three can use only special rows by counting incidences in $U$. Its multiplicities are all one, since the sums on each triple of labels equal three.
+
+\nxt{I.10\quad Resistance and criticality}
+Let $Z$ be a veto with $|Z|\le92m$, and put $V=U\sm Z$. If $|V|=108m$ then $Z\subseteq U$, and either $V$ is ordinary or it contains a special trace. Both cases give a reply.
+
+Suppose $|V|\ge108m+1$. Choose $W\subseteq V$ of size $108m+1$. At most one special trace has fewer than two points missing from $W$, since two such traces have union size $160m>108m+3$. If there is one, delete two of its points from $W$. Otherwise delete any two points. The resulting set $R$ misses at least two points of each special trace. Hence each $R\cup\{x\}$ for $x\in V\sm R$ is ordinary. Their exterior sets are pairwise disjoint. Of these rows at least
+\[
+           |V|-|R|-|Z\sm U|=92m+1-|Z|
+\]
+miss $Z$. This proves resistance. Taking $V=U$, the set $U\sm R$ meets all rows at cost $92m+1$.
+
+For an ordinary trace $B$, the $92m$ points of $U\sm B$ hit exactly the other rows. For $A_i$ take the complement in $U$ of any $108m$-set containing $A_i$. This set of size $108m$ contains neither a different special trace nor an ordinary trace. Thus deletion of any row lowers $\tau$.
+
+\lead{Exterior tests.} If $|Z|\le92m-32$, the construction gives at least $33$ replies with disjoint $12m$-point exterior sets. For $|Y|\le220m$ one of them uses fewer than $7m$ points of $Y$ in its exterior set. This proves the claimed resistance of the large exterior rows.
+
+For $|Z|\le28m=d$ there are at least $64m+1$ replies of this kind. If $|Y|\le250m$, one of them has at least $12m-3$ points outside $Y$. This verifies the inequalities of [3, Theorems 1 and 6] for every permitted $Y,Z$. Larger $Y$ make those inequalities automatic by $c>38m$. Theorem 2 of [3] also holds. Indeed, the union of a distant pair has size between $212m$ and $240m$. One further row adds at least $12m-3$ points, and another can avoid the common part of the pair.
+
+\lead{Failure.} Take $Y=U\cup P_B$ for any ordinary $B$. Condition 3 supplies (2) with $Z=\varnothing$, $s=2$ and $t=0$. Since $\gamma(120m)=0$ and $8m\ge8$, (1) fails. This completes the proof of Theorem 6. \hfill$\square$
+
+\nxt{I.11\quad Avoiding low degrees and dominated points}
+Here is a variant of the construction for $m=n^2$, $n\ge31$. Every used point occurs at least $2^m$ times. For any two different points, each occurs in some row missing the other. We give the additional realization as a written argument.
+
+Identify $U$ with $\mathbb Z_{10n}\times\mathbb Z_{20n}$. Create a separate set of $24m$ exterior points for each label $(p,b)$, where $p$ is a two-element subset of $U$ and $b\in U$. Assign each ordinary $B$ a label with $p\cap B\ne\varnothing$ and $b=\sum_{x\in B}x$ in this group. Take $P_B$ of size $12m$ inside the assigned exterior set. A single exchange changes the sum, so Condition 2 holds. Give the six special traces distinct labels with $p\cap A_i\ne\varnothing$ and any $20m$ points in their respective sets. The pair $p$ witnesses Condition 3.
+
+\lead{Supply of traces.} For any label $(p,b)$ and prescribed $x\in U$, at least $2^{30m}$ eligible ordinary traces omit $x$. To see this, choose $q\in p\sm\{x\}$ and one point different from $q$ from each special trace. Forbid those six points and $x$. Reserve all group points having either coordinate in $0,\ldots,29$. This reserves at most $900n$ points. Start with $q$ and choose $108m-3$ further points outside the reserve, the forbidden set and $\{q\}$. There are at least $170m$ available points for $n\ge31$. Fix $78m-3$ and choose one member of each of $30m$ disjoint pairs from the rest.
+
+For the required residual sum $(a_1,a_2)$, append the two points
+\[
+                       (j,a_2-j),\qquad (a_1-j,j).
+\]
+Some $0\le j<30$ works. Each of the at most eight excluded points, now including $q$, rules out at most two values. Coincidence of the two new points rules out at most one more. The choices outside the reserve can be recovered, proving the count.
+
+\lead{Assignment.} For each label, ordered pair of distinct exterior points $y,z$ in its set, and $x\in U$, reserve $2^m$ unused eligible traces omitting $x$. Their exterior sets must include $y$ and omit $z$. There are fewer than $(200m)^6\le2^{48+6m}$ requests. Even multiplied by $2^m$ this is less than $2^{30m}$, so greedy assignment works. Complete the other assignments arbitrarily within the stated rules.
+
+\nxt{I.12\quad Scope and verification}
+\lead{Checking the assignment.} The reserved traces separate any exterior point from each core point and from every other exterior point. To separate a core point $x$ from an exterior point $y$, choose an ordinary trace containing $x$ assigned a different label. Such traces exist already among the reserved ones by using $p=\{x,x'\}$, prescribing omission of $x'$ and varying $b$. The same choice separates $x$ from $x'$. It also supplies at least $2^m$ rows for each core point. Each exterior point has this many rows by construction.
+
+Thus the separation can persist under the incidence restriction of [7]. Exceptional points of bounded degree, as used in [2], do not explain this version. We have checked the indicated exterior tests. We make no assertion that the examples pass every other necessary condition, in particular the simultaneous conclusions of [5].
+
+\lead{Formal verification.} The accompanying Lean 4.36.0 modules use the definitions of [8]. In namespace \texttt{Escape}, \texttt{profile} proves (1) with live triples, \texttt{contact} gives (4), \texttt{robust} and \texttt{projected} give (6) and (7), and \texttt{equalCosts} proves the unanchored statement. The declarations \texttt{stable}, \texttt{linked} and \texttt{zero} give the common choice of the half, frame and continuations. The hypotheses on all earlier results used in these steps are discharged.
+
+The namespace \texttt{Escape.Palette} checks the implications of the three conditions in Section 9, including criticality, the zero minimum, the numerical exterior inequalities, the four-row assertion and failure of the successive costs. The ordinary and special core sizes and their incidence conditions are explicit inputs there. \texttt{Escape.Design.exampleFamily} constructs the twenty blocks and private exterior sets for every $m\ge1$. The fractional and uniqueness observations, the high-degree realization in Section 11 and the comparisons with other papers are written arguments. The analytic estimate in Section 2 is from [2].
+
+\lead{The outstanding dependency.} In Theorem 5 the two later replies can both leave the common residual family. Their exterior point may have no partner on the fixed four rows. Part III forces the common veto in a different continuation. A proof that a common transversal obtained in Section 8 has size at most $T$, or that the local covers in Section 2 exist with the required costs, would eliminate this obstruction to a universal argument.
+\newpage\renewcommand{\shorttitle}{II\quad One choice for all divisions}
+\heading{II.1\quad A common first choice}
+Return to the hypotheses of Part I, Section 1. We now choose the first reply before learning the division of the two remaining budgets. With $\cD_{s,t}(Y)$ as defined there, write
+\[
+            \cD_b^*(Y)=\bigcap_{s+t=b}\cD_{s,t}(Y).
+\]
+By monotonicity membership works for every $s+t\le b$. The later rows may depend on the division.
+
+\lead{Theorem 1.} If $|Y|\le k+T+c$ and there is a row $D\subseteq Y$, then
+\[
+ \boxed{\quad 2c+2r+4b+\gamma(k)\le\lambda
+                \quad\Longrightarrow\quad \tau(\cD_b^*(Y))>r .\quad}        \tag{1}
+\]
+In fact the two first queries and the winning one of them are fixed before the division. For each division, one completion of the six queries serves every reply to that winning query, with the live condition of Part I, Section 3.
+
+\lead{Proof.} Use the balanced partition of $D$ in Part I, Section 4. Write $a_1,a_2,a_3$ for the larger sums in its three matchings. Put
+\[
+        l=T-a_1-r,\qquad m=T-a_2-b,\qquad n=T-a_3-b .
+\]
+Then $l\ge0$, $m,n\ge b$ by (1), $T\le k$ and $2a_i\le k+\gamma(k)$. Also $l+m+n\ge|Y\sm D|$ by $2\sum a_i=3k+\gamma(k)$. Assign up to $l$ points of $Y\sm D$ to the first matching, leaving at most $m+n$. For any $q'+z=2b$, the two other capacities $m+b-q',n+b-z$ are nonnegative and have the same sum $m+n$.
+
+If both first queries fail, there is a division $s_B+t_B=b$ that defeats the first for every eligible completion and a division $s_C+t_C=b$ that defeats the second. Take $q'=s_B+s_C$ and $z=t_B+t_C$. The completion just constructed covers the requirements of both objections. Choose the respective failing replies $B,C$ on it. The two cuts on the second choice cost at most $q'$ together. The terminal cuts cost at most $z$ for $BP,CQ$ together and also for $BQ,CP$ together. As in Part I, Lemma 2, all four live stars are impossible. The winning first query has room for any $r$ further points. Dropping the live condition gives (1).\hfill$\square$
+
+\nxt{II.2\quad Charging the sum on each row}
+\lead{Corollary 2.} In the anchored setting let $Z$ be a finite set. Suppose for each $F$ missing $Z$ we can find its own $s_F,t_F$ with
+\[
+           s_F+t_F\le b,\qquad \tau(\Ga_{t_F}(F))\le s_F.
+\]
+Then
+\[
+                   4T<3k+2c+2|Z|+4b+\gamma(k).                    \tag{2}
+\]
+Indeed $Z$ meets every row of $\cD_b^*(Y)$, so (1) with $r=|Z|$ proves the claim. In particular it suffices to find, for every such $F$, a set $U_F$ of size at most $b$ with
+\[
+   G\in\HH,\quad G\cap U_F=\varnothing
+       \quad\Longrightarrow\quad |U_F|+|(F\cap G)\sm Y|\le b .
+\]
+Take $s_F=|U_F|$ and $t_F=b-s_F$, since the exterior points themselves cover $\RR_Y(F,G)$. Charging the largest sum on an individual row may be cheaper than adding the two separate maxima. At scale $o(k)$ either estimate would suffice.
+
+\lead{Why the intersection needs proof.} Let $Y=\varnothing$ and take two disjoint components of three-element rows. In the first put the full three-set $E$ and its three pairs, each padded by its own new point. In the second put a disjoint three-set $F$ and its singletons each padded by two private points. For $b=2$,
+\[
+                 \cD_{1,1}=\{E\},\qquad
+                 \cD_{2,0}=\cD_{0,2}=\{F\}.
+\]
+In the first component every pair of $E$ meets every row and the component has transversal number two. For a padded pair, at $t=1$ the only eligible second rows are that pair's row and $E$, which meet. In the other component the transversal number is three. At $t=1$ only $F$ can follow $F$, and no row can follow a padded singleton. The displayed sets follow directly, so their intersection is empty.
+
+This tests the order of quantifiers alone. The example fails $P_7$ since the first four rows together with the disjoint centre of the second component require three points. The finite checker evaluates the three families directly.
+
+\nxt{II.3\quad Supports without a prescribed row}
+Let $|Y|\le k+T+c$. Fix a finite veto $Z$ and put $v=|Z|$, $z=|Z\sm Y|$, $C_0=c+z$.
+
+\lead{Theorem 3.} Some reply to $Z$ belongs to $\cD_b^*(Y)$ under either set of conditions
+\begin{align*}
+ v&\le d,\qquad 21C_0+63b+17\le11\lambda ,                     \tag{3}\\
+ \lambda&\ge2,\qquad v+2C_0\le d,\qquad 4v+31C_0+9\lambda\le2k,\\
+ &\hspace{20mm}9C_0+28b+8\le5\lambda .                         \tag{4}
+\end{align*}
+Taking $b=2u$ recovers both numerical budgets of Part I, Theorem 3. For $\lambda\ge2$, the two bounds
+\[
+           35r+31c+9\lambda\le2k,\qquad 9(c+r)+28b+8\le5\lambda
+\]
+give (4) for all $v\le r$ since they also imply $3r+2c\le d$. Thus $\tau(\cD_b^*(Y))>r$. In particular, if $c=0$ and $2\le\lambda\le k/6$, we may take $r=\floor{(\lambda-2)/13}$ and $b=2r$.
+
+\lead{A cut inequality.} Assume every reply to $Z$ fails some division of $b$. For one such reply $A$ put $a=|A\cap Y|$, $w=k-a$ and
+\[
+                          Q=\max\{b,2b-\floor{a/3}\}.
+\]
+We claim that if $a+3+2v+Q\le2T$ and $a+3+4b+Q\le2T$, then
+\[
+       \boxed{\quad 6T<2|Y|+a+2z+4b+3Q+3 .\quad}                \tag{5}
+\]
+Work on $Y'=Y\sm Z$. The first row in each failed division misses $Z$, so the common-point condition is unchanged. For the division $s+t=b$ failing at $A$, put
+\[
+       i=\max(s,t-\floor{a/3}),\qquad j=\max(t,s-\floor{a/3}).
+\]
+Then $i\ge s$, $j\ge t$, $i+j\le Q$ and $|i-j|\le\floor{a/3}$. These two unequal charges will be placed on opposite edges.
+ 
+\nxt{II.4\quad Unequal costs on opposite edges}
+Put $p=(i-j)_+$, $e=(j-i)_+$, $K=a-e-3p$, so $K\ge0$ and $i+e=j+p$. Split $K$ points of $A\cap Y'$ into four balanced classes as in Part I, Section 4. Add $e$ points to class zero and $p$ to each of the other three. This partitions $A\cap Y'$. Orient each matching with the edge containing class zero first. For $q'+u=2b$ assign the reserves
+\[
+\begin{array}{c|cc}
+     \text{rows}&\text{first edge}&\text{opposite edge}\\\midrule
+     B,C&v+i&v+j\\
+     P,Q'&q'+i&q'+j\\
+     R,S&u+i&u+j .
+\end{array}
+\]
+Here $Q'$ denotes a row. Above the balanced sizes the two opposite edges pay the same surcharge $\ell=p+e+i=2p+j$ beyond their common reserve. Since $2\ell=e+3p+i+j$, doubling the sum of the three maximum loads including $|Y'|-a$ remaining points gives
+\begin{align*}
+  &3K+\gamma(K)+6\ell+2v+4b+2(|Y'|-a)\\
+  &\hspace{10mm}=a+2|Y|+2z+4b+3(i+j)+\gamma(K).
+\end{align*}
+If (5) fails, this is at most $6T$. The individual conditions suffice even when $q'$ or $u$ equals $2b$, by the bound $2b_h(K)\le K+3$ of Part I. Thus the first matching can be fixed while allowing any later division $q'+u=2b$, as in Section 1.
+
+Choose $B$ against $Z$ and the second cut for $A$, then $C$ against $Z$ and the last cut for $AB$. Each is a bad first reply, with divisions $s_B+t_B=s_C+t_C=b$. Set $q'=s_B+s_C$ and $u=t_B+t_C$, and complete the queries. Follow the table in Part I, Section 5. For $P,Q'$ the two second cuts together cost $q'$ at most, plus at most $i$ or $j$ for the cut from $A$. For $R,S$ the two terminal cuts cost at most $u$, again plus at most $i$ or $j$. All seven lines lose their common exterior points, giving the same contradiction to $P_7$. This proves (5).
+
+\nxt{II.5\quad Transfer of the exterior bounds}
+\lead{Proof of Theorem 3.} Still assuming failure, use [3] to take a reply $A$ satisfying, respectively,
+\[
+   2\lambda+2\le3C_0+9w,\qquad \lambda+1\le C_0+4w .
+\]
+In the first case [3] initially has $2\mathbf1_{\{w>0\}}$ in place of $2$. The budget (3) forces $2\lambda>3C_0$, so $w>0$. In the second case (4) gives $\lambda>C_0$ and again $w>0$.
+
+Both sets of conditions imply $\lambda\ge5b+2$ and, for $b>0$,
+\[
+                         2C_0+10b+5\le\lambda+k .                \tag{6}
+\]
+For the latter, use $k\ge\lambda$. In (3), twice the lower bound on $11\lambda$ exceeds $11(2C_0+10b+5)$ by at least $20C_0+16b-21$. In (4) the corresponding difference with multiplier five is at least $8C_0+6b-9$. These suffice for $b\ge2$ or for $b\ge1$ and $C_0\ge1$. When $b=1$ and $C_0=0$ integrality gives $\lambda\ge8$ in both cases.
+
+For $Q=b$ the individual conditions of (5) follow from $a\le k-1$, $v\le d$ and $\lambda\ge5b+2$. If $Q>b$ then $a<3b$ and $a+Q\le4b$, which suffice as well. In fact $2T-2d=4T-2k=k+\lambda$ and $2T\ge 2\lambda$. By (5) and integrality,
+\[
+                        \lambda+w\le2C_0+4b+3Q+2 .
+\]
+For $Q>b$, substituting $Q=2b-\floor{a/3}$ and $a-3\floor{a/3}\le2$ gives $\lambda+k\le2C_0+10b+4$, contradicting (6). Hence
+\[
+                        \lambda+w\le2C_0+7b+2 .
+\]
+Combining with the respective exterior bounds gives
+\[
+ 11\lambda\le21C_0+63b+16,\qquad 5\lambda\le9C_0+28b+7 ,
+\]
+each impossible in its branch. \hfill$\square$
+
+\nxt{II.6\quad Retaining one residual family}
+Keep the prescribed rows $A,D$ and halves $I,L$ of Part I, Section 8, so $|A\cap D|\le k-T$, $|I|=|L|=\ceil{k/2}$ and $\lambda\ge2$. Here $v$ denotes the enlargement allowance.
+
+\lead{Theorem 4.} Suppose
+\[
+ D\subseteq Y,\qquad |Y|+2v+2b+1\le2T,\qquad k+2+4b\le2T .
+\]
+One half $X$ of $D$ works before the enlargement and division. Choose $J$, the four rows and $S$ as in Part I, Theorem 5 using this $X$. For every permitted $S$ all the conclusions of [5, Theorem 1] hold. For each $|W|\le v$ and each $s+t=b$ there is one completion of the six queries at $Y\cup W$ on which \emph{every} $F\in\HH_S$ admits the live continuation at costs $s,t$.
+
+\lead{Proof.} Split the prescribed halves of $D$ evenly as in Part I, Section 7. The two remaining maximum class sums add up to at most $k+1$ and each doubles to at most $k+2$. For any $Y'$ obtained by adding at most $2v$ points, this allows any division $q'+u=2b$ of the two remaining reserves. Indeed $|Y'|-k\le2T-k-2b-1$ gives the sum condition and $k+2+4b\le2T$ gives both individual ones. Section 1 gives a winning half for that $Y'$ before the division.
+
+If neither half works uniformly, take the union of the two failed enlargements. A winning half there works at the corresponding smaller support as well, using the same fixed vetoes, a contradiction. The choice of $J$ and application of [5] now follow exactly as in Part I, Section 8. \hfill$\square$
+
+\lead{Scope.} The extra individual bound accommodates the extreme divisions. Neither the two later rows nor their exterior point are required here to belong to the initial residual family or to the live side of its four rows. Part IV will show which additional choices can be kept disjoint from one further veto.
+
+\nxt{II.7\quad Sharp widths in the separating family}
+We now drop $P_7$ and use the core and extension data of Part I, Section 9. The next assertions apply to \emph{every} such extension. Write
+\[
+  \BB_j(Y)=\{F\in\HH:|F\sm Y|\ge j\}.
+\]
+\lead{Theorem 5.} For each $m\ge1$ the following statements hold.
+\begin{enumerate}
+\item If $|Y|\le220m$, then $\tau(\BB_{12m-1}(Y))\ge92m$. If some row has width below $12m-1$, in particular if $Y$ contains a row, equality holds. Every transversal of this family of size at most $92m$ has size $92m$ and lies in $U$.
+\item Some support $Y$ of size at most $216m+2$ satisfies $\tau(\BB_{12m}(Y))<92m$.
+\item If $|Y\sm U|\le16m$, the entire first assertion holds with $12m$ in place of $12m-1$, even without the size restriction on $Y$.
+\end{enumerate}
+In particular take $Y=U\cup P_B$ with $B$ ordinary. Then
+\[
+ \tau(\BB_{12m}(Y))=92m,\qquad \tau(\BB_{12m+1}(Y))\le6 .
+\]
+The family itself has $\tau=92m+1$ and still fails the costs $(0,2,0)$ there. Thus even a transversal number one short of the entire one, on rows of substantial width, can coexist with a two-point obstruction to continuation.
+
+\lead{The six special rows.} Only special rows can have width greater than $12m$ at this support. In the two concrete realizations of Part I the upper bound six can be reduced to two. Points in two complementary triple blocks hit all specials. At most one special label can equal the ordinary exterior label in the construction of large degree, and none overlaps a private ordinary exterior in the disjoint construction. At least five specials have full width $20m$ and no point hits more than three of the six. Hence the transversal number at width $12m+1$ is exactly two in both realizations. This last refinement is a written observation.
+
+\nxt{II.8\quad Delete from a larger set}
+Let $|Z|\le92m$, $V=U\sm Z$, $z=|Z\sm U|$. Then $n=|V|\ge108m+z$. Assume for now that $n\ge108m+1$. Mark any $M\subseteq V$ with $|M|\le13$. We construct $W\subseteq V$ of size $108m+1$ containing $M$, with a set $L\subseteq W$ such that all $W\sm\{i\}$ for $i\in L$ are ordinary.
+
+If $z\ge2$, start from $108m+2$ points containing $M$. At most one special trace lies inside since the union of two would have size $160m$. Delete an unmarked point of that trace if present, or any unmarked point otherwise. This gives $W$ with no full special trace, so take $L=W$. If $z\le1$, start directly with $W$. If a special trace lies inside, use this unique trace as $L$. Otherwise use $L=W$. Either way
+\[
+              |L|-z\ge16m+1,\qquad n+2(|L|-z)>220m+12 .
+\]
+Indeed for $L=W$ we have $n+2(|L|-z)\ge324m+2-z\ge232m+2$. In the other case $n+2(|L|-z)\ge308m-1$.
+
+Any two deletion traces differ by a single exchange. Their exterior sets are pairwise disjoint, each of size $12m$. At most $z$ of them meet $Z$. Thus at least $|L|-z$ choices still yield replies. Each surviving trace contains all but at most one marked point. Extending a $(108m-1)$-set by a single point, as in Part I, Section 10, can leave only one choice at the end of the range.
+
+\lead{Proof of the lower bounds.} Take $M$ of size $\min(13,|V\sm Y|)$ in $V\sm Y$. If $|M|=13$ and $|Y|\le220m$, some surviving exterior set meets $Y$ in at most thirteen points since $14(16m+1)>220m$. The trace retains at least twelve points outside $Y$, giving width at least $12m-1$. If $|M|<13$, then $|Y\cap U|\ge n-12$, so
+\[
+                     |Y\sm U|\le220m-n+12<2(|L|-z).
+\]
+One surviving exterior set meets $Y$ in at most one point. This proves the claimed width again. If instead $|Y\sm U|\le16m$, an exterior set misses $Y$ entirely and gives width at least $12m$.
+
+\nxt{II.9\quad The first possible loss of full width}
+\lead{Conclusion of Theorem 5.} By Section 8, any $Z$ of size at most $92m$ hitting every row of the required width has $|U\sm Z|=108m$. Thus $|Z|=92m$ and $Z\subseteq U$. Conversely, if one row lies below the threshold then its critical witness from Part I, Section 10 hits every row of the required width and has size $92m$.
+
+For assertion 2 select $W\subset U$ of size $108m+1$ containing no special trace, by removing a point from a set of size $108m+2$ as before. For each $i\in W$ choose a point $x_i$ of the exterior set of $W\sm\{i\}$. Put
+\[
+             Y=W\cup\{x_i:i\in W\},\qquad Z=U\sm W .
+\]
+Then $|Y|\le216m+2$ and $|Z|=92m-1$. Every row missing $Z$ has its trace inside $W$ and hence is an ordinary deletion of one point. It loses at least the corresponding $x_i$ in its exterior set. No such row has width $12m$.\hfill$\square$
+
+\lead{Theorem 6.} For every extension and $|Y|\le208m$ we have $\tau(\BB_{12m}(Y))\ge92m$. For each $m$ there is an allowed extension with an anchored support $Y_0$ of size $208m+1$ for which
+\[
+        \tau(\BB_{12m-1}(Y_0))=92m,\qquad
+        \tau(\BB_{12m}(Y_0))<92m.
+\]
+\lead{Proof of the lower bound.} Take $|Z|<92m$. Now $n\ge108m+z+1$. For the surviving index set $B$ of Section 8, $|B|\ge16m+1$ and $n+|B|>208m$ since $|L|\ge100m$. Keep the same marked set $M$. If $|M|=13$, some surviving exterior part meets $Y$ in at most twelve points because $13|B|>208m$, and twelve marked points remain in its trace. If $M=\varnothing$, all of $V$ is in $Y$ and $|Y\sm U|\le208m-n<|B|$, so a full exterior part survives.
+
+Otherwise fix $j\in M$ and restrict to indices in $B\sm\{j\}$ so each trace retains $j$ outside $Y$. We have
+\[
+           |Y\sm U|\le208m-n+12\le|B|+11<2(|B|-1).
+\]
+One exterior part meets $Y$ in at most one point. The marked point compensates for that loss.
+
+\nxt{II.10\quad An anchored example at the first loss}
+Start with the private extension of Part I. Choose $W\subset U$ of size $108m+1$ containing a special trace $A_0$. It contains no other special trace. For $i\in A_0$ the deletion $W\sm\{i\}$ is ordinary. Select one point $x_i$ in its private exterior part. All $100m$ selected points are distinct. Change only the exterior part of $A_0$ to any subset $X$ of size $20m$ of these points.
+
+The other special exterior parts remain disjoint from $X$ and the ordinary exchange condition is unchanged. For the two-point condition, fix any two points in $A_0$. They hit $A_0$ and all the deletion traces just used. Only those deletions can have exterior intersection with the new special part. Any row outside such an overlap still needs only one point from its own core. Thus all three extension conditions hold. We make no claim of large point degrees in this modification.
+
+Take
+\[
+                          Y_0=W\cup\{x_i:i\in A_0\}.
+\]
+It contains the modified special row. The set $U\sm W$ has size $92m-1$. Any reply to it is the special row or a deletion of a point in $A_0$, since a different deletion would contain $A_0$. Every such reply has width at most $12m-1$. This proves failure at full width. Theorem 5 gives equality at the preceding width, as claimed.\hfill$\square$
+
+At a different anchored support of size $212m$ in the same family the original failure at $(0,2,0)$ and Theorem 5(3) hold. No failure of the successive costs at $Y_0$ has been assumed or proved.
+
+\lead{Verification.} In the accompanying \texttt{Review} modules of namespace \texttt{Escape.Review}, the declarations \texttt{flexChoice}, \texttt{anchoredAll}, \texttt{rowwiseBound}, \texttt{commonContact}, \texttt{projectedSplits}, \texttt{robustSplits} and \texttt{simultaneousSplits} implement Sections 1--6. In \texttt{Escape.Palette}, \texttt{single\_threshold}, \texttt{sharp\_full}, \texttt{single\_optimal} and \texttt{precise\_threshold} implement the width results. The quantifier example and the exact two-point observation are written checks.
+\newpage\renewcommand{\shorttitle}{III\quad A common veto}
+\heading{III.1\quad The common veto}
+Let $\HH$ be a family of $k$-sets, called rows, on any ground set. Write $\tau$ for the least size of a transversal. Under $P_7$ every collection of at most seven rows admits two points meeting all its rows. The points may coincide. Repetitions of rows are permitted. Assume $P_7$, $\tau(\HH)>T$, $T\le k$ and
+\[
+  \lambda=4T-3k\ge2,\qquad j=\floor{\lambda/4},\qquad d=k-T.
+\]
+Prescribe any $D\in\HH$ and $S\subseteq D$ of size $\ceil{3k/4}=T-j$. Then
+\[
+    \RR=\{F\in\HH:F\cap S=\varnothing\},\qquad \tau(\RR)>j.
+\]
+Indeed adding $S$ to a transversal of $\RR$ meets $\HH$.
+
+\lead{Frames.} For $K=(A,B,C,D)$ from $\HH$ with $A\cap B\cap C=\varnothing$, a point is live if it belongs to a pair covering $K$. Write $L=L_K$ for the live points outside $D$ and $Z=Z_K$ for those in $D$. Both lie in $A\cup B\cup C$. We use frames with $D\cap(A\cup B\cup C)\subseteq S$ satisfying the full simultaneous conclusions in [5, Theorem 1], called compatible below. Section 4 shows that one exists for every prescribed $D,S$.
+
+\lead{The six-row parameter.} Among six-lists of rows of maximum point degree four, let $q$ be the minimum number of points of degree four. Such a list exists by [8]. All results apply when $q=0$, including when six rows of maximum degree three are given explicitly.
+
+\nxt{III.2\quad One fixed frame}
+Fix a compatible $K$. Let $\MM\subseteq\RR$ have $\tau(\MM)>a$, and choose nonnegative integers $r,s,t$ with
+\[
+                         r+31s+465t\le a.                         \tag{1}
+\]
+A veto of cost $r$ means any set of at most $r$ points. A reply is a row disjoint from that set.
+
+\lead{Theorem 1.} In the following order the three replies can all be taken in $\MM$.
+\begin{enumerate}
+\item Against a veto of cost $r$, choose $F$.
+\item Delete any finite $W$ with $|F\cap L\cap W|\le k/4$. Against any veto of cost $s$, choose $G$.
+\item Against any veto of cost $t$, choose $R$ with
+\[
+                \boxed{\quad |F\cap G\cap R\cap(L\sm W)|>k/15000.\quad} \tag{2}
+\]
+\end{enumerate}
+If $W$ is specified before the first reply and $|W|\le k/4$, we can replace $15000$ by $6000$. Deletion only restricts the points counted in (2). All three rows avoid $S$, and each also avoids its own veto. A partner in $Z$ of any point counted in (2) completes a genuine covering pair for the seven rows $A,B,C,D,F,G,R$.
+
+We may take $\MM=\RR$ and $a=j$, so equal costs $\floor{\lambda/1988}$ are allowed. By [5] we may instead take one $\MM$ with $a=\floor{\lambda/8}$ and $9|G\cap R|>5T$ for every $G,R\in\MM$. This gives equal costs $\floor{\lambda/3976}$. The first row in Theorem 1 is selected against its veto. Section 5 treats a prescribed row.
+
+\lead{Comparison.} In [5] every three replies have at least one common live point and at least $\floor{\lambda/2}-j+1$ common points outside $D$. These two guarantees count different sets of points. Here the number on the live side after deletion is linear in $k$, even for small positive $\lambda$, for successively selected replies. We do not obtain this count for all triples.
+
+\lead{Proof inputs.} Set $z=|Z|$, $\ell=|L|$. By [5, Sections 2--3 and 7], for every $F\in\RR$,
+\[
+ z\le T,\qquad 2|F\cap L|+z>2T,\qquad 9(\ell+z)+5T<27k.       \tag{3}
+\]
+The middle inequality uses the two-sided price in [5] with all neighbours in $Z$. For the last, $|A\cup B\cup C|=3k-\sigma$ where $\sigma$ is the sum of their pairwise intersections. The triangle inequality of [5] implies $9\sigma>5T$.
+
+\nxt{III.3\quad Reusing the same vetoes}
+\lead{Lemma 2.} Suppose $\tau(\MM)>a$ and $L$ is any finite set. For integers $n\ge1$ and $h,b\ge0$, assume
+\[
+ r+(n-1)s+\binom{n-1}{2}t\le a,\qquad 2|L|+\binom n3 b<nh.       \tag{4}
+\]
+After every first veto of cost $r$ there is a reply $F\in\MM$ with this property. For every $P\subseteq L$ with $|F\cap P|\ge h$, the two subsequent replies of costs $s,t$ can be taken in $\MM$ with $|F\cap G\cap R\cap P|>b$.
+
+\lead{Proof.} Otherwise fix a first veto witnessing failure. For each reply $F_i$ in turn choose a failing target $P_i$ and a second veto of cost $s$. For every later reply $F_j$ missing this second veto there is a terminal veto of cost $t$ blocking all rows $R\in\MM$ for which $|F_i\cap F_j\cap R\cap P_i|>b$.
+
+Choose $n$ rows successively. At each step avoid the first veto, all second vetoes from earlier rows, and all terminal vetoes from earlier ordered pairs $i<j$. At the last choice the total charge is at most the first expression in (4), so every step is possible. Put $E_i=F_i\cap P_i$. Every triple of these sets has intersection of size at most $b$, by the target of its earliest row. If $m_x$ counts the $E_i$ containing $x$, then $m_x\le 2+\binom{m_x}{3}$. Thus
+\[
+        nh\le\sum_{x\in L}m_x\le2|L|+\sum_{i<j<l}|E_i\cap E_j\cap E_l|
+                 \le 2|L|+\binom n3 b,
+\]
+a contradiction. \hfill$\square$
+
+\lead{Proof of Theorem 1.} Use $n=32$ and
+\[
+ h=\floor{(2T+2-z)/2}-w,\qquad w=\floor{k/4},\qquad b=\floor{k/15000}.
+\]
+Take $P=L\sm W$. By (3) the first trace meets the threshold. For the second part of (4), it suffices that
+\[
+                 54k+126z+288w+44640b\le298T.                    \tag{5}
+\]
+Indeed use $2\ell<6k-10T/9-2z$, $h\ge T-z/2-w$ and $\binom{32}3=4960$. Inequality (5) follows from $z\le T$ and $4T\ge3k$. If $W$ is fixed, start with $L\sm W$ and $w=|W\cap L|$. Its size is $\ell-w$, so $288w$ in (5) becomes $270w$. This allows $b=\floor{k/6000}$. \hfill$\square$
+
+\nxt{III.4\quad A frame protecting all pairs}
+For $U\subseteq L_K$ let $\NN_K(U)$ consist of those $z\in Z_K$ which form a covering pair of $K$ with some $x\in U$. We use the transversal in [5, equation (4)]. Specifically, for $F,G\in\RR$ and $U=F\cap G\cap L_K$,
+\[
+                 U\cup\NN_K(U)\text{ meets every row of }\HH.     \tag{6}
+\]
+Indeed orient a covering pair of $K,F,G,R$ by its point in $D$. This point is live and so lies in $S$. Its partner must cover both $F$ and $G$. The remaining row $R$ meets the pair.
+
+\lead{Theorem 3.} Given a finite $W$ with $k+2|W|\le 2T$, there is one compatible $K$, with $A\cap W=\varnothing$ and $|A\cap D|\le d+|W|$, such that for every $F,G\in\RR$,
+\begin{align}
+  T&< |U|+|D\cap A|+|\NN_K(U\sm W)\sm A|,                         \tag{7}\\
+  &\hspace{22mm}U\sm W\ne\varnothing.                            \tag{8}
+\end{align}
+Here $D,S$ are fixed before $W$, and the frame may depend on $W$.
+
+\lead{Proof.} Choose $D\sm S\subseteq J\subseteq V\subseteq D$ of sizes
+\[
+ |J|=T-\ceil{k/2},\qquad |V|=T-|W|.
+\]
+This is possible since $\floor{k/4}\le T-\ceil{k/2}$ and $|W|\le\floor{k/2}$. Choose $A$ missing $V\cup W$. Now $|A\cap D|\le d+|W|$. Bisect $A$ using any $I\subseteq A$ of size $\ceil{k/2}$. By the prescribed construction of [5, Sections 1--4] take $B$ missing $J\cup I$ and $C$ missing $J\cup(A\sm I)$. The resulting frame has $J\subseteq D\sm(A\cup B\cup C)$ and $D\cap(A\cup B\cup C)\subseteq S$. The prescribed $S$ therefore qualifies for the full conclusions of [5].
+
+Every partner in $\NN_K(U)$ outside $A$ must use a point in $A$, which cannot be in $W$. Apply (6) to obtain (7). If $U\subseteq W$, the right side is at most $d+2|W|\le T$, proving (8). \hfill$\square$
+
+\lead{A transversal test.} Failure of the price in (7) gives an explicit transversal of size at most $T$ by (6). In particular only neighbours of surviving live points can be charged outside $A$. This is a sufficient way to rule out a proposed counterexample if the inequality fails for even one pair.
+
+\nxt{III.5\quad A prescribed first row}
+With $D,S$ fixed, set
+\[
+       P_F=F\cap\bigcup_{K\ {\rm compatible}} L_K .
+\]
+This is finite even on an infinite ground set. For all $F,G\in\RR$,
+\[
+                     2|G\cap P_F|>2T-k.                           \tag{9}
+\]
+Otherwise use $W=G\cap P_F$ in Theorem 3. Every point in $F\cap G\cap L_K$ belongs to $W$, contradicting (8).
+
+\lead{Theorem 4.} Prescribe any $F\in\RR$ and $\MM\subseteq\RR$ with $\tau(\MM)>a$. The first row need not belong to $\MM$. After deleting any $W$ with $|P_F\cap W|\le k/8$, the second and third replies of respective costs $s,t$ can be taken in $\MM$ whenever $s+12t\le a$, with
+\[
+               \boxed{\quad |G\cap R\cap(P_F\sm W)|>k/104.\quad}    \tag{10}
+\]
+Each counted point has a partner covering a compatible frame together with $F,G,R$. The frame may depend on the point.
+
+\lead{Proof.} Put $P=P_F\sm W$, $w=|P_F\cap W|$, $b=\floor{k/104}$. By (9), all $G\in\MM$ have $|G\cap P|>k/4-w$. If the conclusion fails, fix a second veto of size at most $s$. For every reply $G$ to it there is a terminal veto of size at most $t$ meeting all $R\in\MM$ with $|G\cap R\cap P|>b$. Choose thirteen replies successively avoiding the second veto and the preceding terminal vetoes. They cost at most $s+12t$ at any one step. The thirteen traces on $P$ have pairwise intersection at most $b$. Counting their union gives
+\[
+  13(k/4-w)<\sum_i |G_i\cap P|\le |P|+\binom{13}2 b
+        \le k-w+78k/104 \le 13(k/4-w),
+\]
+a contradiction. The last inequality uses $w\le k/8$. \hfill$\square$
+
+\lead{A fixed frame for a prescribed first row.} The same union count works with any $P\subseteq F$ for which $|P|+78b<13\min_{G\in\MM}|G\cap P|$, with $b=\floor{k/104}$. In particular use $P=F\cap(L_K\sm W)$ if at most $k/8$ points of $F\sm D$ are missing from $P$. Indeed (9) holds with $F\sm D$ in place of $P_F$. The loss condition on this particular $K$ remains an extra hypothesis.
+
+
+\nxt{III.6\quad Covering all exceptions}
+The freedom to apply the two counting arguments to any subfamily gives an actual small transversal of all failing replies. The quantifiers matter because the deletion and the later vetoes can depend on the earlier choices.
+
+\lead{Theorem 5.} Fix any $\MM\subseteq\RR$, without a lower bound on its transversal number. Let $s,t$ be nonnegative integers.
+
+\begin{enumerate}
+\item Fix a compatible frame $K$. There exists a finite set $X$, $|X|\le31s+465t$, such that \emph{every} $F\in\MM$ disjoint from $X$ supports the two subsequent choices in Theorem 1 inside $\MM$, for all allowed adaptive deletions.
+\item Prescribe any $F\in\RR$ and then any deletion $W$ with $|P_F\cap W|\le k/8$. There exists a finite set $X$, $|X|\le12t$, such that \emph{every} $G\in\MM$ disjoint from $X$ supports the terminal choice in Theorem 4 inside $\MM$ at cost $t$.
+\end{enumerate}
+
+\lead{Proof.} For the first assertion take the family $\mathcal B$ of $F\in\MM$ for which some allowed deletion prevents the subsequent choices in $\MM$. If $\tau(\mathcal B)>31s+465t$, apply Theorem 1 inside $\mathcal B$ at first cost zero. It gives an $F\in\mathcal B$ supporting every deletion, with the subsequent choices even in $\mathcal B$. They are legal choices in $\MM$, contradicting the definition of $\mathcal B$.
+
+For the second assertion take the family $\mathcal C$ of $G\in\MM$ without a valid terminal choice at cost $t$ in $\MM$. If $\tau(\mathcal C)>12t$, apply Theorem 4 with the same $F,W$ and second cost zero inside $\mathcal C$. A resulting $G\in\mathcal C$ supports the terminal choice in $\mathcal C\subseteq\MM$, a contradiction. Both exceptional families therefore admit the stated transversals. \hfill$\square$
+
+\lead{Use of the transversal.} With $\MM=\RR$, the fixed set $S\cup X$ in the first assertion has size at most $T$ if $31s+465t\le j$. Thus we can arrange the first reply by one ordinary veto. The later replies still avoid $S$. Avoidance of $X$ by the later replies is obtained separately in Part IV. This covers the exceptional rows only. A transversal of all rows in $\HH$ would also have to cover the successful replies.
+
+\nxt{III.7\quad Starting with an escaping row}
+\lead{Joining the two choices.} Suppose $|Y|\le k+T+c$, $0\le c<\lambda$ and $8\lambda+12c\le k$. Given an initial veto $X$ of size at most $\floor{(\lambda-c)/5}$, [3, Theorem 6] supplies a row $F$ missing $X$ such that
+\[
+                    |F\sm Y|>\floor{(\lambda-c)/5}.                \tag{11}
+\]
+Take $D$ missing any $T$ points of $F$. Thus $|F\cap D|\le d$ and $|D\sm F|\ge T$. Choose $S\subseteq D\sm F$ of size $\ceil{3k/4}$. The first row belongs to $\RR$. The subfamily $\MM$ of $\RR$ also missing $X$ has transversal number greater than $j-|X|$. Apply Theorem 4 for
+\[
+                          |X|+s+12t\le j .
+\]
+All three rows now avoid $S\cup X$, and (10) holds. The common points lie outside $D\cup W$. Their being outside the original $Y$ is a separate condition. Formula (11) applies to $F$ alone.
+
+\lead{Relation to anchored stars.} As shown in Part I, if $D\subseteq Y$ and
+\[
+                         |Y|+2v+4u+1\le 2T ,
+\]
+one can choose a compatible $K$ and $S$ such that every $F\in\RR$ admits two replies of costs $u,u$ in $\HH$ sharing with $F$ a point outside any enlargement of $Y$ by at most $v$ points. That point participates in a seven-row covering pair on an anchored star. On this same $K,S$, Theorems 1 and 4 give the new replies in $\RR$. The two constructions may choose different continuations.
+
+\lead{A direct pair test.} A related price does not require the compatible-frame assumptions. Put $J=D\cap(F\cup G)$ and $P=(F\cap G)\sm D$ for three arbitrary rows. If $|J|+\ceil{k/2}\le T$, then $2|P|>2T-k$. Otherwise enlarge $J$ inside $D$ to $T-|P|$ points. Take $A$ missing this enlargement and $P$. Take $B,C$ each missing $J$ and a complementary half of $A$. As in (6), the point covering $D$ must miss $J$ because its partner cannot cover all of $A,B,C$. Its partner therefore lies in $P$, so the former point belongs to $A$. This makes $P\cup(D\cap A)$ a transversal of size at most $d+2|P|\le T$. This use of an auxiliary reply is related to [5, Section 12], which concerns a selected veto and a prescribed two-row union.
+
+\nxt{III.8\quad Limits of the anchored construction}
+Consider the board of Part I, using the star and matching pattern in [1,2]. Four sets $A_0,\dots,A_3$ cover $D$. A query $X_{ij}$ contains $A_i\cup A_j$. Thus two opposite queries cover $D$, and the three queries incident with any one vertex cover $D$.
+
+\lead{Paying in advance.} If opposite queries each contain $S$ and each has size at most $T-2s$, then
+\[
+                          k+|S|+4s\le2T .
+\]
+Indeed their union contains $D$ and their intersection contains $S$. Even with $s=0$ this would require $8T\ge7k$ for the present size of $S$. This rules out adding $S$ to both opposite queries at the budgets near $3k/4$.
+
+\lead{Paying through the actual rows.} Suppose three replies $F,G,R$ on one star happen to avoid $S$. Then $D\cap F\cap G\cap R=\varnothing$ by the incident queries. For every $U\supseteq D$ with $|U|\le k+T+c$ we have
+\[
+           \boxed{\quad d\le 3c+2j+ |F\sm U|+|G\sm U|+|R\sm U|.\quad}   \tag{12}
+\]
+Indeed $D\sm S$ has $d+j$ points and each must be omitted by one of the three rows. Row $E$ omits at most $|U|-|S|-|E\cap U|\le c+j+|E\sm U|$ of these points. For $c=0$ one of the exterior sizes is at least $(k-3\lambda)/12$. As a boundary example, the complete family of $(4m+1)$-sets on $7m+2$ points has $P_7$ by [2, Section 7]. With $T=3m+1$, $j=0$ and $U$ the ground set, (12) would imply $m\le0$. Hence no such star exists for $m\ge1$. Here $\lambda=1$, outside the range assumed in Section 1. This example does not settle the case $\lambda\ge2$.
+
+\lead{What is left.} To get a single triple satisfying both (10) and the original anchored-star condition, one must address (12). For a fixed projection the remaining question includes controlling the live trace of every prescribed first row after deletion. The preceding bounds supply neither a universal transversal of size $3k/4+o(k)$ nor an asymptotic improvement of the general upper bound.
+
+\lead{Verification and credit.} The accompanying nine Lean 4.36.0 modules cover the statements above in namespace \texttt{Lock}. Fernando Moreno Ruiz directed the project. OpenAI Codex with native agents developed, wrote and formalized this extension. Claude Code agents using Claude Opus 5.5 assisted the earlier almost-core strategy [2]. No new execution of Opus or independent human review is claimed.
+
+\nxt{III.9\quad Formal guide and precedents}
+\lead{Guide.} The definition \texttt{Resiste} expresses a strict lower bound on the transversal number when its second argument is one more than that bound. The definitions \texttt{Next} and \texttt{Game} use this convention successively. Every selected row is required to be in the stated family, even when a later veto has zero cost.
+
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Module & Main statements\\
+\midrule
+\texttt{LockDensity} & Lemma 2, using finite sets of points seen once or twice\\
+\texttt{LockSupport} & Theorem 1 and the joint dependence on $z$ in (5)\\
+\texttt{LockPair} & The direct pair test in Section 7\\
+\texttt{LockContinue} & The two-stage counting argument of Theorem 4\\
+\texttt{LockFrame} & Theorem 3 and the fixed-frame conclusions for both classes\\
+\texttt{LockLate} & Theorem 4 including the partner for each point\\
+\texttt{LockGates} & Both links in Section 7 and the case $q=0$\\
+\texttt{LockExceptions} & The two exceptional transversals of Theorem 5\\
+\texttt{LockBarrier} & Both prices in Section 8\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\lead{Precedents.} We use the live projections, contacts and partner price from [5], the exterior growth result of [3] which uses the projection of [4], and the successive choices formalized in Part I. The new counting arguments concern repeated use of earlier vetoes and the ability to select a compatible frame after a deletion. We make no claim of absolute priority.
+\newpage\renewcommand{\shorttitle}{IV\quad The surviving family}
+\heading{IV.1\quad Which rows must survive}
+Let $\MM$ be any family of finite rows and $L$ a finite set. Put $\MM_X=\{F\in\MM:F\cap X=\varnothing\}$. In Sections 1--5 no $P_7$ or uniformity is needed. A continuation in $\MM$ from $F$ at costs $(s,t)$ on $P$ with threshold $b$ means
+\[
+\begin{gathered}
+  \forall |U|\le s\quad\exists G\in\MM,\ G\cap U=\varnothing,\quad
+  \forall |V|\le t\quad\exists R\in\MM,\ R\cap V=\varnothing,\\
+                      |F\cap G\cap R\cap P|>b .
+\end{gathered}
+\]
+Here and below the size quantifiers range over finite point sets. Fix nonnegative integers $h,b$ and $N\ge1$ with
+\[
+           2|L|+\binom{N+1}{3}b < (N+1)h .                       \tag{1}
+\]
+Targets are all $P\subseteq L$ with $|F\cap P|\ge h$. The question is whether every first reply disjoint from one extra veto has the desired continuations. We consider two versions.
+\begin{enumerate}
+\item Keep $G,R$ in $\MM$, and cover all exceptional first rows by a single set even when the division into $s,t$ is chosen later.
+\item Require $G,R$ themselves to avoid that set. All three rows are then selected in the same surviving subfamily.
+\end{enumerate}
+
+\lead{The distinction is necessary.} Let $L=\{1,2,3,4\}$ and take the three rows $\{3\}$, $A=\{1,2,3\}$ and $B=\{1,2,4\}$. Use $N=2$, $h=3$, $b=0$, $s=0$, $t=1$. From $A$ take $G=A$. The possible terminal rows comprise the whole family, of transversal number two. From $B$, even the largest possible terminal family consists of $A,B$, both containing $1$. Thus only $B$ fails. A minimum veto $\{4\}$ removes it, but now both surviving rows contain $3$ and $A$ fails. The alternative veto $\{1\}$ works for the second version since no target remains. The four-point test in \texttt{divisions.py} checks this distinction on all families of nonempty subsets.
+
+\nxt{IV.2\quad The division may come last}
+\lead{Theorem 1.} Under (1), fix $c\ge0$. There is an $X$ of size at most $\floor{Nc/2}$ such that for every $F\in\MM_X$, every target $P$ and all
+\[
+                      2s+(N-1)t\le c,                             \tag{2}
+\]
+there is a continuation in $\MM$. In particular, if $\tau(\MM)>a$, a first veto of size $r$ can be tolerated for all divisions with $r+Ns+\binom N2t\le a$. Take $r\le a$ and $c=\floor{2(a-r)/N}$.
+
+\lead{Proof.} First assume $\tau(\MM)>a$ and $2r+Nc\le2a+1$. Suppose a first veto of size at most $r$ leaves no row good for all the targets and prices. Among \emph{all} failures for \emph{all} rows still missing the accumulated veto choose one with the least terminal price $t$. This minimum exists in the nonnegative integers. Write $F_i,P_i,s_i,t_i$ for the successive choices, starting at $i=1$. At step $i$ add the second veto of size at most $s_i$ from this failure, and, for each earlier $j<i$, the terminal veto for the pair $F_j,F_i$ of size at most $t_j$. These exist because $F_i$ avoided all earlier second vetoes.
+
+The candidates shrink with each step, since failure is evaluated throughout in $\MM$. Therefore the $t_i$ are nondecreasing. After $m$ steps put $u_m=\sum_{i=1}^m t_i$ and let $x_m$ be the size of the accumulated veto. We have
+\[
+  x_m\le r+\sum_{i=1}^m(s_i+(m-i)t_i),\qquad
+  2x_m+Nu_m\le2r+mc+mu_m .
+\]
+For the second inequality use induction from $m=0$. A new pair $(s,t)$ costs at most $s+u_m$. The required increment follows from $2s+Nt\le c+t$ and $u_m\le mt$. Thus $x_m\le a$ for $m\le N$.
+
+We may select $N+1$ rows. The sets $F_i\cap P_i$ have size at least $h$ and every triple has at most $b$ common points, by the earliest failure. The count in Part III, Lemma 2 contradicts (1). Finally apply this argument with $r=0$, $a=\floor{Nc/2}$ to the subfamily of failing first rows. Any continuation inside it is still valid in $\MM$. The subfamily has transversal number at most $a$, as claimed. \hfill$\square$
+
+\nxt{IV.3\quad A veto respected by all three choices}
+Let $\mathcal A$ be any set of allowed pairs $(s,t)$ of nonnegative integers. Choose nonnegative integer bounds $p_i$ for $0\le i<N$ such that
+\[
+           s+i t\le p_i\quad\text{for all }(s,t)\in\mathcal A .
+\]
+\lead{Theorem 2.} Under (1) there is one $X$ such that
+\[
+                     \boxed{\quad |X|\le\sum_{i=0}^{N-1}p_i .\quad}     \tag{3}
+\]
+Every $F\in\MM_X$ and every target $P$ admit a continuation at every allowed pair of costs \emph{in $\MM_X$}. Also $\tau(\MM_X)\ge\tau(\MM)-|X|$, since adjoining $X$ to a transversal of $\MM_X$ hits $\MM$.
+
+\lead{Proof.} Start with $X=\varnothing$. If the conclusion fails at the current $X$, take a failing $F_i\in\MM_X$ and one offending $P_i,s_i,t_i$. Use the construction of Section 2, this time testing failure inside the current $\MM_X$. Enlarge $X$ by the new second veto and the terminal vetoes from earlier rows paired with $F_i$. All those terminal vetoes exist. The new row belongs to every earlier residual family and avoided each earlier second veto. Each future row will in turn belong to every preceding family. Consequently the same upper bound $b$ holds on every triple of selected sets $F_i\cap P_i$.
+
+After $m\le N$ steps the cost is at most
+\[
+     \sum_{i=1}^{m}\bigl(s_i+(m-i)t_i\bigr)
+         \le\sum_{i=1}^{m}p_{m-i}\le\sum_{i=0}^{N-1}p_i .
+\]
+If one more failure is possible after $N$ steps we get the same violation of (1). Thus the process stops with (3). No monotonicity of the terminal prices is assumed here. The candidate family for testing failure itself changes. \hfill$\square$
+
+\lead{Fixed costs.} A single allowed pair gives the price $Ns+\binom N2t$. Thus for a fixed division the extra survival requirement does not increase the charge in Part III, Lemma 2. Theorem 2 also treats empty and small families. In those cases nonemptiness after deletion of $X$ requires its own check.
+
+\nxt{IV.4\quad The integer prices}
+For $d'\ge1$ and all $s+d't\le B$, the least possible choice of $p_i$ in the preceding proof is
+\[
+                     p_i=B+(i-d')_+\floor{B/d'} .                 \tag{4}
+\]
+For given $t$, maximize $s$ at $B-d't$ and then use either zero or $\floor{B/d'}$ for $t$ according to the slope. For $N=2d'+1$ summing gives
+\[
+      NB+\binom{d'+1}{2}\floor{B/d'} .
+\]
+In particular the two prices we use are
+\[
+\begin{array}{c|c|c}
+ N & \text{allowed prices} & \text{cost of }X\\\midrule
+ 31&s+15t\le B&39B-8(B\bmod 15)\\
+ 63&s+31t\le B&79B-16(B\bmod 31).
+\end{array}
+\]
+These are the sums of pointwise maxima in this construction. We have no optimality claim over all possible methods of choosing $X$.
+
+\lead{A fixed frame.} Return to Part III. Prescribe $D,S$ and any compatible $K$. Write $L=L_K$, $z=|Z_K|$. For any $\MM\subseteq\RR$ choose $X$ by the first line of the table, with
+\[
+ h=\floor{(2T+2-z)/2}-\floor{k/4},\qquad b=\floor{k/15000}.
+\]
+Condition (1) is precisely the count checked in Part III, Section 3. Thus for \emph{every} $F\in\MM_X$ we can first delete any $W$ with $|F\cap L\cap W|\le k/4$. The target $P=L\sm W$ qualifies by Part III, (3). For all allowed divisions there are then the two successive replies in $\MM_X$ sharing with $F$ more than $k/15000$ points of $L\sm W$. In particular all three rows avoid $S\cup X$.
+
+If the pair $s,t$ is fixed, replace the price by $31s+465t$. If only the first row must miss $X$, Theorem 1 gives $31B$ for the whole interval of divisions. Applying either assertion to $\MM=\RR$ leaves a reply to every additional veto of size $j-|X|$ when $|X|\le j$.
+
+\nxt{IV.5\quad The frame may come after the first reply}
+Use $\MM\subseteq\RR$ with the same $D,S$ throughout. Let
+\[
+                            Q=\max\{q,\floor{\lambda/2}+1\}.
+\]
+For every compatible $K$ and every two $E,F\in\RR$, [5, Theorem 1] gives
+\[
+                           |F\cap E\cap L_K|\ge Q .               \tag{5}
+\]
+Indeed [5] proves both lower bounds simultaneously, with an additional nonnegative term in the second.
+
+\lead{Theorem 3.} Prescribe any $E\in\RR$, possibly outside $\MM$. Assume
+\[
+           h+w\le Q,\qquad 2k+\binom{N+1}{3}b <(N+1)h .
+\]
+Then a single $X$ of cost (3) works in the following order.
+\begin{enumerate}
+\item Take any $F\in\MM_X$.
+\item Specify \emph{any} compatible $K$, and then any deletion $W$ for which $|F\cap E\cap L_K\cap W|\le w$. Select any allowed division.
+\item Against the successive vetoes of costs $s,t$ choose $G,R\in\MM_X$ with
+\[
+                  |E\cap F\cap G\cap R\cap(L_K\sm W)|>b .          \tag{6}
+\]
+\end{enumerate}
+Every point counted in (6) has a partner in $Z_K$ giving a covering pair for all eight positions of $K,E,F,G,R$.
+
+\lead{Proof.} Take $L=E$ in Theorem 2 and use $P=(E\cap L_K)\sm W$. By (5) we have $|F\cap P|\ge h$. Each counted point belongs to all four extra rows and to the live side. Its partner covers $K$ together with that point. \hfill$\square$
+
+\lead{Interchanging the choices.} For a fixed $K$ we can instead use $L=L_K$ and let $E$ be chosen after $F$, changing $2k$ to $2|L_K|$ in the hypothesis. In general the same conclusion holds for all $(E,K)$ with $E\cap L_K$ contained in a single prescribed $L$ satisfying (1). When $X$ need only exclude exceptional first rows, Theorem 1 applies to the same targets. None of these conclusions requires that one pair work for every frame.
+
+\nxt{IV.6\quad A region shared by six-row lists}
+A second choice of bounded set $L$ treats all compatible frames simultaneously. Suppose
+\[
+           |L|\le 2k,\qquad |F\cap L|\ge T-e\quad(F\in\MM),
+            \qquad 24(e+w)\le k .
+\]
+\lead{Theorem 4.} For each $B\ge0$ there is $X$ of size at most $79B-16(B\bmod31)$ such that the following holds for every $F\in\MM_X$. Given any compatible $K$ and any $W$ with $|F\cap L\cap L_K\cap W|\le w$, the two replies $G,R$ can be taken in $\MM_X$ for all $s+31t\le B$ with
+\[
+                 \boxed{\quad |F\cap G\cap R\cap L\cap(L_K\sm W)|
+                             > k/31248 .\quad}                   \tag{7}
+\]
+\lead{Proof.} By Part III, (3), $|F\cap L_K|>T/2$. Thus
+\[
+          |F\cap L\cap(L_K\sm W)|>3T/2-k-e-w\ge k/12 .
+\]
+Use $N=63$, $h=\floor{k/12}+1$, $b=\floor{k/31248}$ in Theorem 2. Indeed
+\[
+  2|L|+\binom{64}3 b\le4k+41664k/31248=64k/12<64h .
+\]
+Formula (4) gives the stated cost. \hfill$\square$
+
+\lead{Zero minimum.} If $q=0$ and there is a fractional cover of mass two, take $L$ to be its positive support. By [11, Sections 24--25] this support has size at most $2k$, meets every row in at least $T$ points and is contained in the triple points of every six-list of maximum degree three. Apply (7) with $e=0$. Every point counted there is simultaneously a triple point of \emph{all} these lists and an endpoint of a covering pair on $K$. Its partner is guaranteed on $K$. There is no assertion of a complementary triple point on each six-list.
+
+For a cover of mass $2+\delta$ and $n\ge1$ selected such lists, the intersection of their triple sets works with $e=\ceil{(3n+1)k\delta}$ whenever the displayed allowance permits it, by [11]. These applications use the stated weighted results of [11] in addition to the cardinality argument here.
+
+\nxt{IV.7\quad Several tests and one surviving family}
+\lead{Theorem 5.} Impose finitely many instances of Theorem 2 on the same family $\MM$. Each may have its own $L,h,b,N$, allowed divisions and prices. There exists one $X$, of size at most the sum of the costs in (3), such that all the conclusions hold in the \emph{same} $\MM_X$.
+
+\lead{Proof.} Start from $X=\varnothing$ and keep a list of the failures selected for each test separately. Whenever any test fails inside the current $\MM_X$, perform a step of Section 3 for that test alone. Add its second veto and the terminal vetoes from earlier rows in that test paired with the new one. Record the row and its target only for that test.
+
+Increasing $X$ in another test leaves the earlier evidence valid. Each future row still belongs to the family in which each earlier failure was witnessed, and still avoids all previously added vetoes. In particular every triple recorded for one test satisfies its intersection bound. Test $i$ cannot have more than $N_i$ failures, by its own copy of (1). Thus the procedure terminates and the charges within each test sum to at most its own price (3). \hfill$\square$
+
+\lead{Consequence for successive pairs.} Use a fixed $L$ and a list of tests numbered $1,\ldots,m$. Give the $i$th test an erasure allowance $w_i$. Assume
+\[
+  h_1+w_1\le H,\qquad h_{i+1}+w_{i+1}\le b_i+1\quad(1\le i<m).
+\]
+Choose $X$ by Theorem 5. Start with any $F\in\MM_X$ and any $P\subseteq L$ with $|F\cap P|\ge H$. At step $i$ erase any $W$ with $|F\cap P\cap W|\le w_i$, and choose an allowed division. Obtain the two replies $G,R$ in $\MM_X$ at their respective costs. Replace
+\[
+                  P\gets F\cap G\cap R\cap(P\sm W),\qquad F\gets R.
+\]
+At least $b_i+1$ points remain. They lie in every row chosen so far, so the hypotheses of the next test are met. The erasures, divisions and two vetoes can depend on the full preceding history. In particular the last veto of each step is chosen after its first reply.
+
+\nxt{IV.8\quad Depth at a fixed excess}
+\lead{Corollary 6.} Fix $\varepsilon>0$ and a positive integer $m$. Let $T\ge(3/4+\varepsilon)k$ and $k$ be sufficiently large. Prescribe $D,S$ as in Part III and $E\in\RR$. For some $\eta>0$ depending only on $\varepsilon,m$ there is an $X$ such that
+\[
+             \tau(\RR_X)>\varepsilon k/2 .
+\]
+For every $F\in\RR_X$ and every subsequently chosen compatible $K$, we can select $m$ successive pairs inside $\RR_X$, each row avoiding its own veto of at most $\floor{\eta k}$ points. Before each pair we can erase $\floor{\eta k}$ points. At least $\eta k$ points on $L_K$ remain common to $E,F$ and \emph{all} the replies, outside all erasures. Each gives a pair covering the $6+2m$ positions including $K$.
+
+\lead{Proof.} Take $L=E$ and $H=Q$ from (5). Start with $P=E\cap L_K$. Let $q_0=\ceil{1/\varepsilon}$, and for $i=1,\ldots,m$ put
+\[
+       N_i=8q_{i-1},\qquad q_i=\binom{N_i+1}{3},\qquad
+       h_i=w_i=\floor{k/(2q_{i-1})},\qquad b_i=\floor{k/q_i}.
+\]
+The integers $q_i$ here are auxiliary denominators. We have $H\ge 2\varepsilon k$, so the first target qualifies. The later transitions hold by construction. Since $2k+q_i b_i\le3k$ and $(N_i+1)h_i>3k$ for large $k$, all instances of (1) hold.
+
+Use a single allowed pair of equal costs $u=\floor{\eta k}$ at every stage. By Section 3 the total price is at most $u\sum_i\binom{N_i+1}{2}$. Choose $\eta$ so small that this is at most $\varepsilon k/4$ and $\eta<1/(2q_i)$ for every $0\le i\le m$. Then $\tau(\RR)>j\ge\varepsilon k-1$ gives the required resistance. Apply Section 7. The final set has at least $b_m+1>\eta k$ points. Each has a partner on $K$, as in Section 5.\hfill$\square$
+
+The construction selects the replies successively. Part V proves a longer sequence with a separate price rule.
+
+\nxt{IV.9\quad More stages and the two continuations}
+\lead{Slowly increasing depth.} The parameters in Section 8 allow $m$ to grow. For instance take
+\[
+ m=\floor{\tfrac12\log_3\log k},\qquad
+ C=\sum_{i=1}^{m}\binom{N_i+1}{2},\qquad
+ \eta=\min\{\varepsilon/(4C),1/(4q_m)\}.
+\]
+All logs without a subscript are natural. Since $q_i\le(9q_{i-1})^3$, we get $\log q_i=O_\varepsilon(3^i)$ and hence $q_m=\exp(O_\varepsilon(\sqrt{\log k}))$. Likewise $C=k^{o(1)}$. The bound
+\[
+                   (N_i+1)h_i \ge 4k-(N_i+1)>3k
+\]
+holds uniformly through this depth for large $k$. The charges and remaining targets therefore allow erasures, individual vetoes and a final common set all of size at least $k^{1-o(1)}$, with integer rounding on the budgets. This is a written asymptotic consequence of the finite schedule.
+
+\lead{What can be imposed on both constructions.} Take the compatible frame and $S$ of Part II, Theorem 4, and $\MM\subseteq\RR$. For a survivor veto $X$ obtained in this part, consider a division with
+\[
+                              s+t+2|X|\le b_0 ,
+\]
+where $b_0$ is the budget in Part II. On the enlarged support of that theorem, choose the queries for prices $s+|X|$ and $b_0-s-|X|$. Append $X$ to each of the two subsequent vetoes. Every first row in $\MM_X$ then has an anchored continuation at costs $s,t$ in $\HH_X$. In the fixed-frame version of Section 4 it also has the continuation in $\MM_X$ whenever the corresponding costs fit. For $D\subseteq Y$ and $|Y\sm D|\le k/4$ we can even delete $Y\sm D$ on the fixed frame, so the common points of that continuation also lie outside $Y$.
+
+These continuations still need not use the same second and third rows. In particular the anchored continuation avoids $X$ but may meet $S$. The cost in Part III, (12) applies if the same star is required to avoid $S$. Another route is to cover the successful replies cheaply. The present arguments give no such cover, so the universal question [9] remains open.
+\newpage\renewcommand{\shorttitle}{V\quad Retaining points}
+\heading{V.1\quad A veto charged to discarded points}
+The estimates in Part IV keep track of the two prices separately. For many successive replies we can improve the dependence on depth by making the next price proportional to the number of points that remain.
+
+\lead{Theorem 1.} Let $\MM$ be any family of finite sets on any ground set, let $L$ be a finite set and let $a,b$ be positive integers. Write $\MM_X=\{F\in\MM:F\cap X=\varnothing\}$. There exist finite $X$ and $U\subseteq L$ with
+\begin{align}
+                  a|X|+|U|&\le |L|,                                   \tag{1}\\
+             b|F\cap(L\sm U)|&\le |L|-|U|\qquad(F\in\MM_X).           \tag{2}
+\end{align}
+For every nonempty $P\subseteq U$ and every finite $Z$ with $a|Z|\le |P|$ there exists $G\in\MM_X$ such that
+\[
+           \boxed{\quad G\cap Z=\varnothing,\qquad
+                   b|G\cap P|>|P| .\quad}                             \tag{3}
+\]
+In particular the rows of $\MM_X$ meeting more than a $1/b$ fraction of $P$ have transversal number greater than $\floor{|P|/a}$.
+
+\lead{Proof.} Start with $X=\varnothing$ and $U=L$. If (3) fails for $P,Z$ at the current stage, replace
+\[
+                         X\gets X\cup Z,\qquad U\gets U\sm P .
+\]
+The cost of $Z$ preserves (1). Every row that now survives belonged to the old family and missed $Z$. Thus it meets at most $|P|/b$ points of $P$. The discarded sets are disjoint, proving (2) after each step. Each step removes at least one point. When we stop, (3) holds on every nonempty subset of the remaining set. \hfill$\square$
+
+\lead{Simultaneous use.} This test may be run alongside Part IV, Theorem 5. Keep separate retained sets for the different tests. If another test enlarges $X$, every earlier loss estimate in (2) continues to hold on the smaller family. Retest (3) there. The additional charge for this test is at most $\floor{|L|/a}$. In (1) count only vetoes added by this test. The family in (2) and (3) avoids \emph{all} the vetoes.
+
+\nxt{V.2\quad Geometric loss}
+Fix $X,U$ as in Theorem 1. For $F\in\MM_X$ and any $P_0\subseteq F\cap L$, set $P=P_0\cap U$. Inequality (2) gives
+\[
+                   b|P|\ge b|P_0|+|U|-|L|.                         \tag{4}
+\]
+The following choices may depend on the entire history. The rule at a nonempty current set $P$ has two steps.
+\begin{enumerate}
+\item Choose an erasure $W$ and a veto $Z$ subject to
+\[
+                    2|P\cap W|\le |P|,\qquad 2a|Z|\le |P|.
+\]
+\item Take a reply $G\in\MM_X$ disjoint from $Z$, and keep exactly
+\[
+                        P'= G\cap(P\sm W).
+\]
+\end{enumerate}
+By (3) on $P\sm W$ we can ensure
+\[
+                       2b|P'|>|P| .                                \tag{5}
+\]
+Now use $P'$ as the next current set. The same $X,U$ work at every step. No sequence of vetoes or erasures has to be declared in advance.
+
+\lead{Corollary 2.} Given integers $h\ge1$ and $n\ge0$, there is a strategy retaining at least $h$ points after $n$ such replies, provided
+\[
+                 b(2b)^n h+|L|\le b|P_0|+|U| .                    \tag{6}
+\]
+Every final point belongs to $P_0$ and to every chosen reply, and lies outside every erasure.
+
+\lead{Proof.} By (4) the starting size is at least $(2b)^n h$. After each step (5) gives the bound with the exponent reduced by one. The final assertion follows from nesting. \hfill$\square$
+
+\lead{Dependence on the target.} For example, take $L=\{1,2,3,4\}$ and all two-element rows. With $a=b=3$, $U=L$ and $X=\varnothing$, (3) holds. A singleton and a pair need no paid veto, a triple tolerates one and still has a pair left, and the full set also tolerates one. No single reply works for all singleton targets. For $a=b=2$ even the full target fails (3), since no row meets more than half of it.
+
+\nxt{V.3\quad Live points through a sequence of replies}
+Restore the assumptions and notation of Part III. In particular $S\subseteq D$ is prescribed, $j=\floor{\lambda/4}$, and $\tau(\RR)>j$. Write $Q=\max\{q,\floor{\lambda/2}+1\}$, so $Q\ge 2j+1$.
+
+\lead{Theorem 3.} Suppose $j\ge1$ and let $b$ be a positive integer with $bj\ge k$. Prescribe any $E\in\RR$. There are a set $U\subseteq E$ and one additional veto $X$ such that
+\[
+             2|X|\le j,\qquad \tau(\RR_X)>\floor{j/2}.             \tag{7}
+\]
+Choose an arbitrary $F\in\RR_X$ and then any compatible frame $K$. Start with
+\[
+                  P=F\cap E\cap L_K\cap U .
+\]
+For every $h\ge1$ and $n\ge0$ with $(2b)^n h\le j$, we can take $n$ successive replies in $\RR_X$, using the rule of Section 2 with $a=2b$, and retain at least $h$ points. Each retained point gives a covering pair for the $6+n$ positions consisting of $K,E,F$ and \emph{all} the replies.
+
+\lead{Proof.} Apply Theorem 1 to $\MM=\RR$, $L=E$ and $a=2b$. Since $2b|X|\le k\le bj$, the first bound of (7) holds. Adding $X$ to any transversal of $\RR_X$ gives a transversal of $\RR$, proving the second bound.
+
+For $P_0=F\cap E\cap L_K$, Part IV, (5) gives $|P_0|\ge Q$. Consequently
+\[
+ b(2b)^nh+|E|\le bj+k\le 2bj < bQ .
+\]
+Apply Corollary 2. Every surviving $x$ is live on $K$ and outside $D$. A partner covering $K$ together with $x$ lies in $Z_K$. The point $x$ itself meets $E,F$ and every later reply. The pair is therefore valid on the entire list. \hfill$\square$
+
+Only $E\in\RR$ is needed here. In particular $E$ need not avoid $X$. All later rows, starting at $F$, avoid both $S$ and $X$. The theorem also holds with $\RR$ replaced by a subfamily $\MM$ of transversal number greater than $j$, while still allowing $E\in\RR$.
+
+\nxt{V.4\quad Logarithmic depth and distinct choices}
+\lead{Corollary 4.} Suppose $T\ge(3/4+\varepsilon)k$ with fixed $\varepsilon>0$ and $k$ sufficiently large. Fix $0<\theta<1$. In Theorem 3 we may take
+\[
+ b=\ceil{2/\varepsilon},\qquad h=\ceil{k^\theta},\qquad
+ n=\floor{\log_{2b}(j/h)} .
+\]
+This gives $n=(1-\theta)\log_{2b} k+O_\varepsilon(1)$ and at least $k^\theta$ common points. We can require all $n$ new replies to be distinct from each other and from the six initial rows, even with an adversarial veto of size $\floor{h/4}$ at each step. For each fixed rule choosing such vetoes and the permitted erasures as functions of the preceding history, there are at least $(h/8)^n$ different ordered sequences of new replies.
+
+\lead{Proof.} We have $j\ge \varepsilon k-1$ and hence $bj\ge k$. Before any step, $|P|\ge2bh$ by the construction. Thus the veto allowance $\floor{|P|/(4b)}$ is at least $\floor{h/2}$. Reserve $\floor{h/4}$ for the adversarial veto. Forbid a point of each previously used row and of each additional candidate for this step that has already been found. These points can lie anywhere, since only the erasure is measured on $P$ itself. For the first $\ceil{h/8}$ candidates this costs at most
+\[
+             \floor{h/4} + 6+n+\ceil{h/8}-1 \le \floor{h/2}
+\]
+for large $k$, since $n=O_\varepsilon(\log k)$. Each new candidate satisfies (5), so its continuation has the same guarantee. Multiplying the branching bounds proves the count. \hfill$\square$
+
+\lead{Other depths.} For fixed $n$ one may take $h=\floor{j/(2b)^n}$, linear in $k$. Taking $n=\floor{\sqrt{\log k}}$ still permits $h=k^{1-o(1)}$. This improves the depth in Part IV, Section 9 for this choice of costs. The price formulas of Part IV treat the separate budgets of the two replies and have no corresponding requirement that these budgets scale with the current trace.
+
+\lead{Scope.} The conclusion counts possible continuations after a chosen prefix. The proof does not allow an arbitrary row of $\RR_X$ to be prescribed at every step. In particular it supplies no implication from $P_7$ to $P_8$ for unrestricted lists.
+
+\nxt{V.5\quad The choice of support}
+The distinction between two orders of choice persists in the geometric estimate. Take any finite $L$ in Theorem 1 and $\MM\subseteq\RR$. For every $F\in\MM_X$, $E\in\RR$ and compatible $K$, the sufficient condition is
+\[
+ b(2b)^nh + |L| \le b|F\cap E\cap L_K\cap L|+|U|.                \tag{8}
+\]
+Indeed use the fourfold intersection in (8) as $P_0$. This gives the same conclusion about the $6+n$ positions. When $E\cap L_K\subseteq L$, we may replace the cardinality on the right by $Q$, by Part IV, (5). Thus we can prescribe $K$ first and allow every $E$ by taking $L=L_K$. The size bound then uses $|L_K|\le3k$ in place of $k$.
+
+\lead{Simultaneous choices with a weighted hypothesis.} Suppose $q=0$ and there is a fractional cover of mass two. As in Part IV, Section 6, take its support $L$. Then $|L|\le 2k$ and $|F\cap L|\ge T$ for every row $F$. Inside $F$ we have, simultaneously,
+\[
+                 |F\cap E\cap L_K\cap L|\ge Q+T-k .
+\]
+This bound is linear and positive for $T\ge(5/6+\xi)k$ with fixed $\xi>0$. Choose $a,b$ so that $2k/a\le j/2$ and $2k/b\le \xi k$. Inequality (8) then allows $(2b)^nh\le 2\xi k$, for all $E,K$ chosen after $F$. The elementary lower bound $Q+T-k$ need not be positive near $3k/4$.
+
+\lead{Remaining cost.} For $P_0=F\cap E\cap L_K$ we know from Part III, (6) that $P_0\cup\NN_K(P_0)$ covers the entire original family. After a step we know which replies contain many surviving points. The seven-position argument does not give the same assertion for arbitrary rows after we shrink the set of surviving points. We have neither a bound of $T$ on the original cost nor a covering theorem with that budget for the smaller sets.
+
+\nxt{V.6\quad Proof guide and contributions}
+\lead{Verification.} The Lean 4.36.0 project rebuilds 59 shared modules from their pinned sources and 58 local modules in an isolated directory. The checker compares 159 printed local dependency reports, replays all local modules using \texttt{leanchecker} and requires 34 specified mutations to fail. The mutations test the proofs provided. They do not prove that the changed statements are false.
+
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Module & Results in Parts IV and V\\\midrule
+\texttt{OrderedPrices} & Least terminal price and Theorem 1\\
+\texttt{OrderedFrames} & One cover of exceptions before all frames\\
+\texttt{ClosedPrices} & Residual construction and Theorem 2\\
+\texttt{ClosedFixed} & Integer prices and the fixed-frame estimate\\
+\texttt{ClosedAcross} & Theorem 3 and the two orders of choice\\
+\texttt{ClosedRegion} & Theorem 4 given the cardinality assumptions\\
+\texttt{ClosedWitness} & Eight positions, and the extra veto on a star\\
+\texttt{ClosedTogether} & Composition of the tests in Theorem 5\\
+\texttt{ClosedChain} & Finite schedules and preselection before the frame\\
+\texttt{PruneSet} & Discarding a set of points and charging its veto\\
+\texttt{PrunePrice} & Theorem V.1 and simultaneous tests\\
+\texttt{PrunePlay} & The adaptive rule and geometric loss\\
+\texttt{PruneLive} & Live trace on a prescribed finite support\\
+\texttt{PruneUniform} & Theorem V.3 and the final covering pair\\
+\bottomrule
+\end{tabular}
+\end{center}
+The weighted applications use [11]. The branching count, asymptotic choices, the examples identified as written and the comparisons with other work are arguments in the paper. All computational checks here use finite inputs. The general theorems use finite rows on arbitrary ground sets.
+
+\lead{Contributions.} Fernando Moreno Ruiz directed the project. OpenAI Codex with native agents developed the proofs, wrote the paper and ran the verification. One native agent developed Parts I and III. A second agent read Part I and developed Part II. The coordinating Codex instance developed Parts IV and V and integrated the results. Native GPT-6 Luna agents read the quantifiers and costs in Parts II--V and suggested the integer refinement of (4). These readings are separate AI checks. We make no claim of independent human refereeing or absolute priority.
+
+Stars and matchings come from Plasma AI [1,10]. The earlier almost-core strategy [2] involved Claude Code with Claude Opus 5.5. We use the projected trace work of L. L\'opez Sanz and OpenAI Codex [4] via [3], the live projection [5] and the preceding examples and reductions [6--8,11]. No new execution of Opus was used here.
+\newpage\renewcommand{\shorttitle}{References}\heading{References}
+\setlength{\parskip}{5pt}
+\refitem{1}{Plasma AI. \href{https://github.com/plasma-ai/erdos/blob/3a9c2e48d1d96fb54e1bc157b6ad85f916a11cf1/wiki/research/erdos_644/disjoint_reference_families.md}{Disjoint reference families}. The assignment of stars and matchings underlies the anchored queries.}
+\refitem{2}{F. Moreno Ruiz, project lead. \href{https://github.com/f3rnandomoreno/erdos-644-transversal-bounds/tree/c8bf59e1206832edfeca934a0b121a0c8788502e/cores}{Anchored almost-cores and fractional covers under $P_7$}, Sections 1--3.}
+\refitem{3}{F. Moreno Ruiz, project lead. \href{https://github.com/f3rnandomoreno/erdos-644-transversal-bounds/tree/32466fadc96c0b5ef243424e6c2aeb33c6bbbada/exterior-veto}{Exterior points after a veto}, Theorems 1, 2 and 6. The version used here is identified by the source hashes for \texttt{exterior-veto} in the accompanying verification script.}
+\refitem{4}{OpenAI Codex, project directed by L. L\'opez Sanz. \href{https://github.com/llopez-s/erdos-644-adaptive/blob/7d6fbd8122009cc50d1ac05be72ea4edf771a2f8/projection/paper.tex}{Projected traces and prescribed intersections}, Sections 1--4.}
+\refitem{5}{F. Moreno Ruiz, project lead. \href{https://github.com/f3rnandomoreno/erdos-644-transversal-bounds/tree/4f5d1976eb86ae6ff05358adb7d76dc30d934ddf/live-contacts}{Live points and six-row contacts in the seven-edge problem}, Theorem 1.}
+\refitem{6}{F. Moreno Ruiz, project lead. \href{https://github.com/f3rnandomoreno/erdos-644-transversal-bounds/tree/aa85a5a05c1003f61716f79df604576ce22fc5df/anchors-v2}{Four anchors in dense intersecting families}, Section 2. The reference traces here use equal block sizes. The family of ordinary rows differs.}
+\refitem{7}{F. Moreno Ruiz, project lead. \href{https://github.com/f3rnandomoreno/erdos-644-transversal-bounds/tree/aa85a5a05c1003f61716f79df604576ce22fc5df/critical}{Critical families and exchanges with a prescribed point}, Sections 1--2.}
+\refitem{8}{F. Moreno Ruiz, project lead. \href{https://github.com/f3rnandomoreno/erdos-644-transversal-bounds/tree/9ba0e4ca13d16beaf997c67ac5c176006c08f3a3/pressure}{Six positions and pressure on four rows}.}
+\refitem{9}{T. F. Bloom. \href{https://www.erdosproblems.com/644}{Erd\H os Problem 644}, question (i).}
+\refitem{10}{Plasma AI. \href{https://github.com/plasma-ai/erdos/blob/3a9c2e48d1d96fb54e1bc157b6ad85f916a11cf1/wiki/research/erdos_644/almost_cores.md}{Almost cores}, equations (1) and (13).}
+\refitem{11}{F. Moreno Ruiz, project lead. \href{https://github.com/f3rnandomoreno/erdos-644-transversal-bounds/tree/2abc0430d88ed53d88dea3288af07a17ee8c101e/fractional-packings}{Four-row inequalities and fractional packings}, Sections 24--25.}
+\end{document}
