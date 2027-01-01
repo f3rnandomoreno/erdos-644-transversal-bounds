@@ -1,0 +1,227 @@
+\input{style}
+\newcommand{\shorttitle}{Joint contacts}
+\newcommand{\page}[1]{\newpage\heading{#1}}
+\newcommand{\wt}{\omega}
+\newcommand{\pos}[1]{#1^{+}}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\res}{\HH_Z}
+\renewcommand{\labelitemi}{$\bullet$}
+\begin{document}
+\startpaper{Joint contacts in six-row lists}{How much of a single set of quadruple points must belong to the triple sets of six other lists? A fractional cover of weight at most $2+\delta$ yields a bound with leading term $3k/4$, an explicit cost for the comparison lists and an error of $4k\delta$. We also give simultaneous contact inequalities with two successive vetoes under the seven-row hypothesis. These are necessary conditions. The universal three-quarter bound remains open.}
+
+\heading{1\quad A common set chosen before the comparisons}
+Let $\HH$ be a family of $k$-element subsets of a finite set $V$, with $k\ge1$. Call the sets rows. Suppose its transversal number satisfies
+\[
+              \tau(\HH)>T,\qquad \ceil{k/2}\le T\le k .
+\]
+Thus each veto of at most $T$ points has a disjoint reply in $\HH$. A list $R$ of six rows is admissible if every point occurs at most four times. Repetitions count. Write $D_R,Q_R$ for the sets of points occurring exactly three and four times. Put $p=k\bmod 2$ and $z=T-\ceil{k/2}$.
+
+Fix nonnegative weights $\wt$ on $V$ such that $\wt(F)\ge1$ for every row and $\wt(V)\le 2+\delta$, where $\delta\ge0$ and $\wt(B)=\sum_{x\in B}\wt(x)$.
+
+\lead{Theorem 1.} Choose $Z$ consisting of $z$ heaviest points, with ties settled arbitrarily. The family $\res$ of rows disjoint from $Z$ admits an admissible list. For \emph{every} such list $S$, set $U=\{x\in Q_S:\wt(x)>0\}$. For any six admissible lists $R_1,\ldots,R_6$ of the original family, put
+\[
+ C=\left|U\cap\bigcap_{i=1}^6 D_{R_i}\right|,\qquad
+ t_i=|Q_{R_i}|+|U\cap Q_{R_i}|,\qquad P=\sum_{i=1}^6t_i .
+\]
+Then
+\[
+ \boxed{\displaystyle T\le \frac{3k}{4}+\frac{p}{2}+\frac{C+P}{6}+4k\delta .} \tag{1}
+\]
+The six lists may depend on $S$. No restriction on how they meet $Z$ is imposed. The seven-row property is not required in this theorem.
+
+\page{2\quad Where the factor six enters}
+\lead{Existence.} Every veto of size at most $\ceil{k/2}$ in $\res$ can be joined to $Z$ and answered in $\HH$. Choose a residual row $A$, split it as evenly as possible, and find residual rows $B,C'$ avoiding the respective parts. No point belongs to all three. Repeating each twice gives the required list, as in [2]. In particular the least possible number of quadruple points exists in both families.
+
+\lead{Two mass bounds.} Write $m=\wt(Z)$ and $\mu=\max_{x\notin Z}\wt(x)$. A row missing $Z$ shows that $k\mu\ge1$. For any $B\subseteq V$,
+\[
+                    \wt(B)\le \mu|B|+m-\mu z . \tag{2}
+\]
+Indeed only the points in $Z$ can have weight above $\mu$. For a list $R$ let $d_R(x)$ count its occurrences. The row inequalities give
+\[
+ \sum_{x:\,d_R(x)\le2}(3-d_R(x))\wt(x)
+   =3\wt(V)-\sum_x d_R(x)\wt(x)+\wt(Q_R)
+   \le 3\delta+\wt(Q_R).                                      \tag{3}
+\]
+Apply this to $S$. Every point of $Z$ has degree zero and $\wt(Q_S)=\wt(U)$. Writing $W=\wt(U)$ gives
+\[
+               W\ge3(m-\delta),\qquad m-\delta\le\tfrac12 .   \tag{4}
+\]
+The second bound follows by adding $m$ to the first and using $U\cap Z=\varnothing$ and $W+m\le2+\delta$.
+
+\lead{The cost of a comparison.} A point of $U\sm D_R$ either has degree at most two in $R$ or belongs to $Q_R$. The former cost is bounded by (3). Each point of the latter kind weighs at most $\mu$. With $t_R=|Q_R|+|U\cap Q_R|$, this yields
+\begin{align}
+  \wt(U\sm D_R)&\le \wt(Q_R)+\mu|U\cap Q_R|+3\delta \notag\\
+                &\le m-\mu z+\mu t_R+3\delta .                 \tag{5}
+\end{align}
+Only the quadruple points inside $U$ are counted twice. Using $|Q_R|$ in place of the second term would discard the distinction between the original lists and those in $\res$.
+
+\page{3\quad Aggregation and the parity correction}
+For $n$ comparison lists use $C_n,P_n$ in the sense of Theorem 1, with $n$ in place of six. Split $U$ into the common set and the points missed at least once. Bounding the mass of the common set by $\mu C_n$ and using (4)--(5) gives
+\begin{align*}
+  3(m-\delta)&\le W\le\mu C_n+\sum_i\wt(U\sm D_{R_i})\\
+              &\le \mu(C_n+P_n-nz)+n(m+3\delta).
+\end{align*}
+Consequently
+\[
+ \mu(nz-C_n-P_n)\le(n-3)(m-\delta)+4n\delta .
+\]
+For $n\ge3$ the right side is at most $(n-3)/2+4n\delta$, a nonnegative quantity. Dividing by $\mu\ge1/k$ proves
+\[
+       nz\le C_n+P_n+k\big((n-3)/2+4n\delta\big).             \tag{6}
+\]
+For $n=6$ substitute $6z=6T-3k-3p$ to obtain (1). \hfill$\square$
+
+\lead{What would suffice.} If $T\ge(3/4+\varepsilon)k$ for fixed $\varepsilon>0$, then
+\[
+                 C+P\ge6\varepsilon k-3p-24k\delta .          \tag{7}
+\]
+In particular, if $\delta=o(1)$ and all six $|Q_{R_i}|=o(k)$, the common set has at least $6\varepsilon k-o(k)$ points. An upper bound for the transversal number still requires control of this common set. If the original minimum is zero, six lists attaining that minimum give $P=0$.
+
+A route to the asymptotic bound would be to obtain $\delta=o(1)$ and find one residual list and six comparisons with $C+P=o(k)$ for each putative counterexample. Neither requirement is proved here. In particular, even a large common set of triples need not have partners covering the complementary positions. Section 6 uses the seven-row hypothesis to retain a contact on at least one side of a specified split.
+
+\page{4\quad Two refinements of the comparison bound}
+\lead{Bounded multiplicity.} Suppose each point of $Z$ is in at most three of the $Q_{R_i}$, counting indices. Then, for arbitrary $n$,
+\[
+                 3z\le C_n+P_n+3(n+1)k\delta .                \tag{8}
+\]
+In fact, in the first line of (5) sum the terms $\wt(Q_{R_i})$ before applying (2). The sum of the excesses above $\mu$ is at most $3(m-\mu z)$ by the multiplicity assumption. This gives
+\[
+ 3(m-\delta)\le W\le\mu(C_n+P_n)+3(m-\mu z)+3n\delta.
+\]
+Cancellation proves (8). Thus $C_n>T$ when
+\[
+             4T>3k+3p+2P_n+6(n+1)k\delta .
+\]
+For $n\le3$ the multiplicity assumption is automatic. For arbitrary $n$ it holds if all the comparisons have $Q_{R_i}=\varnothing$. In particular, with $\delta=0$ one may intersect the triples of \emph{all} zero-quadruple lists at no further cost, since the family of possible lists is finite.
+
+\lead{One probability measure.} Suppose $z>k\delta$. By (4),
+$W\ge3(\mu z-\delta)\ge \mu(3z-3k\delta)>0$.
+On $U$ normalize the weights to a probability measure $\pi$. Its atoms have mass at most $1/(3z-3k\delta)$. For every admissible $R$ and every $g\ge0$ with $g+t_R+4k\delta\le z$,
+\[
+                  \pi(U\cap D_R)\ge \frac{2}{3}+\frac{2g}{3k}.    \tag{9}
+\]
+Indeed put $M=m-\delta$ and $L=\wt(U\sm D_R)$. Equation (5) and $\mu\ge1/k$ give $0\le L\le M-g/k$. Since $M\le1/2$, we have
+\[
+           3L\le 3M-3g/k\le 3M(1-2g/k)\le W(1-2g/k).
+\]
+The final factor is nonnegative because $g/k\le M$. This proves (9). For $T\ge(3/4+\varepsilon)k$, $t_R=o(k)$ and $\delta=o(1)$, take $g=z-t_R-4k\delta$ to obtain $5/6+2\varepsilon/3-o(1)$. This is a probability of membership, distinct from a universal coefficient for $\tau$.
+
+\page{5\quad Positive minima and four disjoint traces}
+For Sections 5--7 take $3k\le4T$, let $d=k-T$ and put $\lambda=4T-3k$. The unweighted arguments allow an arbitrary ground set. Write $q$ for the minimum of $|Q_R|$ over admissible lists of the original family. Call the points of degree three in a five-row list of maximum degree three its \emph{centre} $L$.
+
+\lead{The zero case.} Appending any row $F$ gives quadruple set $L\cap F$, so $|L\cap F|\ge q$. Conversely, if $q=0$, removing the last position of a minimizing list gives a centre disjoint from that last row. Thus a disjoint pair $(L,F)$ exists exactly when $q=0$. If $q>0$, vetoing $\min(T,|L|)$ points of $L$ yields
+\[
+                              |L|\ge T+q .                      \tag{10}
+\]
+
+\lead{Proposition 2.} Assume $q>0$. Let $B,C,D,E$ have pairwise disjoint traces on a row $A$. Let $s$ be the sum of their trace sizes and $w=|B\cap C\cap D\cap E|$. Then
+\[
+                       3(T+q)\le k+2s+2w .                    \tag{11}
+\]
+Apply (10) to $A,A,B,C,D$. Its centre consists of the three traces and $B\cap C\cap D$, disjointly. Repeat with $(B,C,E)$ and $(B,D,E)$. In the sum the trace of $B$ occurs three times and each other trace twice. The three exterior intersections lie in $B\sm A$, and every pair of them intersects in exactly the same $w$ points. Their sizes sum to at most $k-|A\cap B|+2w$. This proves (11).
+
+\lead{An extension.} Start with any $B$ with $|A\cap B|\le d$. Select $C,D,E$ successively, vetoing all used points of $A$ and adding further points of $A$ up to $T$. This works because at most $3d\le T$ have been used. Each new trace has at most $d$ points. Writing $e=d-|A\cap B|$, (11) gives
+\[
+                      2w+3d-q\ge2q+2\lambda+2e .
+\]
+Here $s\le4d-e$, $k=4d+\lambda$ and $T=3d+\lambda$. These four rows have been selected for the estimate. No assertion about arbitrary four rows without trace separation is intended.
+
+\page{6\quad A pair chosen before the second veto}
+Assume $P_7$, meaning that every list of at most seven rows admits a transversal of at most two points. Fix any set $Z$ of size $z\le T$, independently of Section 1. Take $I\cup J=A\in\HH$ and integer budgets $a,b\ge0$ with
+\[
+         k+|I|+z+a\le2T,\qquad k+|J|+z+b\le2T .               \tag{12}
+\]
+Such a split exists exactly when $2z+a+b\le\lambda$, by adding the capacities for the two parts and partitioning $A$ within them.
+
+A pair $B,C$ is safe on $I$ if both rows miss $G=I\cup(A\cap Z)$ and $P=B\cap C$ misses $A\cup Z$. Denote by $\PP_I$ the family of all such $P$. Use the analogous definition on $J$.
+
+\lead{Theorem 3.} There is a row $B$ with $|A\cap B|\le d$ such that for each $X$ with $e=|(B\cap X)\sm(A\cup Z)|\le a$ there is a safe companion $C$ on $I$ with $P\cap X=\varnothing$. For each subsequent $Y$, $|Y|\le b$, there are safe rows $D,E$ on $J$ with $Q=D\cap E$ disjoint from $Y$. These choices satisfy
+\begin{align*}
+ |P\cap(D\cup E)|&>d+z+a\quad\text{or}\\
+ |Q\cap(B\cup C)|&>d+z+b .
+\end{align*}
+Moreover for \emph{every} $U'\subseteq Q$ and integer $r>0$ with $|P'\cap U'|\ge r$ for all $P'\in\PP_I$, one has simultaneously
+\begin{align}
+ |P\cap U'|&\ge r, \notag\\
+ |B\cap U'|&\ge r+a,\qquad |C\cap U'|+e\ge r+a,\notag\\
+ |P\cap U'|+|U'|+e&\ge2r+2a,\notag\\
+ |P|+|U'|+e+|Y\sm P|&\ge2r+2a+b.                               \tag{13}
+\end{align}
+For example $U'=Q$ works with $r=q$ when $q>0$. Indeed the list $A,A,B',C',D,E$ is admissible with quadruple set $(B'\cap C')\cap Q$. On $A$ one pair is absent and the other contributes at most one occurrence.
+
+\page{7\quad Proof of Theorem 3}
+Put $H_F=(F\cap Z)\sm A$. Call a row $F$ available with budget $u$ on $I$ if it misses $G$ and
+\[
+                  |G|+|A\cap F|+|H_F|+u\le T .
+\]
+Veto $T$ points of $A$ including $G$ to obtain $B$. It is available with budget $a$ by (12), since $|G|+|H_B|\le |I|+z$. Given $X$, veto
+\[
+          G\cup(A\cap B)\cup H_B\cup((B\cap X)\sm(A\cup Z)).
+\]
+This costs at most $T$. Fill the remaining budget from $A$ to obtain a reply $C$. Then $P$ misses $A\cup Z\cup X$ and
+$|A\cap C|\le d+|H_B|+e$. Since $H_B,H_C$ are disjoint, $|G|+|H_B|+|H_C|\le|I|+z$. Thus $C$ is available with budget $a-e$.
+
+Each available $F$ with budget $u$ has a safe companion missing any prescribed $u$ points. Veto these points together with $G$, $A\cap F$ and $H_F$. Hence on the opposite side $\PP_J$ has a member $Q$ missing $Y$ and as many further points of $P\sm Y$ as a budget of $b$ allows. In particular,
+\[
+              |P\cap Q|\le\max(0,|P\cup Y|-b).
+\]
+For each test in (13), an available $F$ must meet $U'$ in at least $r+u$ points. Otherwise a safe companion missing up to $u$ points of $F\cap U'$ would contradict the test. Apply this to $B,C$ and add by inclusion-exclusion. The last line follows from $0<r\le|P\cap U'|\le |P\cap Q|$ and the displayed bound.
+
+\lead{Why one side is live.} If both alternatives fail, (12) permits two additional rows missing $I\cup(P\cap(D\cup E))$ and $J\cup(Q\cap(B\cup C))$, respectively. In a covering pair for the seven rows take $x\in A$ and call its partner $y$. If $x\in I$, then $y$ must meet $B,C$ and the first additional row. Since $x$ cannot meet both $D,E$, this forces $y\in P\cap(D\cup E)$, a contradiction. The case $x\in J$ is symmetric. \hfill$\square$
+
+\page{8\quad Testing several centres at once}
+Restore the cover from Section 1. In Section 6 take $Z$ to consist of $z$ heaviest points, where $z$ is now subject to (12). The endpoint size in Theorem 1 need not fit this smaller budget. Write $Q^+=\{x\in Q:\wt(x)>0\}$.
+
+\lead{Corollary 4.} For any finite list of centres $L_1,\ldots,L_n$, suppose each point of $Z$ occurs in at most one $L_i\cap A$. This is automatic if $A$ misses $Z$. If
+\[
+       r+\sum_i|L_i\cap A|+3(n+1)k\delta<z+1,                  \tag{14}
+\]
+then $U'=Q^+\cap\bigcap_i L_i$ passes the test in Theorem 3 for the integer $r>0$. The same chosen rows work for every such list and $r$.
+
+\lead{Proof.} Fix any safe $B',C'$ on $I$ and write $P'=B'\cap C'$. The list $A,B',C',A,D,E$ has degree at most two on $Z$ by safety and quadruple set $P'\cap Q$. By (3),
+\[
+            \wt(P'\cap Q^+)\ge m-3\delta,\qquad m=\wt(Z).
+\]
+Call the set on the left $N$. It misses $A\cup Z$. Append $A$ to the five rows defining $L_i$. The quadruple set is $L_i\cap A$ and the points of $N\sm L_i$ have degree at most two. Therefore
+$\wt(N\sm L_i)\le\wt(L_i\cap A)+3\delta$.
+The sum of the excesses above $\mu$ in these latter centre sets is at most $m-\mu z$ by the multiplicity assumption. All points of $N$ have weight at most $\mu$. Consequently
+\[
+ m-3\delta\le\mu|P'\cap U'|+\mu\sum_i|L_i\cap A|
+                         +m-\mu z+3n\delta .
+\]
+Use $1/\mu\le k$ and (14) to obtain $|P'\cap U'|>r-1$. \hfill$\square$
+
+\lead{Limit.} This tests many centres after the same choice of $D,E$ for a given $Y$. Changing $Y$ may change both rows. We have no proof that the points retained by all tests provide a transversal of the full family within budget $T$.
+
+\page{9\quad Verification, contributions and references}
+\lead{Formal statements.} The Lean 4.36.0 sources use rational weights. The arguments above also apply to real weights by the same finite sums. The proof of Theorem 1 uses the existence construction of [2] and the weighted method of [3]. The comparison with a single prescribed triple set and the live-point argument are related to [4]. The extra projection and growth modules use [5--7]. Here is a guide to the principal formal statements.
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Result & Lean module and declaration\\\midrule
+Theorem 1 and choice order & \texttt{MassSix.uniform}\\
+Equations (3)--(5) & \texttt{ContactWeights.deficit}, \texttt{MassLoss.single}\\
+Arbitrary number of lists & \texttt{MassUnion.unrestricted}\\
+Bounded multiplicity & \texttt{MassLists.bounded}\\
+Atoms and probability & \texttt{MassHalf.atoms}, \texttt{MassRatio.probability}\\
+Zero and positive branches & \texttt{PositiveFamily.zero}, \texttt{PositiveResistance.floorSize}\\
+Proposition 2 and extension & \texttt{PositiveFour.fourPrice}, \texttt{PositiveGrowth.narrowExtension}\\
+Theorem 3 & \texttt{PriceInvoice.choose}, \texttt{PriceTogether.all}\\
+Corollary 4 & \texttt{MassMask.shared}, \texttt{MassMask.together}\\
+\bottomrule
+\end{tabular}
+\end{center}
+The verifier builds 74 shared and 45 local modules, compares 123 local dependency reports, replays all local modules and tests 27 modifications to proofs. Rejection tests the given derivations and leaves the truth of the modified statements undecided. The asymptotic interpretations are written deductions.
+
+\lead{Contributions.} Fernando Moreno Ruiz directed the project. OpenAI Codex with native agents developed and formalized the arguments, reconstructed the proof files and prepared this article. Native GPT-6 Luna agents contributed finite checks and separate readings of the costs, constants and order of choice. Claude Opus 5.5 assisted earlier work on anchors. No new Opus execution, independent human verification or claim of absolute priority is made.
+
+{\small
+\refitem{1}{T. F. Bloom, \href{https://www.erdosproblems.com/644}{Erd\H os problem 644}, question (i).}
+\refitem{2}{F. Moreno Ruiz, project lead, \href{https://github.com/f3rnandomoreno/erdos-644-transversal-bounds/tree/9ba0e4ca13d16beaf997c67ac5c176006c08f3a3/pressure}{Six positions and pressure on four rows}.}
+\refitem{3}{F. Moreno Ruiz, project lead, \href{https://github.com/f3rnandomoreno/erdos-644-transversal-bounds/tree/2abc0430d88ed53d88dea3288af07a17ee8c101e/fractional-packings}{Four-row inequalities and fractional packings}, Sections 24--27.}
+\refitem{4}{F. Moreno Ruiz, project lead, \href{https://github.com/f3rnandomoreno/erdos-644-transversal-bounds/tree/4f5d1976eb86ae6ff05358adb7d76dc30d934ddf/live-contacts}{Live points and six-row contacts in the seven-edge problem}.}
+\refitem{5}{OpenAI Codex, project directed by L. L\'opez Sanz, \href{https://github.com/llopez-s/erdos-644-adaptive/blob/7d6fbd8122009cc50d1ac05be72ea4edf771a2f8/projection/paper.tex}{Projected traces and prescribed intersections}.}
+\refitem{6}{F. Moreno Ruiz, project lead, \href{https://github.com/f3rnandomoreno/erdos-644-transversal-bounds/tree/561a7ac0a2f26d42fd44610e3f90d0e263462d6b/centered-replies}{Centred replies in the seven-edge problem}.}
+\refitem{7}{F. Moreno Ruiz, project lead, \href{https://github.com/f3rnandomoreno/erdos-644-transversal-bounds/tree/32466fadc96c0b5ef243424e6c2aeb33c6bbbada/exterior-veto}{Exterior points after a veto}, \texttt{ProjectionIteration.grow}.}
+}
+\end{document}
